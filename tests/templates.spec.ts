@@ -49,7 +49,7 @@ for (const slug of TEMPLATES) {
     await openCard(page, slug);
     expect(await page.locator("body").innerText()).not.toMatch(PLACEHOLDER);
     await expectAccessible(page);
-    await expect(hero(page)).toHaveScreenshot(`${slug}-opened.png`);
+    await expect(hero(page)).toHaveScreenshot(`${slug}-opened.png`, { maxDiffPixelRatio: 0 });
     expect(errors.filter((e) => !e.includes("Failed to load resource"))).toEqual([]);
   });
 
@@ -61,7 +61,7 @@ for (const slug of TEMPLATES) {
     await expect(dialog).toBeVisible();
     expect(await dialog.innerText()).not.toMatch(PLACEHOLDER);
     await expectAccessible(page);
-    await expect(dialog).toHaveScreenshot(`${slug}-rsvp.png`);
+    await expect(dialog).toHaveScreenshot(`${slug}-rsvp.png`, { maxDiffPixelRatio: 0 });
     await page.keyboard.press("Escape");
     await expect(dialog).toHaveCount(0);
     await expect(trigger).toBeFocused();
