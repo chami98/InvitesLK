@@ -41,6 +41,12 @@ body {
   outline-offset: 3px;
 }
 
+/* A long unbroken guest name must not widen the card. */
+#main,
+[aria-label="Invitation envelope"] {
+  overflow-wrap: anywhere;
+}
+
 :where(#main) :is(h1, h2, h3, p) {
   text-wrap: balance;
 }

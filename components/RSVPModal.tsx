@@ -53,7 +53,7 @@ function RSVPDialog({
 }: RSVPModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
-  const [name, setName] = useState(inviteeName === "Guest" ? "" : inviteeName);
+  const [name, setName] = useState(inviteeName);
   const [nameError, setNameError] = useState("");
   const [attendance, setAttendance] = useState<Attendance>("attending");
   const [partySize, setPartySize] = useState(1);

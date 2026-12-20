@@ -1,6 +1,7 @@
 import { InvitationClient } from "@/components/InvitationClient";
 import { fetchCouple } from "@/lib/couples";
-import { decodeInviteParam, getThemeForTemplateId } from "@/lib/data";
+import { getThemeForTemplateId } from "@/lib/data";
+import { sanitizeInviteName } from "@/lib/invite";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -12,14 +13,22 @@ type PageProps = {
 /** Read once per request; the client keeps it fresh after hydration. */
 const currentTime = () => Date.now();
 
+// Built from the couple alone, so a guest's ?invite= name never reaches tags or previews.
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { coupleSlug } = await params;
   const couple = await fetchCouple(coupleSlug);
+  const robots = { index: false, follow: false };
 
-  if (!couple) return { title: "Invitation — InvitesLK" };
+  if (!couple) return { title: "Invitation — InvitesLK", robots };
+
+  const title = `${couple.partnerA} & ${couple.partnerB} — Wedding Invitation`;
+  const description = `You're invited to the wedding of ${couple.partnerA} and ${couple.partnerB} on ${couple.date} at ${couple.venue}.`;
   return {
-    title: `${couple.partnerA} & ${couple.partnerB} — Wedding | InvitesLK`,
-    description: `You're invited! Wedding invitation for ${couple.partnerA} and ${couple.partnerB}, crafted by InvitesLK.`,
+    title,
+    description,
+    robots,
+    openGraph: { title, description, type: "website", siteName: "InvitesLK", url: `/${couple.slug}` },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
@@ -33,7 +42,7 @@ export default async function CoupleInvitePage({ params, searchParams }: PagePro
   const theme = getThemeForTemplateId(couple.templateId);
   if (!theme) notFound();
 
-  const inviteeName = decodeInviteParam(sp.invite);
+  const inviteeName = sanitizeInviteName(sp.invite);
 
   return (
     <InvitationClient

@@ -92,7 +92,7 @@ export function EnvelopeIntro({
         transition={{ duration: 0.6, ease: easeOut }}
       >
         <p className="text-xs uppercase tracking-[0.35em]" style={{ color: colors.muted }}>
-          {`Dear ${inviteeName}`}
+          {`Dear ${inviteeName || "Guest"}`}
         </p>
         <p className="mt-3 text-3xl sm:text-4xl" style={{ fontFamily: headingFont }}>
           {partnerA} &amp; {partnerB}

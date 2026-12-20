@@ -84,7 +84,7 @@ export function InvitationClient({
               templateId={couple.templateId}
               theme={theme}
               couple={couple}
-              inviteeName={inviteeName}
+              inviteeName={inviteeName || "Dear Guest"}
               onOpenRSVP={openRsvp}
             />
           </motion.div>

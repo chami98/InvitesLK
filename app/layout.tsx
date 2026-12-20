@@ -17,6 +17,7 @@ import {
   Playfair_Display,
   Syne,
 } from "next/font/google";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -75,6 +76,7 @@ const fontVariables = [
 ].join(" ");
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "InvitesLK",
   description: "Personalized wedding invitation experiences.",
 };

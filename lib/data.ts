@@ -1199,15 +1199,3 @@ export function buildDefaultAgenda(venue: string): AgendaItem[] {
 export function getThemeForTemplateId(id: number): WeddingTheme | undefined {
   return WEDDING_TEMPLATES[id];
 }
-
-/** Safely decode invitee name from query (handles %20, +, unicode). */
-export function decodeInviteParam(raw: string | string[] | undefined): string {
-  if (raw === undefined) return "Guest";
-  const first = Array.isArray(raw) ? raw[0] : raw;
-  if (!first || first.trim() === "") return "Guest";
-  try {
-    return decodeURIComponent(first.replace(/\+/g, " "));
-  } catch {
-    return first.replace(/\+/g, " ");
-  }
-}
