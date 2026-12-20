@@ -3,6 +3,7 @@
 import { AnimatedBlock } from "@/components/AnimatedBlock";
 import { FloralDivider, FloralSmallCorner, PALETTES } from "@/components/FloralSvg";
 import { headingStyle } from "@/components/ThemeWrapper";
+import { WeddingDate } from "@/components/WeddingDate";
 import { VenueLink } from "@/components/VenueLink";
 import { Calendar, MapPin } from "lucide-react";
 import type { TemplateProps } from "./types";
@@ -40,7 +41,7 @@ export function Template9({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
         <div className="relative z-[1] px-10 pb-14 pt-14 sm:px-12">
           <AnimatedBlock>
             <p
-              className="text-[0.58rem] uppercase tracking-[0.45em]"
+              className="text-[0.68rem] uppercase tracking-[0.45em]"
               style={{ color: colors.muted }}
             >
               — Invitation —
@@ -51,12 +52,9 @@ export function Template9({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
             <p className="mt-8 text-sm" style={{ color: colors.muted }}>
               You are cordially invited,
             </p>
-            <h1
-              className="mt-2 text-4xl font-bold leading-tight sm:text-5xl"
-              style={headingStyle(theme)}
-            >
+            <p className="mt-2 text-xl sm:text-2xl" style={headingStyle(theme)}>
               {inviteeName}
-            </h1>
+            </p>
           </AnimatedBlock>
 
           <AnimatedBlock delay={0.14}>
@@ -67,13 +65,13 @@ export function Template9({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
           </AnimatedBlock>
 
           <AnimatedBlock delay={0.2}>
-            <p className="text-sm font-semibold tracking-tight sm:text-base" style={headingStyle(theme)}>
+            <h1 className="text-[2.6rem] font-bold leading-[1.05] sm:text-5xl" style={headingStyle(theme)}>
               {couple.partnerA}
-              <span className="mx-2 font-light" style={{ color: colors.muted }}>
-                ·
+              <span className="block text-xl font-light" style={{ color: colors.muted }}>
+                &amp;
               </span>
               {couple.partnerB}
-            </p>
+            </h1>
           </AnimatedBlock>
 
           <AnimatedBlock delay={0.24}>
@@ -90,7 +88,7 @@ export function Template9({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
                   <p className="text-[0.6rem] uppercase tracking-widest" style={{ color: colors.muted }}>
                     When
                   </p>
-                  <p className="mt-0.5 text-sm">{couple.date}</p>
+                  <p className="mt-0.5 text-sm"><WeddingDate date={couple.date} /></p>
                 </div>
               </div>
               <div className="flex max-w-xs gap-3">
@@ -113,7 +111,7 @@ export function Template9({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
               <button
                 type="button"
                 onClick={onOpenRSVP}
-                className="border-b-2 pb-0.5 text-sm font-semibold uppercase tracking-widest transition hover:opacity-60"
+                className="min-h-11 min-w-11 border-b-2 pb-0.5 text-sm font-semibold uppercase tracking-widest transition hover:opacity-60"
                 style={{ borderColor: colors.foreground }}
               >
                 RSVP

@@ -3,6 +3,7 @@
 import { AnimatedBlock } from "@/components/AnimatedBlock";
 import { FloralCornerCluster, FloralDivider, PALETTES } from "@/components/FloralSvg";
 import { headingStyle } from "@/components/ThemeWrapper";
+import { WeddingDate } from "@/components/WeddingDate";
 import { VenueLink } from "@/components/VenueLink";
 import { Calendar, MapPin } from "lucide-react";
 import type { TemplateProps } from "./types";
@@ -97,7 +98,7 @@ export function Template14({ theme, inviteeName, couple, onOpenRSVP }: TemplateP
         <div className="relative z-[1] px-10 pb-14 pt-12 text-center sm:px-12">
           <AnimatedBlock>
             <p
-              className="text-[0.58rem] uppercase tracking-[0.5em]"
+              className="text-[0.68rem] uppercase tracking-[0.5em]"
               style={{ color: colors.muted }}
             >
               Wedding Invitation
@@ -167,7 +168,7 @@ export function Template14({ theme, inviteeName, couple, onOpenRSVP }: TemplateP
             >
               <div className="flex items-center justify-center gap-2">
                 <Calendar className="h-3.5 w-3.5 shrink-0" style={{ color: gold }} />
-                <p className="text-sm">{couple.date}</p>
+                <p className="text-sm"><WeddingDate date={couple.date} /></p>
               </div>
               <div className="flex items-start justify-center gap-2">
                 <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: gold }} />
@@ -180,7 +181,7 @@ export function Template14({ theme, inviteeName, couple, onOpenRSVP }: TemplateP
             <button
               type="button"
               onClick={onOpenRSVP}
-              className="border-2 px-10 py-2.5 text-xs uppercase tracking-[0.32em] transition hover:bg-white/5"
+              className="min-h-11 min-w-11 border-2 px-10 py-2.5 text-xs uppercase tracking-[0.32em] transition hover:bg-white/5"
               style={{ borderColor: `${gold}70`, color: gold }}
             >
               RSVP

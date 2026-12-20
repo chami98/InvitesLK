@@ -2,6 +2,7 @@
 
 import { AnimatedBlock } from "@/components/AnimatedBlock";
 import { headingStyle } from "@/components/ThemeWrapper";
+import { WeddingDate } from "@/components/WeddingDate";
 import { VenueLink } from "@/components/VenueLink";
 import { Calendar, MapPin } from "lucide-react";
 import type { TemplateProps } from "./types";
@@ -102,7 +103,7 @@ export function Template12({ theme, inviteeName, couple, onOpenRSVP }: TemplateP
 
           <AnimatedBlock delay={0.08}>
             <p
-              className="mt-5 text-[0.55rem] uppercase tracking-[0.55em]"
+              className="mt-5 text-[0.68rem] uppercase tracking-[0.55em]"
               style={{ color: colors.muted }}
             >
               Wedding Invitation
@@ -127,7 +128,7 @@ export function Template12({ theme, inviteeName, couple, onOpenRSVP }: TemplateP
               style={{ borderColor: `${gold}28` }}
             >
               <p
-                className="text-[0.58rem] uppercase tracking-[0.38em]"
+                className="text-[0.68rem] uppercase tracking-[0.38em]"
                 style={{ color: colors.muted }}
               >
                 The Marriage of
@@ -158,19 +159,19 @@ export function Template12({ theme, inviteeName, couple, onOpenRSVP }: TemplateP
                 <Calendar className="mt-0.5 h-4 w-4 shrink-0" style={{ color: gold }} />
                 <div className="text-left">
                   <p
-                    className="text-[0.55rem] uppercase tracking-[0.3em]"
+                    className="text-[0.68rem] uppercase tracking-[0.3em]"
                     style={{ color: colors.muted }}
                   >
                     Date
                   </p>
-                  <p className="mt-0.5 text-xs">{couple.date}</p>
+                  <p className="mt-0.5 text-xs"><WeddingDate date={couple.date} /></p>
                 </div>
               </div>
               <div className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0" style={{ color: gold }} />
                 <div className="text-left">
                   <p
-                    className="text-[0.55rem] uppercase tracking-[0.3em]"
+                    className="text-[0.68rem] uppercase tracking-[0.3em]"
                     style={{ color: colors.muted }}
                   >
                     Venue
@@ -185,7 +186,7 @@ export function Template12({ theme, inviteeName, couple, onOpenRSVP }: TemplateP
             <button
               type="button"
               onClick={onOpenRSVP}
-              className="border px-12 py-3 text-xs uppercase tracking-[0.4em] transition hover:bg-white/5"
+              className="min-h-11 min-w-11 border px-12 py-3 text-xs uppercase tracking-[0.4em] transition hover:bg-white/5"
               style={{ borderColor: `${gold}60`, color: gold }}
             >
               RSVP

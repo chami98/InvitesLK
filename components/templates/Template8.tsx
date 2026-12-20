@@ -3,6 +3,7 @@
 import { AnimatedBlock } from "@/components/AnimatedBlock";
 import { FloralGarland, FloralCornerCluster, PALETTES } from "@/components/FloralSvg";
 import { headingStyle } from "@/components/ThemeWrapper";
+import { WeddingDate } from "@/components/WeddingDate";
 import { VenueLink } from "@/components/VenueLink";
 import { Calendar, MapPin } from "lucide-react";
 import type { TemplateProps } from "./types";
@@ -115,7 +116,7 @@ export function Template8({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
                   <Calendar className="h-4 w-4" />
                   <span className="text-[0.6rem] uppercase tracking-widest">Date</span>
                 </div>
-                <p className="mt-1.5 text-sm">{couple.date}</p>
+                <p className="mt-1.5 text-sm"><WeddingDate date={couple.date} /></p>
               </div>
               <div className="text-center">
                 <div
@@ -134,7 +135,7 @@ export function Template8({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
             <button
               type="button"
               onClick={onOpenRSVP}
-              className="rounded-full border px-10 py-2.5 text-xs uppercase tracking-[0.3em] transition hover:bg-white/10"
+              className="min-h-11 min-w-11 rounded-full border px-10 py-2.5 text-xs uppercase tracking-[0.3em] transition hover:bg-white/10"
               style={{ borderColor: accent, color: accent }}
             >
               RSVP

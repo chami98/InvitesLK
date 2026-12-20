@@ -2,10 +2,15 @@
 
 import { headingStyle } from "@/components/ThemeWrapper";
 import { useNow } from "@/components/useNow";
+import { WeddingDate } from "@/components/WeddingDate";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { googleCalendarUrl } from "@/lib/calendar";
+import { shareOnWhatsApp } from "@/lib/share";
 import type { CoupleInvite, WeddingTheme } from "@/lib/data";
 import type { EventStatus } from "@/lib/event";
-import { motion, useReducedMotion } from "framer-motion";
-import { CalendarHeart } from "lucide-react";
+import { revealViewport } from "@/lib/motion";
+import { motion } from "framer-motion";
+import { CalendarHeart, CalendarPlus } from "lucide-react";
 
 type CountdownTimerProps = {
   theme: WeddingTheme;
@@ -13,6 +18,7 @@ type CountdownTimerProps = {
   couple: CoupleInvite;
   status: EventStatus;
   initialNow: number;
+  inviteeName: string;
 };
 
 const COPY = {
@@ -21,10 +27,9 @@ const COPY = {
   past: { badge: "With gratitude", title: "Thank you for celebrating with us" },
 } as const;
 
-export function CountdownTimer({ theme, templateId, couple, status, initialNow }: CountdownTimerProps) {
-  const reducedMotion = !!useReducedMotion();
+export function CountdownTimer({ theme, templateId, couple, status, initialNow, inviteeName }: CountdownTimerProps) {
   const isDark = [4, 8, 12, 14].includes(templateId);
-  const accent = theme.colors.accent;
+  const accent = theme.colors.accentText;
   const now = useNow(initialNow, 1000);
 
   const minutesLeft = Math.max(0, Math.floor(((status.startsAt ?? now) - now) / 60_000));
@@ -35,6 +40,9 @@ export function CountdownTimer({ theme, templateId, couple, status, initialNow }
   ];
   const copy = COPY[status.phase];
   const couplesNames = `${couple.partnerA} & ${couple.partnerB}`;
+  const googleUrl = googleCalendarUrl(couple);
+  const action =
+    "inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-xs font-semibold";
 
   return (
     <section
@@ -45,9 +53,10 @@ export function CountdownTimer({ theme, templateId, couple, status, initialNow }
     >
       <motion.div
         className="mx-auto flex max-w-2xl flex-col items-center gap-3 text-center"
-        initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+        data-reveal
+          initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
+        viewport={revealViewport}
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       >
         <div
@@ -73,8 +82,32 @@ export function CountdownTimer({ theme, templateId, couple, status, initialNow }
         </div>
 
         <p className="text-balance text-sm text-[color:var(--theme-muted)]">
-          <span className="whitespace-nowrap">{couple.date}</span> · {couple.venue}
+          <WeddingDate date={couple.date} /> · {couple.venue}
         </p>
+
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+          {status.phase !== "past" && googleUrl ? (
+            <>
+              <a href={googleUrl} target="_blank" rel="noopener noreferrer" className={action} style={{ borderColor: accent }}>
+                <CalendarPlus className="h-4 w-4" aria-hidden />
+                Google Calendar
+              </a>
+              <a href={`/${couple.slug}/calendar.ics`} className={action} style={{ borderColor: accent }}>
+                <CalendarPlus className="h-4 w-4" aria-hidden />
+                Apple / Outlook
+              </a>
+            </>
+          ) : null}
+          <button
+            type="button"
+            onClick={() => shareOnWhatsApp(couplesNames, inviteeName)}
+            className={action}
+            style={{ borderColor: accent }}
+          >
+            <WhatsAppIcon size={16} />
+            Share on WhatsApp
+          </button>
+        </div>
 
         {status.phase === "upcoming" && status.startsAt !== null ? (
           <div
@@ -105,7 +138,7 @@ export function CountdownTimer({ theme, templateId, couple, status, initialNow }
 
         {status.phase === "today" ? (
           <p className="mt-6 text-balance text-xl">
-            {couplesNames} are getting married today. We can&apos;t wait to see you!
+            {`${couplesNames} are getting married today. We can’t wait to see you!`}
           </p>
         ) : null}
 

@@ -1,15 +1,10 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import type { CSSProperties, ReactNode } from "react";
+import { revealViewport } from "@/lib/motion";
 
 const ease = [0.22, 1, 0.36, 1] as const;
-
-const defaultViewport = {
-  once: true as const,
-  amount: 0.12 as const,
-  margin: "0px 0px -72px 0px" as const,
-};
 
 type ScrollRevealProps = {
   children: ReactNode;
@@ -21,14 +16,13 @@ type ScrollRevealProps = {
 };
 
 export function ScrollReveal({ children, className, delay = 0, y = 32 }: ScrollRevealProps) {
-  const reducedMotion = useReducedMotion();
-
   return (
     <motion.div
       className={className}
-      initial={reducedMotion ? false : { opacity: 0, y }}
+      data-reveal
+      initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={defaultViewport}
+      viewport={revealViewport}
       transition={{ duration: 0.58, delay, ease }}
     >
       {children}
@@ -51,15 +45,14 @@ export function ScrollRevealLi({
   y = 22,
   style,
 }: ScrollRevealLiProps) {
-  const reducedMotion = useReducedMotion();
-
   return (
     <motion.li
       className={className}
       style={style}
-      initial={reducedMotion ? false : { opacity: 0, y }}
+      data-reveal
+      initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={defaultViewport}
+      viewport={revealViewport}
       transition={{ duration: 0.52, delay, ease }}
     >
       {children}
@@ -79,14 +72,13 @@ export function ScrollRevealFromRight({
   delay?: number;
   x?: number;
 }) {
-  const reducedMotion = useReducedMotion();
-
   return (
     <motion.div
       className={className}
-      initial={reducedMotion ? false : { opacity: 0, x }}
+      data-reveal
+      initial={{ opacity: 0, x }}
       whileInView={{ opacity: 1, x: 0 }}
-      viewport={defaultViewport}
+      viewport={revealViewport}
       transition={{ duration: 0.55, delay, ease }}
     >
       {children}

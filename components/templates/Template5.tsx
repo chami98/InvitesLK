@@ -3,6 +3,7 @@
 import { AnimatedBlock } from "@/components/AnimatedBlock";
 import { FloralCornerCluster, FloralDivider, PALETTES } from "@/components/FloralSvg";
 import { headingStyle } from "@/components/ThemeWrapper";
+import { WeddingDate } from "@/components/WeddingDate";
 import { VenueLink } from "@/components/VenueLink";
 import { Calendar, MapPin } from "lucide-react";
 import type { TemplateProps } from "./types";
@@ -74,7 +75,7 @@ export function Template5({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
             >
               {couple.partnerA}
             </h1>
-            <p className="mt-2 text-2xl" style={{ color: colors.accent }}>
+            <p className="mt-2 text-2xl" style={{ color: colors.accentText }}>
               &amp;
             </p>
             <p
@@ -107,11 +108,11 @@ export function Template5({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
               }}
             >
               <div className="flex items-center gap-2">
-                <Calendar className="h-4 w-4 shrink-0" style={{ color: colors.accent }} />
-                <p className="text-sm">{couple.date}</p>
+                <Calendar className="h-4 w-4 shrink-0" style={{ color: colors.accentText }} />
+                <p className="text-sm"><WeddingDate date={couple.date} /></p>
               </div>
               <div className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0" style={{ color: colors.accent }} />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0" style={{ color: colors.accentText }} />
                 <p className="text-sm"><VenueLink couple={couple} /></p>
               </div>
             </div>
@@ -121,7 +122,7 @@ export function Template5({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
             <button
               type="button"
               onClick={onOpenRSVP}
-              className="rounded-md border-2 px-9 py-2.5 text-xs uppercase tracking-[0.28em] transition hover:opacity-80"
+              className="min-h-11 min-w-11 rounded-md border-2 px-9 py-2.5 text-xs uppercase tracking-[0.28em] transition hover:opacity-80"
               style={{ borderColor: border, color: colors.foreground }}
             >
               RSVP

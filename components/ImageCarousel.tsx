@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/components/usePrefersReducedMotion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import Image from "next/image";
 import {
@@ -44,7 +45,7 @@ export function ImageCarousel({
   className = "",
   autoplayMs = 6500,
 }: ImageCarouselProps) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   const id = useId();
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(0);
@@ -120,7 +121,7 @@ export function ImageCarousel({
   return (
     <div
       ref={containerRef}
-      className={`relative w-full outline-none ${className}`}
+      className={`relative w-full ${className}`}
       tabIndex={0}
       role="region"
       aria-roledescription="carousel"
@@ -175,7 +176,7 @@ export function ImageCarousel({
         <button
           type="button"
           onClick={prev}
-          className="absolute left-2 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-neutral-900 shadow-md backdrop-blur transition hover:bg-white md:left-3 md:h-11 md:w-11"
+          className="absolute left-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-neutral-900 shadow-md backdrop-blur transition hover:bg-white md:left-3 md:h-11 md:w-11"
           aria-label="Previous photo"
         >
           <ChevronLeft className="h-5 w-5" />
@@ -183,7 +184,7 @@ export function ImageCarousel({
         <button
           type="button"
           onClick={next}
-          className="absolute right-2 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-neutral-900 shadow-md backdrop-blur transition hover:bg-white md:right-3 md:h-11 md:w-11"
+          className="absolute right-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-neutral-900 shadow-md backdrop-blur transition hover:bg-white md:right-3 md:h-11 md:w-11"
           aria-label="Next photo"
         >
           <ChevronRight className="h-5 w-5" />
@@ -197,23 +198,23 @@ export function ImageCarousel({
             <button
               key={`${id}-dot-${i}`}
               type="button"
-              className="h-2.5 rounded-full transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-              style={{
-                width: active ? 28 : 10,
-                backgroundColor: active ? accentColor : mutedColor,
-                outlineColor: accentColor,
-              }}
+              className="flex h-11 min-w-11 items-center justify-center rounded-full"
               aria-label={`Go to slide ${i + 1}`}
               aria-current={active}
               onClick={() => go(i)}
-            />
+            >
+              <span
+                className="block h-2.5 rounded-full transition-all"
+                style={{ width: active ? 28 : 10, backgroundColor: active ? accentColor : mutedColor }}
+              />
+            </button>
           );
         })}
         {autoplayMs > 0 && count > 1 ? (
           <button
             type="button"
             onClick={() => setPaused((p) => !p)}
-            className="ml-2 inline-flex items-center gap-1 rounded-full border border-black/10 bg-white/70 px-2.5 py-1 text-xs font-medium text-neutral-700 shadow-sm backdrop-blur"
+            className="ml-2 inline-flex min-h-11 items-center gap-1 rounded-full border border-black/10 bg-white/70 px-2.5 py-1 text-xs font-medium text-neutral-700 shadow-sm backdrop-blur"
             aria-label={paused ? "Resume slideshow" : "Pause slideshow"}
           >
             {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}

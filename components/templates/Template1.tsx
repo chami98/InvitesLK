@@ -3,6 +3,7 @@
 import { AnimatedBlock } from "@/components/AnimatedBlock";
 import { FloralCornerCluster, PALETTES } from "@/components/FloralSvg";
 import { headingStyle } from "@/components/ThemeWrapper";
+import { WeddingDate } from "@/components/WeddingDate";
 import { VenueLink } from "@/components/VenueLink";
 import { Calendar, MapPin } from "lucide-react";
 import type { TemplateProps } from "./types";
@@ -72,7 +73,7 @@ export function Template1({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
             </p>
             <h1
               className="mt-1 text-3xl font-normal sm:text-4xl"
-              style={{ ...headingStyle(theme), color: colors.accent }}
+              style={{ ...headingStyle(theme), color: colors.accentText }}
             >
               {inviteeName}
             </h1>
@@ -98,7 +99,7 @@ export function Template1({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
               >
                 {couple.partnerA}
               </p>
-              <p className="mt-2 text-xs uppercase tracking-[0.4em]" style={{ color: border }}>
+              <p className="mt-2 text-xs uppercase tracking-[0.4em]" style={{ color: colors.accentText }}>
                 and
               </p>
               <p
@@ -114,7 +115,7 @@ export function Template1({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
             <div className="mt-7 space-y-3">
               <div className="flex items-center justify-center gap-2">
                 <Calendar className="h-3.5 w-3.5 shrink-0" style={{ color: border }} />
-                <p className="text-sm">{couple.date}</p>
+                <p className="text-sm"><WeddingDate date={couple.date} /></p>
               </div>
               <div className="flex items-start justify-center gap-2">
                 <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: border }} />
@@ -127,7 +128,7 @@ export function Template1({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
             <button
               type="button"
               onClick={onOpenRSVP}
-              className="border-2 px-10 py-2.5 text-xs uppercase tracking-[0.3em] transition hover:opacity-80"
+              className="min-h-11 min-w-11 border-2 px-10 py-2.5 text-xs uppercase tracking-[0.3em] transition hover:opacity-80"
               style={{ borderColor: border, color: colors.foreground }}
             >
               RSVP

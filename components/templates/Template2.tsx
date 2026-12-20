@@ -3,6 +3,7 @@
 import { AnimatedBlock } from "@/components/AnimatedBlock";
 import { FloralSmallCorner, PALETTES } from "@/components/FloralSvg";
 import { headingStyle } from "@/components/ThemeWrapper";
+import { WeddingDate } from "@/components/WeddingDate";
 import { VenueLink } from "@/components/VenueLink";
 import { getHostCopy } from "@/lib/copy";
 import { Calendar, MapPin } from "lucide-react";
@@ -96,7 +97,7 @@ export function Template2({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
             >
               <div className="flex items-center justify-center gap-2">
                 <Calendar className="h-3.5 w-3.5 shrink-0" style={{ color: border }} />
-                <p className="text-sm">{couple.date}</p>
+                <p className="text-sm"><WeddingDate date={couple.date} /></p>
               </div>
               <div className="mt-3 flex items-start justify-center gap-2">
                 <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: border }} />
@@ -116,7 +117,7 @@ export function Template2({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
             <button
               type="button"
               onClick={onOpenRSVP}
-              className="rounded-none border px-10 py-2.5 text-xs uppercase tracking-[0.28em] transition hover:opacity-80"
+              className="min-h-11 min-w-11 rounded-none border px-10 py-2.5 text-xs uppercase tracking-[0.28em] transition hover:opacity-80"
               style={{ borderColor: border, color: colors.foreground }}
             >
               RSVP

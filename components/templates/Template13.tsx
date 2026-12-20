@@ -2,6 +2,7 @@
 
 import { AnimatedBlock } from "@/components/AnimatedBlock";
 import { headingStyle } from "@/components/ThemeWrapper";
+import { WeddingDate } from "@/components/WeddingDate";
 import { VenueLink } from "@/components/VenueLink";
 import { Calendar, MapPin } from "lucide-react";
 import type { TemplateProps } from "./types";
@@ -116,7 +117,7 @@ export function Template13({ theme, inviteeName, couple, onOpenRSVP }: TemplateP
         <div className="relative px-10 pb-14 pt-14 sm:px-14 sm:pb-16 sm:pt-16">
           <AnimatedBlock>
             <p
-              className="text-[0.58rem] uppercase tracking-[0.5em]"
+              className="text-[0.68rem] uppercase tracking-[0.5em]"
               style={{ color: colors.muted }}
             >
               An Invitation
@@ -126,7 +127,7 @@ export function Template13({ theme, inviteeName, couple, onOpenRSVP }: TemplateP
           <AnimatedBlock delay={0.08}>
             <div className="mt-4 flex items-center justify-center gap-3">
               <span className="h-px flex-1" style={{ backgroundColor: `${border}40` }} />
-              <span className="text-base" style={{ color: colors.accent }}>✿</span>
+              <span className="text-base" style={{ color: colors.accentText }}>✿</span>
               <span className="h-px flex-1" style={{ backgroundColor: `${border}40` }} />
             </div>
           </AnimatedBlock>
@@ -137,7 +138,7 @@ export function Template13({ theme, inviteeName, couple, onOpenRSVP }: TemplateP
             </p>
             <h1
               className="mt-1 text-3xl font-normal sm:text-[2.6rem]"
-              style={{ ...headingStyle(theme), color: colors.accent }}
+              style={{ ...headingStyle(theme), color: colors.accentText }}
             >
               {inviteeName}
             </h1>
@@ -159,7 +160,7 @@ export function Template13({ theme, inviteeName, couple, onOpenRSVP }: TemplateP
             >
               {couple.partnerA}
             </p>
-            <p className="mt-2 text-2xl font-light" style={{ color: colors.accent }}>
+            <p className="mt-2 text-2xl font-light" style={{ color: colors.accentText }}>
               &amp;
             </p>
             <p
@@ -173,7 +174,7 @@ export function Template13({ theme, inviteeName, couple, onOpenRSVP }: TemplateP
           <AnimatedBlock delay={0.34}>
             <div className="mt-4 flex items-center justify-center gap-3">
               <span className="h-px flex-1" style={{ backgroundColor: `${border}40` }} />
-              <span className="text-base" style={{ color: colors.accent }}>✿</span>
+              <span className="text-base" style={{ color: colors.accentText }}>✿</span>
               <span className="h-px flex-1" style={{ backgroundColor: `${border}40` }} />
             </div>
           </AnimatedBlock>
@@ -181,11 +182,11 @@ export function Template13({ theme, inviteeName, couple, onOpenRSVP }: TemplateP
           <AnimatedBlock delay={0.4}>
             <div className="mt-7 space-y-3">
               <div className="flex items-center justify-center gap-2">
-                <Calendar className="h-3.5 w-3.5 shrink-0" style={{ color: colors.accent }} />
-                <p className="text-sm">{couple.date}</p>
+                <Calendar className="h-3.5 w-3.5 shrink-0" style={{ color: colors.accentText }} />
+                <p className="text-sm"><WeddingDate date={couple.date} /></p>
               </div>
               <div className="flex items-start justify-center gap-2">
-                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: colors.accent }} />
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: colors.accentText }} />
                 <p className="text-sm"><VenueLink couple={couple} /></p>
               </div>
             </div>
@@ -195,7 +196,7 @@ export function Template13({ theme, inviteeName, couple, onOpenRSVP }: TemplateP
             <button
               type="button"
               onClick={onOpenRSVP}
-              className="border px-10 py-2.5 text-xs uppercase tracking-[0.35em] transition hover:opacity-75"
+              className="min-h-11 min-w-11 border px-10 py-2.5 text-xs uppercase tracking-[0.35em] transition hover:opacity-75"
               style={{ borderColor: border, color: colors.foreground }}
             >
               RSVP

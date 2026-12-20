@@ -1,7 +1,6 @@
 "use client";
 
 import { AgendaSection } from "@/components/AgendaSection";
-import { BackgroundMusic, type BackgroundMusicHandle } from "@/components/BackgroundMusic";
 import { EnvelopeIntro } from "@/components/EnvelopeIntro";
 import { CountdownTimer } from "@/components/CountdownTimer";
 import { GallerySection } from "@/components/GallerySection";
@@ -15,10 +14,12 @@ import {
   weddingStaggerContainer,
 } from "@/components/WeddingPageLoad";
 import { TemplateRouter } from "@/components/templates/TemplateRouter";
+import { useMusic } from "@/components/useMusic";
 import { useNow } from "@/components/useNow";
+import { usePrefersReducedMotion } from "@/components/usePrefersReducedMotion";
 import type { CoupleInvite, WeddingTheme } from "@/lib/data";
 import { DEFAULT_MAX_GUESTS, getEventStatus } from "@/lib/event";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useRef, useState } from "react";
 
 type InvitationClientProps = {
@@ -49,33 +50,36 @@ export function InvitationClient({
   const event = getEventStatus(couple, useNow(initialNow));
   const past = event.phase === "past";
   const gallery = (
-    <motion.div variants={weddingSectionVariants} className="w-full">
+    <motion.div data-reveal variants={weddingSectionVariants} className="w-full">
       <GallerySection theme={theme} templateId={couple.templateId} couple={couple} past={past} />
     </motion.div>
   );
   const surface = theme.colors.surface ?? theme.colors.background;
-  const reducedMotion = useReducedMotion();
-  const [envelopeOpened, setEnvelopeOpened] = useState(false);
+  const reducedMotion = usePrefersReducedMotion();
+  const [envelopeTapped, setEnvelopeOpened] = useState(false);
+  // With reduced motion there is no envelope: the card is shown straight away.
+  const envelopeOpened = envelopeTapped || reducedMotion;
   const handleEnvelopeOpened = useCallback(() => setEnvelopeOpened(true), []);
-  const musicRef = useRef<BackgroundMusicHandle>(null);
+  const music = useMusic();
 
   return (
     <>
       <ThemeWrapper theme={theme}>
+        <div inert={!envelopeOpened}>
         {envelopeOpened ? (
           <WeddingLoadBackdrop
             accent={theme.colors.accent}
-            reducedMotion={!!reducedMotion}
+            reducedMotion={reducedMotion}
           />
         ) : null}
         <motion.main
           id="main"
-          className="relative z-[1] pb-28 md:pb-0"
+          className="relative z-[1] pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-0"
           variants={weddingStaggerContainer}
           initial="hidden"
           animate={envelopeOpened ? "show" : "hidden"}
         >
-          <motion.div variants={weddingSectionVariants} className="w-full">
+          <motion.div data-reveal variants={weddingSectionVariants} className="w-full">
             <TemplateRouter
               templateId={couple.templateId}
               theme={theme}
@@ -84,17 +88,18 @@ export function InvitationClient({
               onOpenRSVP={openRsvp}
             />
           </motion.div>
-          <motion.div variants={weddingSectionVariants} className="w-full">
+          <motion.div data-reveal variants={weddingSectionVariants} className="w-full">
             <CountdownTimer
               theme={theme}
               templateId={couple.templateId}
               couple={couple}
               status={event}
               initialNow={initialNow}
+              inviteeName={inviteeName}
             />
           </motion.div>
           {past ? gallery : null}
-          <motion.div variants={weddingSectionVariants} className="w-full">
+          <motion.div data-reveal variants={weddingSectionVariants} className="w-full">
             <AgendaSection
               theme={theme}
               templateId={couple.templateId}
@@ -102,19 +107,36 @@ export function InvitationClient({
               phase={event.phase}
             />
           </motion.div>
-          <motion.div variants={weddingSectionVariants} className="w-full">
+          <motion.div data-reveal variants={weddingSectionVariants} className="w-full">
             <VenueMapSection theme={theme} templateId={couple.templateId} couple={couple} />
           </motion.div>
           {past ? null : gallery}
         </motion.main>
+        <InviteChrome
+          accentColor={theme.colors.accentText}
+          onAccentColor={theme.colors.onAccent}
+          surfaceColor={surface}
+          foreground={theme.colors.foreground}
+          coupleLabel={`${couple.partnerA} & ${couple.partnerB}`}
+          inviteeName={inviteeName}
+          onRSVP={openRsvp}
+          musicPlaying={music.playing}
+          onToggleMusic={music.toggle}
+        />
+        </div>
+        <RSVPModal
+          open={rsvpOpen}
+          onClose={closeRsvp}
+          accentColor={theme.colors.accentText}
+          foreground={theme.colors.foreground}
+          surface={theme.colors.surface}
+          inviteeName={inviteeName}
+          coupleSlug={couple.slug}
+          coupleLabel={`${couple.partnerA} & ${couple.partnerB}`}
+          maxGuests={couple.maxGuests ?? DEFAULT_MAX_GUESTS}
+          event={event}
+        />
       </ThemeWrapper>
-      <InviteChrome
-        accentColor={theme.colors.accent}
-        surfaceColor={surface}
-        coupleLabel={`${couple.partnerA} & ${couple.partnerB}`}
-        inviteeName={inviteeName}
-        onRSVP={openRsvp}
-      />
       <AnimatePresence>
         {envelopeOpened ? null : (
           <EnvelopeIntro
@@ -123,29 +145,12 @@ export function InvitationClient({
             partnerA={couple.partnerA}
             partnerB={couple.partnerB}
             inviteeName={inviteeName}
-            reducedMotion={!!reducedMotion}
-            onOpenStart={() => musicRef.current?.start()}
+            onOpenStart={music.resumeIfChosen}
             onOpened={handleEnvelopeOpened}
           />
         )}
       </AnimatePresence>
-      <BackgroundMusic
-        ref={musicRef}
-        accentColor={theme.colors.accent}
-        showToggle={envelopeOpened}
-      />
-      <RSVPModal
-        open={rsvpOpen}
-        onClose={closeRsvp}
-        accentColor={theme.colors.accent}
-        foreground={theme.colors.foreground}
-        surface={theme.colors.surface}
-        inviteeName={inviteeName}
-        coupleSlug={couple.slug}
-        coupleLabel={`${couple.partnerA} & ${couple.partnerB}`}
-        maxGuests={couple.maxGuests ?? DEFAULT_MAX_GUESTS}
-        event={event}
-      />
+      <audio {...music.audioProps} />
     </>
   );
 }

@@ -53,7 +53,7 @@ export function GallerySection({ theme, templateId, couple, past }: GallerySecti
             <div
               className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium uppercase tracking-[0.2em]"
               style={{
-                color: theme.colors.accent,
+                color: theme.colors.accentText,
                 backgroundColor: isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.04)",
               }}
             >
@@ -75,7 +75,7 @@ export function GallerySection({ theme, templateId, couple, past }: GallerySecti
         <ScrollReveal y={24} delay={0.08} className="mt-10">
           <ImageCarousel
             images={gallery}
-            accentColor={theme.colors.accent}
+            accentColor={theme.colors.accentText}
             mutedColor={
               isDark ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.25)"
             }
@@ -94,7 +94,12 @@ export function GallerySection({ theme, templateId, couple, past }: GallerySecti
               {gallery.map(({ src, caption, credit }) =>
                 credit ? (
                   <li key={src}>
-                    <a href={credit.url} target="_blank" rel="noopener noreferrer" className="underline">
+                    <a
+                      href={credit.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 min-w-11 items-center justify-center underline"
+                    >
                       {caption}
                     </a>{" "}
                     · {credit.author} · {credit.licence} · cropped and resized

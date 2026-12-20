@@ -3,6 +3,7 @@
 import { AnimatedBlock } from "@/components/AnimatedBlock";
 import { FloralCornerCluster, FloralDivider, PALETTES } from "@/components/FloralSvg";
 import { headingStyle } from "@/components/ThemeWrapper";
+import { WeddingDate } from "@/components/WeddingDate";
 import { VenueLink } from "@/components/VenueLink";
 import { Calendar, MapPin } from "lucide-react";
 import type { TemplateProps } from "./types";
@@ -61,7 +62,7 @@ export function Template7({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
             </p>
             <h1
               className="mt-1 text-3xl font-semibold sm:text-4xl"
-              style={{ ...headingStyle(theme), color: colors.accent }}
+              style={{ ...headingStyle(theme), color: colors.accentText }}
             >
               {inviteeName}
             </h1>
@@ -89,7 +90,7 @@ export function Template7({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
               >
                 {couple.partnerA}
               </p>
-              <p className="mt-2 text-2xl" style={{ color: colors.accent }}>
+              <p className="mt-2 text-2xl" style={{ color: colors.accentText }}>
                 &amp;
               </p>
               <p
@@ -108,16 +109,16 @@ export function Template7({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
                   className="flex h-9 w-9 items-center justify-center rounded-xl"
                   style={{ backgroundColor: `${colors.accent}20` }}
                 >
-                  <Calendar className="h-4 w-4" style={{ color: colors.accent }} />
+                  <Calendar className="h-4 w-4" style={{ color: colors.accentText }} />
                 </div>
-                <p className="text-sm">{couple.date}</p>
+                <p className="text-sm"><WeddingDate date={couple.date} /></p>
               </div>
               <div className="flex items-center justify-center gap-3">
                 <div
                   className="flex h-9 w-9 items-center justify-center rounded-xl"
                   style={{ backgroundColor: `${colors.accent}20` }}
                 >
-                  <MapPin className="h-4 w-4" style={{ color: colors.accent }} />
+                  <MapPin className="h-4 w-4" style={{ color: colors.accentText }} />
                 </div>
                 <p className="text-sm"><VenueLink couple={couple} /></p>
               </div>
@@ -128,8 +129,8 @@ export function Template7({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
             <button
               type="button"
               onClick={onOpenRSVP}
-              className="w-full rounded-2xl py-3 text-xs font-semibold uppercase tracking-[0.25em] text-white shadow-lg transition hover:brightness-105 sm:w-auto sm:px-12"
-              style={{ backgroundColor: colors.accent }}
+              className="min-h-11 min-w-11 w-full rounded-2xl py-3 text-xs font-semibold uppercase tracking-[0.25em]  shadow-lg transition hover:brightness-105 sm:w-auto sm:px-12"
+              style={{ backgroundColor: colors.accentText, color: colors.onAccent }}
             >
               RSVP
             </button>

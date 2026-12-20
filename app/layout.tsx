@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Caveat,
   Cinzel,
@@ -78,6 +78,9 @@ export const metadata: Metadata = {
   title: "InvitesLK",
   description: "Personalized wedding invitation experiences.",
 };
+
+/** Lets env(safe-area-inset-*) report notches and home indicators. */
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({
   children,

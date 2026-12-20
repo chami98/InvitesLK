@@ -4,6 +4,7 @@ import { AnimatedBlock } from "@/components/AnimatedBlock";
 import { GeometricFloralFrame, PALETTES } from "@/components/FloralSvg";
 import { NamesFrame } from "@/components/templates/NamesFrame";
 import { headingStyle } from "@/components/ThemeWrapper";
+import { WeddingDate } from "@/components/WeddingDate";
 import { VenueLink } from "@/components/VenueLink";
 import { Calendar, MapPin } from "lucide-react";
 import type { TemplateProps } from "./types";
@@ -25,7 +26,7 @@ export function Template4({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
         <AnimatedBlock>
           <div className="flex items-center justify-center gap-3">
             <span className="h-px w-8 opacity-50" style={{ backgroundColor: gold }} />
-            <span className="text-[0.58rem] uppercase tracking-[0.45em]" style={{ color: gold }}>
+            <span className="text-[0.68rem] uppercase tracking-[0.45em]" style={{ color: gold }}>
               Invitation
             </span>
             <span className="h-px w-8 opacity-50" style={{ backgroundColor: gold }} />
@@ -81,7 +82,7 @@ export function Template4({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
                 <p className="text-[0.6rem] uppercase tracking-[0.25em]" style={{ color: colors.muted }}>
                   Date
                 </p>
-                <p className="mt-0.5 text-xs">{couple.date}</p>
+                <p className="mt-0.5 text-xs"><WeddingDate date={couple.date} /></p>
               </div>
             </div>
             <div className="flex items-start gap-2 border-l-2 pl-3" style={{ borderColor: `${gold}70` }}>
@@ -100,7 +101,7 @@ export function Template4({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
           <button
             type="button"
             onClick={onOpenRSVP}
-            className="border-2 px-12 py-3 text-xs uppercase tracking-[0.35em] transition hover:bg-white/5"
+            className="min-h-11 min-w-11 border-2 px-12 py-3 text-xs uppercase tracking-[0.35em] transition hover:bg-white/5"
             style={{ borderColor: gold, color: colors.foreground }}
           >
             RSVP

@@ -319,7 +319,8 @@ export function FloralWreath({
 
   function polar(deg: number, r: number) {
     const rad = ((deg - 90) * Math.PI) / 180;
-    return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+    const round = (v: number) => Math.round(v * 100) / 100;
+    return { x: round(cx + r * Math.cos(rad)), y: round(cy + r * Math.sin(rad)) };
   }
 
   const leafAngles = [];
@@ -789,7 +790,8 @@ export function LotusWreath({
 
   function polar(deg: number, r: number) {
     const rad = ((deg - 90) * Math.PI) / 180;
-    return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+    const round = (v: number) => Math.round(v * 100) / 100;
+    return { x: round(cx + r * Math.cos(rad)), y: round(cy + r * Math.sin(rad)) };
   }
 
   const leafAngles: number[] = [];

@@ -3,6 +3,7 @@
 import { AnimatedBlock } from "@/components/AnimatedBlock";
 import { FloralSmallCorner, FloralDivider, PALETTES } from "@/components/FloralSvg";
 import { headingStyle } from "@/components/ThemeWrapper";
+import { WeddingDate } from "@/components/WeddingDate";
 import { VenueLink } from "@/components/VenueLink";
 import { Calendar, MapPin } from "lucide-react";
 import type { TemplateProps } from "./types";
@@ -70,7 +71,7 @@ export function Template6({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
             </p>
             <h1
               className="mt-1 text-3xl font-semibold sm:text-4xl"
-              style={{ ...headingStyle(theme), color: colors.accent }}
+              style={{ ...headingStyle(theme), color: colors.accentText }}
             >
               {inviteeName}
             </h1>
@@ -103,7 +104,7 @@ export function Template6({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
                 />
                 <span
                   className="text-3xl italic leading-none"
-                  style={{ color: colors.accent, fontFamily: "Georgia, serif" }}
+                  style={{ color: colors.accentText, fontFamily: "Georgia, serif" }}
                 >
                   &amp;
                 </span>
@@ -132,7 +133,7 @@ export function Template6({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
             >
               <div className="flex items-center gap-2">
                 <Calendar className="h-4 w-4 shrink-0" style={{ color: border }} />
-                <p className="text-sm">{couple.date}</p>
+                <p className="text-sm"><WeddingDate date={couple.date} /></p>
               </div>
               <div className="mt-3 flex items-start gap-2">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0" style={{ color: border }} />
@@ -145,8 +146,8 @@ export function Template6({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
             <button
               type="button"
               onClick={onOpenRSVP}
-              className="rounded-xl px-9 py-2.5 text-xs font-semibold uppercase tracking-[0.25em] text-white shadow-md transition hover:brightness-110"
-              style={{ backgroundColor: colors.accent }}
+              className="min-h-11 min-w-11 rounded-xl px-9 py-2.5 text-xs font-semibold uppercase tracking-[0.25em]  shadow-md transition hover:brightness-110"
+              style={{ backgroundColor: colors.accentText, color: colors.onAccent }}
             >
               RSVP
             </button>

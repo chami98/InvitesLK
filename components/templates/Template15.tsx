@@ -4,6 +4,7 @@ import { AnimatedBlock } from "@/components/AnimatedBlock";
 import { GeometricFloralFrame, PALETTES } from "@/components/FloralSvg";
 import { NamesFrame } from "@/components/templates/NamesFrame";
 import { headingStyle } from "@/components/ThemeWrapper";
+import { WeddingDate } from "@/components/WeddingDate";
 import { VenueLink } from "@/components/VenueLink";
 import { Calendar, MapPin } from "lucide-react";
 import type { TemplateProps } from "./types";
@@ -12,7 +13,7 @@ import type { TemplateProps } from "./types";
 export function Template15({ theme, inviteeName, couple, onOpenRSVP }: TemplateProps) {
   const { colors } = theme;
   const palette = PALETTES.creamGold;
-  const amber = colors.accent;
+  const amber = colors.accentText;
   const border = colors.border ?? colors.accent;
 
   return (
@@ -100,7 +101,7 @@ export function Template15({ theme, inviteeName, couple, onOpenRSVP }: TemplateP
           <div className="mt-7 space-y-3">
             <div className="flex items-center justify-center gap-2">
               <Calendar className="h-3.5 w-3.5 shrink-0" style={{ color: amber }} />
-              <p className="text-sm">{couple.date}</p>
+              <p className="text-sm"><WeddingDate date={couple.date} /></p>
             </div>
             <div className="flex items-start justify-center gap-2">
               <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: amber }} />
@@ -113,7 +114,7 @@ export function Template15({ theme, inviteeName, couple, onOpenRSVP }: TemplateP
           <button
             type="button"
             onClick={onOpenRSVP}
-            className="rounded-sm border-2 px-10 py-2.5 text-xs uppercase tracking-[0.3em] transition hover:opacity-80"
+            className="min-h-11 min-w-11 rounded-sm border-2 px-10 py-2.5 text-xs uppercase tracking-[0.3em] transition hover:opacity-80"
             style={{ borderColor: border, color: colors.foreground }}
           >
             RSVP

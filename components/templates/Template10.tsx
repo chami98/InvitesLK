@@ -4,6 +4,7 @@ import { AnimatedBlock } from "@/components/AnimatedBlock";
 import { FloralWreath, FloralDivider, PALETTES } from "@/components/FloralSvg";
 import { NamesFrame } from "@/components/templates/NamesFrame";
 import { headingStyle } from "@/components/ThemeWrapper";
+import { WeddingDate } from "@/components/WeddingDate";
 import { VenueLink } from "@/components/VenueLink";
 import { Calendar, MapPin } from "lucide-react";
 import type { TemplateProps } from "./types";
@@ -32,7 +33,7 @@ export function Template10({ theme, inviteeName, couple, onOpenRSVP }: TemplateP
                 className="inline-flex h-12 w-12 items-center justify-center rounded-full border-2"
                 style={{ borderColor: `${border}40`, backgroundColor: "rgba(255,255,255,0.8)" }}
               >
-                <span className="text-xl" style={{ color: colors.accent }}>
+                <span className="text-xl" style={{ color: colors.accentText }}>
                   ✿
                 </span>
               </div>
@@ -73,7 +74,7 @@ export function Template10({ theme, inviteeName, couple, onOpenRSVP }: TemplateP
             <NamesFrame decoration={<FloralWreath palette={palette} size={360} gapDeg={100} />}>
               <p
               className="text-[2.3rem] font-normal leading-none sm:text-[2.6rem]"
-              style={{ ...headingStyle(theme), color: colors.accent }}
+              style={{ ...headingStyle(theme), color: colors.accentText }}
             >
               {couple.partnerA}
             </p>
@@ -82,7 +83,7 @@ export function Template10({ theme, inviteeName, couple, onOpenRSVP }: TemplateP
             </p>
             <p
               className="mt-1 text-[2.3rem] font-normal leading-none sm:text-[2.6rem]"
-              style={{ ...headingStyle(theme), color: colors.accent }}
+              style={{ ...headingStyle(theme), color: colors.accentText }}
             >
               {couple.partnerB}
             </p>
@@ -104,11 +105,11 @@ export function Template10({ theme, inviteeName, couple, onOpenRSVP }: TemplateP
               }}
             >
               <div className="flex items-center gap-2">
-                <Calendar className="h-4 w-4 shrink-0" style={{ color: colors.accent }} />
-                <p className="text-sm">{couple.date}</p>
+                <Calendar className="h-4 w-4 shrink-0" style={{ color: colors.accentText }} />
+                <p className="text-sm"><WeddingDate date={couple.date} /></p>
               </div>
               <div className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0" style={{ color: colors.accent }} />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0" style={{ color: colors.accentText }} />
                 <p className="text-sm"><VenueLink couple={couple} /></p>
               </div>
             </div>
@@ -118,8 +119,8 @@ export function Template10({ theme, inviteeName, couple, onOpenRSVP }: TemplateP
             <button
               type="button"
               onClick={onOpenRSVP}
-              className="rounded-full px-10 py-2.5 text-xs font-medium uppercase tracking-[0.25em] text-white shadow-md transition hover:brightness-105"
-              style={{ backgroundColor: colors.accent }}
+              className="min-h-11 min-w-11 rounded-full px-10 py-2.5 text-xs font-medium uppercase tracking-[0.25em]  shadow-md transition hover:brightness-105"
+              style={{ backgroundColor: colors.accentText, color: colors.onAccent }}
             >
               RSVP
             </button>

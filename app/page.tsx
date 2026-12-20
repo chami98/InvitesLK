@@ -132,7 +132,7 @@ export default function Home() {
                         className="inline-block rounded-full px-2.5 py-0.5 text-[0.58rem] font-semibold uppercase tracking-[0.2em]"
                         style={{
                           backgroundColor: `${theme.colors.accent}18`,
-                          color: theme.colors.accent,
+                          color: theme.colors.accentText,
                         }}
                       >
                         {theme.name}
@@ -177,7 +177,7 @@ export default function Home() {
                       </p>
                       <p
                         className="mt-0.5 text-sm"
-                        style={{ color: theme.colors.accent }}
+                        style={{ color: theme.colors.accentText }}
                       >
                         &amp;
                       </p>
@@ -213,7 +213,7 @@ export default function Home() {
                     >
                       <span
                         className="text-[0.62rem] font-semibold uppercase tracking-[0.25em] transition-opacity group-hover:opacity-80"
-                        style={{ color: theme.colors.accent }}
+                        style={{ color: theme.colors.accentText }}
                       >
                         View Invitation →
                       </span>

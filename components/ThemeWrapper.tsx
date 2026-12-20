@@ -16,13 +16,14 @@ export function ThemeWrapper({ theme, children, className = "" }: ThemeWrapperPr
   const { colors, fonts } = theme;
   return (
     <div
-      className={`relative min-h-dvh w-full overflow-x-hidden ${className}`}
+      className={`relative min-h-dvh w-full overflow-x-clip ${className}`}
       style={{
         backgroundColor: colors.background,
         color: colors.foreground,
         fontFamily: `var(${fonts.bodyVar}), system-ui, sans-serif`,
         // expose for children / arbitrary CSS
         ["--theme-accent" as string]: colors.accent,
+        ["--focus-ring" as string]: colors.foreground,
         ["--theme-muted" as string]: colors.muted,
         ["--theme-border" as string]: colors.border ?? colors.accent,
         ["--theme-surface" as string]: colors.surface ?? colors.background,
