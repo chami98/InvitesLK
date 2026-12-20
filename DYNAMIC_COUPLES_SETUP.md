@@ -205,6 +205,7 @@ Run this once in the Supabase SQL editor before using these fields in the create
 ```sql
 alter table couples
   add column if not exists hosts text,
+  add column if not exists locale text,
   add column if not exists partner_a_role text,
   add column if not exists partner_b_role text,
   add column if not exists rsvp_deadline date,

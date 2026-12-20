@@ -2,6 +2,7 @@
 
 import { AnimatedBlock } from "@/components/AnimatedBlock";
 import { FloralGarland, FloralCornerCluster, PALETTES } from "@/components/FloralSvg";
+import { initial } from "@/lib/i18n";
 import { headingStyle } from "@/components/ThemeWrapper";
 import { WeddingDate } from "@/components/WeddingDate";
 import { VenueLink } from "@/components/VenueLink";
@@ -15,7 +16,7 @@ export function Template8({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
   const palette = PALETTES.lavender;
 
   // Build couple initials monogram
-  const mono = `${couple.partnerA[0]}${couple.partnerB[0]}`;
+  const mono = `${initial(couple.partnerA)}${initial(couple.partnerB)}`;
 
   return (
     <div

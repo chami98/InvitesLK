@@ -19,6 +19,7 @@ import { useNow } from "@/components/useNow";
 import { usePrefersReducedMotion } from "@/components/usePrefersReducedMotion";
 import type { CoupleInvite, WeddingTheme } from "@/lib/data";
 import { DEFAULT_MAX_GUESTS, getEventStatus } from "@/lib/event";
+import { getDictionary, type Locale } from "@/lib/i18n";
 import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useRef, useState } from "react";
 
@@ -28,6 +29,7 @@ type InvitationClientProps = {
   inviteeName: string;
   /** Server time, so the first client render agrees with the HTML. */
   initialNow: number;
+  locale: Locale;
 };
 
 export function InvitationClient({
@@ -35,7 +37,9 @@ export function InvitationClient({
   theme,
   inviteeName,
   initialNow,
+  locale,
 }: InvitationClientProps) {
+  const t = getDictionary(locale);
   const [rsvpOpen, setRsvpOpen] = useState(false);
   const triggerRef = useRef<HTMLElement | null>(null);
   const openRsvp = useCallback((e: React.MouseEvent<HTMLElement>) => {
@@ -64,7 +68,7 @@ export function InvitationClient({
 
   return (
     <>
-      <ThemeWrapper theme={theme}>
+      <ThemeWrapper theme={theme} lang={locale}>
         <div inert={!envelopeOpened}>
         {envelopeOpened ? (
           <WeddingLoadBackdrop
@@ -84,7 +88,7 @@ export function InvitationClient({
               templateId={couple.templateId}
               theme={theme}
               couple={couple}
-              inviteeName={inviteeName || "Dear Guest"}
+              inviteeName={inviteeName || t.dearGuest}
               onOpenRSVP={openRsvp}
             />
           </motion.div>
@@ -96,6 +100,7 @@ export function InvitationClient({
               status={event}
               initialNow={initialNow}
               inviteeName={inviteeName}
+              t={t}
             />
           </motion.div>
           {past ? gallery : null}
@@ -141,6 +146,7 @@ export function InvitationClient({
         {envelopeOpened ? null : (
           <EnvelopeIntro
             key="envelope"
+            locale={locale}
             theme={theme}
             partnerA={couple.partnerA}
             partnerB={couple.partnerB}

@@ -10,7 +10,6 @@ export default async function AppleIcon() {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", background: "#fdf4ee" }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img alt="" width={180} height={180} src={`data:image/svg+xml;base64,${svg}`} />
       </div>
     ),

@@ -1,14 +1,11 @@
 "use client";
 
 import { MOCK_COUPLES } from "@/lib/data";
+import { guestLink, whatsappGuestMessage } from "@/lib/share";
 import { Check, Copy, ExternalLink, Sparkles, Users } from "lucide-react";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
-
-function encodeInviteeName(name: string): string {
-  return encodeURIComponent(name.trim()).replace(/%20/g, "+");
-}
 
 export default function GeneratePage() {
   return (
@@ -45,7 +42,7 @@ function GenerateContent() {
     () =>
       names.map((name) => ({
         name,
-        url: `${baseUrl}/${slug}?invite=${encodeInviteeName(name)}`,
+        url: guestLink(baseUrl, slug, name),
       })),
     [names, slug, baseUrl],
   );
@@ -65,7 +62,7 @@ function GenerateContent() {
 
   function shareWhatsApp(name: string, url: string) {
     if (!couple) return;
-    const message = `Hi ${name}! 🎉\n\nYou're invited to ${couple.partnerA} & ${couple.partnerB}'s wedding!\n\n${url}`;
+    const message = whatsappGuestMessage(name, `${couple.partnerA} & ${couple.partnerB}`, url);
     const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, "_blank");
   }

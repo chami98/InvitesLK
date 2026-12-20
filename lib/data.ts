@@ -51,6 +51,8 @@ export type CoupleInvite = {
   /** Optional Google Maps link for an exact pin (falls back to a search for `venue`). */
   venueMapUrl?: string;
   templateId: number;
+  /** Language of the invitation's standard copy. Defaults to English. */
+  locale?: "en" | "si" | "ta";
   /** Who is who. Drives wording such as "their daughter" / "their son". */
   partnerARole?: PartnerRole;
   partnerBRole?: PartnerRole;

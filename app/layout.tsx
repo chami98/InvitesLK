@@ -11,6 +11,8 @@ import {
   Jost,
   Libre_Baskerville,
   Lora,
+  Noto_Sans_Sinhala,
+  Noto_Sans_Tamil,
   Nunito,
   Outfit,
   Parisienne,
@@ -56,7 +58,13 @@ const parisienne = Parisienne({
   variable: "--font-parisienne",
 });
 
+// Not preloaded: browsers only fetch these when a page actually contains Sinhala or Tamil.
+const notoSinhala = Noto_Sans_Sinhala({ subsets: ["sinhala"], variable: "--font-noto-sinhala", preload: false });
+const notoTamil = Noto_Sans_Tamil({ subsets: ["tamil"], variable: "--font-noto-tamil", preload: false });
+
 const fontVariables = [
+  notoSinhala.variable,
+  notoTamil.variable,
   playfair.variable,
   lora.variable,
   inter.variable,

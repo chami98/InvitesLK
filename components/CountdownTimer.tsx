@@ -8,6 +8,7 @@ import { googleCalendarUrl } from "@/lib/calendar";
 import { shareOnWhatsApp } from "@/lib/share";
 import type { CoupleInvite, WeddingTheme } from "@/lib/data";
 import type { EventStatus } from "@/lib/event";
+import type { Dictionary } from "@/lib/i18n";
 import { revealViewport } from "@/lib/motion";
 import { motion } from "framer-motion";
 import { CalendarHeart, CalendarPlus } from "lucide-react";
@@ -19,26 +20,25 @@ type CountdownTimerProps = {
   status: EventStatus;
   initialNow: number;
   inviteeName: string;
+  t: Dictionary;
 };
 
-const COPY = {
-  upcoming: { badge: "Counting down", title: "Until the big day" },
-  today: { badge: "It’s today", title: "Today’s the day" },
-  past: { badge: "With gratitude", title: "Thank you for celebrating with us" },
-} as const;
-
-export function CountdownTimer({ theme, templateId, couple, status, initialNow, inviteeName }: CountdownTimerProps) {
+export function CountdownTimer({ theme, templateId, couple, status, initialNow, inviteeName, t }: CountdownTimerProps) {
   const isDark = [4, 8, 12, 14].includes(templateId);
   const accent = theme.colors.accentText;
   const now = useNow(initialNow, 1000);
 
   const minutesLeft = Math.max(0, Math.floor(((status.startsAt ?? now) - now) / 60_000));
   const units = [
-    { value: Math.floor(minutesLeft / 1440), label: "Days" },
-    { value: Math.floor((minutesLeft % 1440) / 60), label: "Hours" },
-    { value: minutesLeft % 60, label: "Minutes" },
+    { value: Math.floor(minutesLeft / 1440), label: t.days },
+    { value: Math.floor((minutesLeft % 1440) / 60), label: t.hours },
+    { value: minutesLeft % 60, label: t.minutes },
   ];
-  const copy = COPY[status.phase];
+  const copy = {
+    upcoming: { badge: t.countingDown, title: t.untilTheBigDay },
+    today: { badge: t.itsToday, title: t.todaysTheDay },
+    past: { badge: t.withGratitude, title: t.thankYou },
+  }[status.phase];
   const couplesNames = `${couple.partnerA} & ${couple.partnerB}`;
   const googleUrl = googleCalendarUrl(couple);
   const action =

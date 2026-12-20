@@ -27,6 +27,7 @@ export async function fetchCouple(slug: string): Promise<CoupleInvite | undefine
       partnerARole: data.partner_a_role ?? undefined,
       partnerBRole: data.partner_b_role ?? undefined,
       hosts: data.hosts ?? undefined,
+      locale: data.locale ?? undefined,
       rsvpDeadline: data.rsvp_deadline ?? undefined,
       maxGuests: data.max_guests ?? undefined,
       gallery: pickGallery(hashSlug(data.slug)),

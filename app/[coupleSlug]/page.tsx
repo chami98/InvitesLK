@@ -1,13 +1,14 @@
 import { InvitationClient } from "@/components/InvitationClient";
 import { fetchCouple } from "@/lib/couples";
 import { getThemeForTemplateId } from "@/lib/data";
+import { toLocale } from "@/lib/i18n";
 import { sanitizeInviteName } from "@/lib/invite";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 type PageProps = {
   params: Promise<{ coupleSlug: string }>;
-  searchParams: Promise<{ invite?: string | string[] }>;
+  searchParams: Promise<{ invite?: string | string[]; lang?: string | string[] }>;
 };
 
 /** Read once per request; the client keeps it fresh after hydration. */
@@ -50,6 +51,8 @@ export default async function CoupleInvitePage({ params, searchParams }: PagePro
       theme={theme}
       inviteeName={inviteeName}
       initialNow={currentTime()}
+      // ?lang=si or ?lang=ta previews a translation.
+      locale={toLocale(sp.lang ?? couple.locale)}
     />
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatedBlock } from "@/components/AnimatedBlock";
+import { initial } from "@/lib/i18n";
 import { headingStyle } from "@/components/ThemeWrapper";
 import { WeddingDate } from "@/components/WeddingDate";
 import { VenueLink } from "@/components/VenueLink";
@@ -11,7 +12,7 @@ import type { TemplateProps } from "./types";
 export function Template12({ theme, inviteeName, couple, onOpenRSVP }: TemplateProps) {
   const { colors } = theme;
   const gold = colors.accent;
-  const mono = `${couple.partnerA[0]}${couple.partnerB[0]}`;
+  const mono = `${initial(couple.partnerA)}${initial(couple.partnerB)}`;
 
   const stars = [
     [8, 12], [18, 5], [30, 20], [45, 8], [55, 18], [70, 4], [82, 14], [92, 7],

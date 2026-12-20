@@ -1,6 +1,8 @@
 "use client";
 
+import { fontStack } from "@/components/ThemeWrapper";
 import type { WeddingTheme } from "@/lib/data";
+import { getDictionary, initial, type Locale } from "@/lib/i18n";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
@@ -11,6 +13,7 @@ type EnvelopeIntroProps = {
   partnerA: string;
   partnerB: string;
   inviteeName: string;
+  locale: Locale;
   /** Called synchronously on the opening tap (a user gesture), e.g. to start music. */
   onOpenStart?: () => void;
   /** Called once the envelope has finished opening; parent should unmount this inside AnimatePresence. */
@@ -28,6 +31,7 @@ export function EnvelopeIntro({
   partnerA,
   partnerB,
   inviteeName,
+  locale,
   onOpenStart,
   onOpened,
 }: EnvelopeIntroProps) {
@@ -36,8 +40,9 @@ export function EnvelopeIntro({
   const { colors, fonts } = theme;
   const surface = colors.surface ?? colors.background;
   const border = colors.border ?? colors.accent;
-  const headingFont = `var(${fonts.headingVar}), serif`;
-  const initials = `${partnerA.charAt(0)}${partnerB.charAt(0)}`.toUpperCase();
+  const headingFont = fontStack(fonts.headingVar, "serif");
+  const initials = `${initial(partnerA)}${initial(partnerB)}`;
+  const t = getDictionary(locale);
 
   // Keep the page pinned to the top while the envelope is showing.
   useEffect(() => {
@@ -66,12 +71,13 @@ export function EnvelopeIntro({
   return (
     <motion.div
       role="region"
+      lang={locale}
       aria-label="Invitation envelope"
       className="fixed inset-0 z-[100] motion-reduce:hidden flex flex-col items-center justify-center overflow-hidden px-4"
       style={{
         backgroundColor: colors.background,
         color: colors.foreground,
-        fontFamily: `var(${fonts.bodyVar}), system-ui, sans-serif`,
+        fontFamily: fontStack(fonts.bodyVar, "sans-serif"),
       }}
       initial={{ opacity: 1 }}
       exit={{ opacity: 0, scale: 1.08 }}
@@ -92,7 +98,7 @@ export function EnvelopeIntro({
         transition={{ duration: 0.6, ease: easeOut }}
       >
         <p className="text-xs uppercase tracking-[0.35em]" style={{ color: colors.muted }}>
-          {`Dear ${inviteeName || "Guest"}`}
+          {`${t.dear} ${inviteeName || t.guest}`}
         </p>
         <p className="mt-3 text-3xl sm:text-4xl" style={{ fontFamily: headingFont }}>
           {partnerA} &amp; {partnerB}
@@ -146,7 +152,7 @@ export function EnvelopeIntro({
             className="text-[10px] uppercase tracking-[0.3em] sm:text-xs"
             style={{ color: colors.muted }}
           >
-            Together with their families
+            {t.togetherWithFamilies}
           </span>
           <span
             className="mt-2 text-xl leading-tight sm:text-2xl"
@@ -256,7 +262,7 @@ export function EnvelopeIntro({
         animate={isOpening ? { opacity: 0 } : { opacity: 1, scale: [1, 1.05, 1] }}
         transition={isOpening ? { duration: 0.3 } : { duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
       >
-        Tap to open
+        {t.tapToOpen}
       </motion.span>
       </button>
 

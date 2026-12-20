@@ -61,3 +61,14 @@ body {
     transform: none !important;
   }
 }
+
+/* Sinhala and Tamil: letter spacing splits their ligatures, and tight line height clips vowel signs. */
+:lang(si) *,
+:lang(ta) * {
+  letter-spacing: normal !important;
+}
+
+:lang(si) .leading-none,
+:lang(ta) .leading-none {
+  line-height: 1.4;
+}
