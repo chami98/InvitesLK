@@ -7,7 +7,7 @@ export function VenueLink({ couple }: { couple: Pick<CoupleInvite, "venue" | "ve
       href={getVenueMapsLink(couple)}
       target="_blank"
       rel="noopener noreferrer"
-      className="underline decoration-dotted decoration-1 underline-offset-4 transition hover:opacity-75"
+      className="inline-block py-3.5 -my-3.5 underline decoration-dotted decoration-1 underline-offset-4 transition hover:opacity-75"
       aria-label={`${couple.venue} — open in Google Maps`}
     >
       {couple.venue}

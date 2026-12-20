@@ -24,6 +24,10 @@ export function CreateWeddingForm() {
     venueMapUrl: "",
     templateId: "1",
     rsvpPin: "",
+    hosts: "",
+    partnerARole: "",
+    rsvpDeadline: "",
+    maxGuests: "",
   });
 
   const [loading, setLoading] = useState(false);
@@ -53,6 +57,8 @@ export function CreateWeddingForm() {
         body: JSON.stringify({
           ...formData,
           date: formattedDate,
+          partnerBRole:
+            formData.partnerARole === "bride" ? "groom" : formData.partnerARole === "groom" ? "bride" : "",
         }),
       });
 
@@ -71,6 +77,10 @@ export function CreateWeddingForm() {
         venueMapUrl: "",
         templateId: "1",
         rsvpPin: "",
+        hosts: "",
+        partnerARole: "",
+        rsvpDeadline: "",
+        maxGuests: "",
       });
 
       // Redirect after success
@@ -202,6 +212,53 @@ export function CreateWeddingForm() {
           </p>
         </div>
 
+        {/* Hosts and RSVP rules (all optional) */}
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="block text-sm font-medium text-slate-300">
+            Hosts’ line (optional)
+            <input
+              type="text"
+              placeholder="e.g., Mr. & Mrs. Sunil Perera"
+              maxLength={160}
+              name="hosts"
+              value={formData.hosts}
+              onChange={handleChange}
+              className="mt-2 w-full rounded-xl border border-slate-600/50 bg-slate-900/50 px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 outline-none transition"
+            />
+          </label>
+          <label className="block text-sm font-medium text-slate-300">
+            Partner A is the
+            <select name="partnerARole" value={formData.partnerARole} onChange={handleChange}
+              className="mt-2 w-full rounded-xl border border-slate-600/50 bg-slate-900/50 px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 outline-none transition">
+              <option value="">Not specified</option>
+              <option value="bride">Bride</option>
+              <option value="groom">Groom</option>
+            </select>
+          </label>
+          <label className="block text-sm font-medium text-slate-300">
+            RSVP deadline (default: 7 days before)
+            <input
+              type="date"
+              name="rsvpDeadline"
+              value={formData.rsvpDeadline}
+              onChange={handleChange}
+              className="mt-2 w-full rounded-xl border border-slate-600/50 bg-slate-900/50 px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 outline-none transition"
+            />
+          </label>
+          <label className="block text-sm font-medium text-slate-300">
+            Max guests per invitation (default: 10)
+            <input
+              type="number"
+              min={1}
+              max={20}
+              name="maxGuests"
+              value={formData.maxGuests}
+              onChange={handleChange}
+              className="mt-2 w-full rounded-xl border border-slate-600/50 bg-slate-900/50 px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 outline-none transition"
+            />
+          </label>
+        </div>
+
         {/* RSVP PIN */}
         <div>
           <label className="block text-sm font-medium text-slate-300">
@@ -258,7 +315,7 @@ export function CreateWeddingForm() {
       <div className="mt-8 rounded-lg border border-blue-500/30 bg-blue-500/10 p-4">
         <h3 className="text-sm font-semibold text-blue-400">After Creating</h3>
         <ul className="mt-3 space-y-2 text-sm text-blue-300">
-          <li className="flex items-center gap-2"><span>✓</span> Your invitation will be live at /{formData.partnerA && formData.partnerB ? `${formData.partnerA.toLowerCase()}-${formData.partnerB.toLowerCase()}` : "[slug]"}</li>
+          <li className="flex items-center gap-2"><span>✓</span> Your invitation will be live at /{formData.partnerA && formData.partnerB ? `${formData.partnerA.toLowerCase()}-${formData.partnerB.toLowerCase()}` : "your-names"}</li>
           <li className="flex items-center gap-2"><span>✓</span> Share the invitation URL with guests to collect RSVPs</li>
           <li className="flex items-center gap-2"><span>✓</span> Use your PIN to access the RSVP dashboard</li>
           <li className="flex items-center gap-2"><span>✓</span> Set up seating arrangements from the RSVP dashboard</li>

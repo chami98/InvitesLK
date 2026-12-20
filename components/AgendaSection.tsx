@@ -2,7 +2,9 @@
 
 import { headingStyle } from "@/components/ThemeWrapper";
 import type { AgendaItem, CoupleInvite, WeddingTheme } from "@/lib/data";
-import { motion, useReducedMotion } from "framer-motion";
+import type { EventPhase } from "@/lib/event";
+import { revealViewport } from "@/lib/motion";
+import { motion } from "framer-motion";
 import {
   CalendarClock,
   Camera,
@@ -21,6 +23,13 @@ type AgendaSectionProps = {
   theme: WeddingTheme;
   templateId: number;
   couple: CoupleInvite;
+  phase: EventPhase;
+};
+
+const INTRO: Record<EventPhase, string> = {
+  upcoming: "Here's how we'll celebrate. Times are a guide and we'll keep things wonderfully relaxed.",
+  today: "Here's how we're celebrating today.",
+  past: "Here's how the day unfolded.",
 };
 
 function getAgendaIcon(title: string): LucideIcon {
@@ -37,13 +46,12 @@ function getAgendaIcon(title: string): LucideIcon {
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-export function AgendaSection({ theme, templateId, couple }: AgendaSectionProps) {
+export function AgendaSection({ theme, templateId, couple, phase }: AgendaSectionProps) {
   const { agenda } = couple;
   if (!agenda.length) return null;
 
   const isDark = [4, 8, 12, 14, 17].includes(templateId);
-  const reducedMotion = useReducedMotion();
-  const accent = theme.colors.accent;
+  const accent = theme.colors.accentText;
   const surface = theme.colors.surface ?? theme.colors.background;
 
   return (
@@ -59,9 +67,10 @@ export function AgendaSection({ theme, templateId, couple }: AgendaSectionProps)
         {/* ── Section header ── */}
         <motion.div
           className="flex flex-col items-center gap-3 text-center sm:gap-4"
-          initial={reducedMotion ? false : { opacity: 0, y: 28 }}
+          data-reveal
+          initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={revealViewport}
           transition={{ duration: 0.6, ease }}
         >
           <div
@@ -91,7 +100,7 @@ export function AgendaSection({ theme, templateId, couple }: AgendaSectionProps)
           </div>
 
           <p className="max-w-md text-pretty text-sm leading-relaxed text-[color:var(--theme-muted)] sm:text-base">
-            Here&apos;s how we&apos;ll celebrate — times are a guide and we&apos;ll keep things wonderfully relaxed.
+            {INTRO[phase]}
           </p>
         </motion.div>
 
@@ -115,10 +124,11 @@ export function AgendaSection({ theme, templateId, couple }: AgendaSectionProps)
                 <motion.li
                   key={`${item.time}-${item.title}-${i}`}
                   className={`relative mb-8 last:mb-0 sm:mb-10`}
-                  initial={reducedMotion ? false : { opacity: 0, y: 28 }}
+                  data-reveal
+          initial={{ opacity: 0, y: 28 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.12 }}
-                  transition={{ duration: 0.55, delay: i * 0.09, ease }}
+                  viewport={revealViewport}
+                  transition={{ duration: 0.55, ease }}
                 >
                   {/* Dot on the rail */}
                   <div
@@ -127,7 +137,7 @@ export function AgendaSection({ theme, templateId, couple }: AgendaSectionProps)
                   >
                     {/* Ping ring */}
                     <span
-                      className="absolute h-8 w-8 -translate-x-1/2 -translate-y-1/2 animate-ping rounded-full opacity-[0.18]"
+                      className="absolute h-8 w-8 -translate-x-1/2 -translate-y-1/2 animate-ping motion-reduce:hidden rounded-full opacity-[0.18]"
                       style={{ backgroundColor: accent }}
                     />
                     {/* Dot circle */}

@@ -1,3 +1,4 @@
+import { parseEventDay } from "@/lib/event";
 import { supabase } from "@/lib/supabase";
 import { MOCK_COUPLES, WEDDING_TEMPLATES } from "@/lib/data";
 import { NextResponse } from "next/server";
@@ -75,6 +76,7 @@ export async function POST(request: Request) {
   }
 
   const { partnerA, partnerB, date, venue, venueMapUrl, templateId, rsvpPin } = body;
+  const { hosts, partnerARole, partnerBRole, rsvpDeadline, maxGuests } = body;
 
   // Validation
   if (!partnerA || typeof partnerA !== "string" || partnerA.trim().length < 1) {
@@ -125,6 +127,19 @@ export async function POST(request: Request) {
     );
   }
 
+  const isRole = (v: unknown) => v === "bride" || v === "groom";
+  const guests = Number(maxGuests);
+  if (maxGuests && !(Number.isInteger(guests) && guests >= 1 && guests <= 20)) {
+    return NextResponse.json({ error: "Guest limit must be between 1 and 20" }, { status: 400 });
+  }
+  if (rsvpDeadline && parseEventDay(String(rsvpDeadline)) === null) {
+    return NextResponse.json({ error: "RSVP deadline is not a valid date" }, { status: 400 });
+  }
+  // Square brackets are how unfilled template text looks; never let it reach guests.
+  if ([partnerA, partnerB, venue, hosts].some((v) => typeof v === "string" && /[[\]]/.test(v))) {
+    return NextResponse.json({ error: "Please remove square brackets" }, { status: 400 });
+  }
+
   const slug = generateSlug(partnerA, partnerB);
 
   // Check if slug already exists
@@ -160,6 +175,11 @@ export async function POST(request: Request) {
       venue: venue.trim(),
       // Only sent when provided, so databases without the column keep working.
       ...(mapUrl ? { venue_map_url: mapUrl } : {}),
+      ...(typeof hosts === "string" && hosts.trim() ? { hosts: hosts.trim().slice(0, 160) } : {}),
+      ...(isRole(partnerARole) ? { partner_a_role: partnerARole } : {}),
+      ...(isRole(partnerBRole) ? { partner_b_role: partnerBRole } : {}),
+      ...(rsvpDeadline ? { rsvp_deadline: String(rsvpDeadline) } : {}),
+      ...(maxGuests ? { max_guests: guests } : {}),
       template_id: templateNum,
       rsvp_pin: rsvpPin.trim(),
     })

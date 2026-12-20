@@ -1,6 +1,8 @@
 "use client";
 
+import { fontStack } from "@/components/ThemeWrapper";
 import type { WeddingTheme } from "@/lib/data";
+import { getDictionary, initial, type Locale } from "@/lib/i18n";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
@@ -11,7 +13,7 @@ type EnvelopeIntroProps = {
   partnerA: string;
   partnerB: string;
   inviteeName: string;
-  reducedMotion: boolean;
+  locale: Locale;
   /** Called synchronously on the opening tap (a user gesture), e.g. to start music. */
   onOpenStart?: () => void;
   /** Called once the envelope has finished opening; parent should unmount this inside AnimatePresence. */
@@ -29,7 +31,7 @@ export function EnvelopeIntro({
   partnerA,
   partnerB,
   inviteeName,
-  reducedMotion,
+  locale,
   onOpenStart,
   onOpened,
 }: EnvelopeIntroProps) {
@@ -38,8 +40,9 @@ export function EnvelopeIntro({
   const { colors, fonts } = theme;
   const surface = colors.surface ?? colors.background;
   const border = colors.border ?? colors.accent;
-  const headingFont = `var(${fonts.headingVar}), serif`;
-  const initials = `${partnerA.charAt(0)}${partnerB.charAt(0)}`.toUpperCase();
+  const headingFont = fontStack(fonts.headingVar, "serif");
+  const initials = `${initial(partnerA)}${initial(partnerB)}`;
+  const t = getDictionary(locale);
 
   // Keep the page pinned to the top while the envelope is showing.
   useEffect(() => {
@@ -53,9 +56,9 @@ export function EnvelopeIntro({
 
   useEffect(() => {
     if (phase !== "opening") return;
-    const t = window.setTimeout(onOpened, reducedMotion ? 150 : 2300);
+    const t = window.setTimeout(onOpened, 2300);
     return () => window.clearTimeout(t);
-  }, [phase, reducedMotion, onOpened]);
+  }, [phase, onOpened]);
 
   const open = () => {
     if (phase !== "closed") return;
@@ -64,19 +67,21 @@ export function EnvelopeIntro({
   };
 
   const isOpening = phase === "opening";
-  const t = (seconds: number) => (reducedMotion ? 0 : seconds);
-
+  
   return (
     <motion.div
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden px-4"
+      role="region"
+      lang={locale}
+      aria-label="Invitation envelope"
+      className="fixed inset-0 z-[100] motion-reduce:hidden flex flex-col items-center justify-center overflow-hidden px-4"
       style={{
         backgroundColor: colors.background,
         color: colors.foreground,
-        fontFamily: `var(${fonts.bodyVar}), system-ui, sans-serif`,
+        fontFamily: fontStack(fonts.bodyVar, "sans-serif"),
       }}
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0, scale: reducedMotion ? 1 : 1.08 }}
-      transition={{ duration: t(0.7), ease: easeOut }}
+      exit={{ opacity: 0, scale: 1.08 }}
+      transition={{ duration: 0.7, ease: easeOut }}
     >
       <div
         className="pointer-events-none absolute inset-0"
@@ -88,26 +93,30 @@ export function EnvelopeIntro({
 
       <motion.div
         className="relative mb-10 text-center"
-        initial={{ opacity: 0, y: -12 }}
+        // Never start invisible: these names are the largest paint and must not wait for scripts.
+        initial={{ y: -12 }}
         animate={isOpening ? { opacity: 0, y: -12 } : { opacity: 1, y: 0 }}
-        transition={{ duration: t(0.6), ease: easeOut }}
+        transition={{ duration: 0.6, ease: easeOut }}
       >
         <p className="text-xs uppercase tracking-[0.35em]" style={{ color: colors.muted }}>
-          {inviteeName ? `Dear ${inviteeName}` : "You're invited"}
+          {`${t.dear} ${inviteeName || t.guest}`}
         </p>
         <p className="mt-3 text-3xl sm:text-4xl" style={{ fontFamily: headingFont }}>
           {partnerA} &amp; {partnerB}
         </p>
       </motion.div>
 
-      <motion.button
+      <button
         type="button"
         onClick={open}
         disabled={isOpening}
-        aria-label="Open invitation"
-        className="relative aspect-[3/2] w-[min(86vw,26rem)] cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-offset-4"
-        style={{ perspective: "1200px", ["--tw-ring-color" as string]: colors.accent }}
-        initial={{ opacity: 0, y: 24, scale: 0.96 }}
+        className="relative flex cursor-pointer flex-col items-center rounded-lg"
+      >
+      <motion.span
+        aria-hidden
+        className="relative block aspect-[3/2] w-[min(86vw,26rem)]"
+        style={{ perspective: "1200px" }}
+        initial={{ y: 24, scale: 0.96 }}
         animate={
           isOpening
             ? { opacity: 1, y: 60, scale: 1 }
@@ -115,13 +124,10 @@ export function EnvelopeIntro({
         }
         transition={
           isOpening
-            ? { duration: t(0.8), delay: t(0.8), ease: easeOut }
+            ? { duration: 0.8, delay: 0.8, ease: easeOut }
             : {
-                opacity: { duration: t(0.8), ease: easeOut },
-                scale: { duration: t(0.8), ease: easeOut },
-                y: reducedMotion
-                  ? { duration: 0 }
-                  : { duration: 3, repeat: Infinity, ease: "easeInOut", delay: 0.8 },
+                scale: { duration: 0.8, ease: easeOut },
+                y: { duration: 3, repeat: Infinity, ease: "easeInOut", delay: 0.8 },
               }
         }
       >
@@ -140,13 +146,13 @@ export function EnvelopeIntro({
           }}
           initial={{ y: 0 }}
           animate={isOpening ? { y: "-62%" } : { y: 0 }}
-          transition={{ duration: t(0.9), delay: t(0.75), ease: easeOut }}
+          transition={{ duration: 0.9, delay: 0.75, ease: easeOut }}
         >
           <span
             className="text-[10px] uppercase tracking-[0.3em] sm:text-xs"
             style={{ color: colors.muted }}
           >
-            Together with their families
+            {t.togetherWithFamilies}
           </span>
           <span
             className="mt-2 text-xl leading-tight sm:text-2xl"
@@ -192,7 +198,7 @@ export function EnvelopeIntro({
           }}
           initial={{ rotateX: 0 }}
           animate={isOpening ? { rotateX: 180 } : { rotateX: 0 }}
-          transition={{ duration: t(0.6), delay: t(0.2), ease: "easeInOut" }}
+          transition={{ duration: 0.6, delay: 0.2, ease: "easeInOut" }}
           onUpdate={(latest) => {
             if (!flapBehind && typeof latest.rotateX === "number" && latest.rotateX > 90) {
               setFlapBehind(true);
@@ -230,41 +236,36 @@ export function EnvelopeIntro({
 
         {/* Wax seal */}
         <motion.span
-          className="absolute left-1/2 top-[56%] z-[5] flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-sm font-semibold tracking-wider text-white shadow-lg sm:h-16 sm:w-16 sm:text-base"
+          className="absolute left-1/2 top-[56%] z-[5] flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-sm font-semibold tracking-wider shadow-lg sm:h-16 sm:w-16 sm:text-base"
           style={{
-            backgroundColor: colors.accent,
+            backgroundColor: colors.accentText,
+            color: colors.onAccent,
             backgroundImage:
               "radial-gradient(circle at 35% 30%, rgba(255,255,255,0.35), transparent 55%), radial-gradient(circle at 70% 75%, rgba(0,0,0,0.25), transparent 60%)",
             boxShadow: `0 0 0 3px ${colors.accent}55, 0 8px 18px rgba(0,0,0,0.25)`,
             fontFamily: headingFont,
           }}
-          initial={{ scale: 0, opacity: 0 }}
+          initial={false}
           animate={isOpening ? { scale: 1.4, opacity: 0 } : { scale: 1, opacity: 1 }}
           transition={
             isOpening
-              ? { duration: t(0.35), ease: "easeIn" }
-              : { duration: t(0.5), delay: t(0.5), type: reducedMotion ? "tween" : "spring", bounce: 0.4 }
+              ? { duration: 0.35, ease: "easeIn" }
+              : { duration: 0.5, delay: 0.5, type: "spring", bounce: 0.4 }
           }
         >
           {initials}
         </motion.span>
-      </motion.button>
-
-      <motion.p
-        className="relative mt-10 text-xs uppercase tracking-[0.3em]"
-        style={{ color: colors.muted }}
-        initial={{ opacity: 0 }}
-        animate={isOpening ? { opacity: 0 } : { opacity: [0.4, 1, 0.4] }}
-        transition={
-          isOpening
-            ? { duration: t(0.3) }
-            : reducedMotion
-              ? { duration: 0 }
-              : { duration: 2.2, repeat: Infinity, ease: "easeInOut", delay: 1 }
-        }
+      </motion.span>
+      <motion.span
+        className="mt-8 flex min-h-11 items-center rounded-full border px-6 text-sm font-semibold uppercase tracking-[0.3em]"
+        style={{ color: colors.foreground, borderColor: colors.accentText }}
+        animate={isOpening ? { opacity: 0 } : { opacity: 1, scale: [1, 1.05, 1] }}
+        transition={isOpening ? { duration: 0.3 } : { duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
       >
-        Tap to open
-      </motion.p>
+        {t.tapToOpen}
+      </motion.span>
+      </button>
+
     </motion.div>
   );
 }

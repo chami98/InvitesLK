@@ -35,3 +35,7 @@ yarn-error.log*
 next-env.d.ts
 MARKETING_PLAN.md
 MARKETING_RESEARCH.md
+
+# playwright
+/test-results/
+/playwright-report/

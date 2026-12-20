@@ -1,8 +1,10 @@
 "use client";
 
 import { headingStyle } from "@/components/ThemeWrapper";
+import { VenueMap } from "@/components/VenueMap";
 import { getVenueEmbedUrl, getVenueMapsLink, type CoupleInvite, type WeddingTheme } from "@/lib/data";
-import { motion, useReducedMotion } from "framer-motion";
+import { revealViewport } from "@/lib/motion";
+import { motion } from "framer-motion";
 import { MapPin, Navigation } from "lucide-react";
 
 type VenueMapSectionProps = {
@@ -15,8 +17,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 export function VenueMapSection({ theme, templateId, couple }: VenueMapSectionProps) {
   const isDark = [4, 8, 12, 14, 17].includes(templateId);
-  const reducedMotion = useReducedMotion();
-  const accent = theme.colors.accent;
+  const accent = theme.colors.accentText;
 
   return (
     <section
@@ -28,9 +29,10 @@ export function VenueMapSection({ theme, templateId, couple }: VenueMapSectionPr
         {/* ── Section header ── */}
         <motion.div
           className="flex flex-col items-center gap-3 text-center sm:gap-4"
-          initial={reducedMotion ? false : { opacity: 0, y: 28 }}
+          data-reveal
+          initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={revealViewport}
           transition={{ duration: 0.6, ease }}
         >
           <div
@@ -68,18 +70,16 @@ export function VenueMapSection({ theme, templateId, couple }: VenueMapSectionPr
         <motion.div
           className="mt-10 overflow-hidden rounded-2xl border shadow-sm sm:mt-12"
           style={{ borderColor: isDark ? "rgba(255,255,255,0.1)" : `${accent}28` }}
-          initial={reducedMotion ? false : { opacity: 0, y: 28 }}
+          data-reveal
+          initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={revealViewport}
           transition={{ duration: 0.6, delay: 0.1, ease }}
         >
-          <iframe
-            title={`Map of ${couple.venue}`}
-            src={getVenueEmbedUrl(couple.venue)}
-            className="block h-72 w-full border-0 sm:h-96"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
+          <VenueMap
+            venue={couple.venue}
+            embedUrl={getVenueEmbedUrl(couple.venue)}
+            mapsLink={getVenueMapsLink(couple)}
           />
         </motion.div>
 
@@ -88,8 +88,8 @@ export function VenueMapSection({ theme, templateId, couple }: VenueMapSectionPr
             href={getVenueMapsLink(couple)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] shadow-md transition hover:-translate-y-0.5 hover:shadow-lg"
-            style={{ backgroundColor: accent, color: isDark ? "#111" : "#fff" }}
+            className="inline-flex min-h-11 items-center gap-2 rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] shadow-md transition hover:-translate-y-0.5 hover:shadow-lg"
+            style={{ backgroundColor: accent, color: theme.colors.onAccent }}
           >
             <Navigation className="h-4 w-4" aria-hidden />
             Get Directions

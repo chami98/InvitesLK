@@ -1,5 +1,6 @@
 import { supabase } from "@/lib/supabase";
-import { getCoupleBySlug } from "@/lib/data";
+import { fetchCouple } from "@/lib/couples";
+import { DEFAULT_MAX_GUESTS, getEventStatus } from "@/lib/event";
 import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
@@ -21,12 +22,23 @@ export async function POST(request: Request) {
   }
 
   // Validate couple exists
-  if (!getCoupleBySlug(coupleSlug)) {
+  const couple = await fetchCouple(coupleSlug);
+  if (!couple) {
     return NextResponse.json({ error: "Invalid invitation" }, { status: 404 });
+  }
+  if (!getEventStatus(couple, Date.now()).rsvpOpen) {
+    return NextResponse.json({ error: "RSVPs for this wedding are now closed." }, { status: 403 });
   }
 
   const size = Number(partySize);
-  const validSize = Number.isInteger(size) && size >= 1 && size <= 20 ? size : 1;
+  const maxGuests = couple.maxGuests ?? DEFAULT_MAX_GUESTS;
+  if (attendance !== "not_attending" && !(Number.isInteger(size) && size >= 1 && size <= maxGuests)) {
+    return NextResponse.json(
+      { error: `This invitation is for up to ${maxGuests} guests.` },
+      { status: 400 },
+    );
+  }
+  const validSize = attendance === "not_attending" ? 1 : size;
 
   const validMeal = ["vegetarian", "non_vegetarian", "no_preference"].includes(mealPreference)
     ? mealPreference

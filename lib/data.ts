@@ -9,6 +9,10 @@ export type WeddingTheme = {
     background: string;
     foreground: string;
     accent: string;
+    /** Accent darkened (or lightened) enough for small text: at least 4.5:1. */
+    accentText: string;
+    /** Text colour on a solid accentText fill. */
+    onAccent: string;
     muted: string;
     surface?: string;
     border?: string;
@@ -24,6 +28,7 @@ export type GalleryImage = {
   src: string;
   alt: string;
   caption?: string;
+  credit?: { author: string; licence: string; url: string };
 };
 
 export type AgendaItem = {
@@ -35,6 +40,8 @@ export type AgendaItem = {
   location?: string;
 };
 
+export type PartnerRole = "bride" | "groom";
+
 export type CoupleInvite = {
   slug: string;
   partnerA: string;
@@ -44,6 +51,17 @@ export type CoupleInvite = {
   /** Optional Google Maps link for an exact pin (falls back to a search for `venue`). */
   venueMapUrl?: string;
   templateId: number;
+  /** Language of the invitation's standard copy. Defaults to English. */
+  locale?: "en" | "si" | "ta";
+  /** Who is who. Drives wording such as "their daughter" / "their son". */
+  partnerARole?: PartnerRole;
+  partnerBRole?: PartnerRole;
+  /** Hosts' line, normally partnerA's parents, e.g. "Mr. & Mrs. Sunil Perera". */
+  hosts?: string;
+  /** Last day guests can reply (YYYY-MM-DD, Sri Lanka time). Defaults to 7 days before the wedding. */
+  rsvpDeadline?: string;
+  /** Largest party size (including the guest) this invitation accepts. Defaults to 10. */
+  maxGuests?: number;
   /** Curated placeholder photos (replace with your own). */
   gallery: GalleryImage[];
   /** Wedding day timeline. */
@@ -52,107 +70,70 @@ export type CoupleInvite = {
   rsvpPin: string;
 };
 
-/** Stock wedding photography for demos — rotate by offset so each couple feels unique. */
+/**
+ * Demo photography from Wikimedia Commons (resized and cropped). Captions describe only what is
+ * pictured, never the fictional couple, and each licence requires the credit shown in the gallery.
+ */
 const WEDDING_PHOTOS: GalleryImage[] = [
   {
-    src: "https://images.unsplash.com/photo-1519741497674-611481863552?w=1600&q=80",
-    alt: "Bride and groom walking together",
-    caption: "Walking into forever",
+    src: "/gallery/poruwa-ceremony.jpg",
+    alt: "A couple standing on a flower-topped Poruwa during a wedding ceremony",
+    caption: "The Poruwa ceremony",
+    credit: { author: "Chethikapri", licence: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:A_traditional_Sri_Lankan_wedding_ceremony.jpg" },
   },
   {
-    src: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1600&q=80",
-    alt: "Wedding rings and flowers",
-    caption: "Details that tell our story",
+    src: "/gallery/kandyan-attire.jpg",
+    alt: "Kandyan bridal and groom attire with a cascading white bouquet",
+    caption: "Kandyan wedding dress",
+    credit: { author: "ChanakaW", licence: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Sri_lankan_Bride_and_Groom.png" },
   },
   {
-    src: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1600&q=80",
-    alt: "Couple embracing outdoors",
-    caption: "Golden hour, golden hearts",
+    src: "/gallery/traditional-welcome.jpg",
+    alt: "Kandyan dancers and drummers performing a traditional welcome",
+    caption: "A traditional welcome",
+    credit: { author: "Wildphotosapiens", licence: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Sri_Lankan_Wedding.jpg" },
   },
   {
-    src: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=1600&q=80",
-    alt: "Wedding reception tables",
-    caption: "Where we'll celebrate with you",
+    src: "/gallery/kiribath.jpg",
+    alt: "Squares of kiribath, Sri Lankan milk rice, served on a glass plate",
+    caption: "Kiribath",
+    credit: { author: "AntanO", licence: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Kiribath.jpg" },
   },
   {
-    src: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=1600&q=80",
-    alt: "Bouquet close-up",
-    caption: "Blooms for the big day",
+    src: "/gallery/saree-bouquet.jpg",
+    alt: "A teal and white saree with a matching bouquet",
+    caption: "Saree and blooms",
+    credit: { author: "M A Rangani", licence: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Sri_Lankan_bridesmaid_wearing_a_Kandyan_saree.jpg" },
   },
   {
-    src: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=1600&q=80",
-    alt: "First dance",
-    caption: "Our first dance",
+    src: "/gallery/wedding-dancers.jpg",
+    alt: "Ves dancers and drummers gathered at a wedding",
+    caption: "Dancers and drummers",
+    credit: { author: "Wildphotosapiens", licence: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Sri_Lankan_Wedding_Dancers.jpg" },
   },
   {
-    src: "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1600&q=80",
-    alt: "Champagne toast",
-    caption: "Cheers to love",
+    src: "/gallery/lotus-flowers.jpg",
+    alt: "Rows of pink lotus flowers in buckets",
+    caption: "Lotus blooms",
+    credit: { author: "Pierre André Leclercq", licence: "CC0", url: "https://commons.wikimedia.org/wiki/File:Kelaniya_Raja_Maha_Vihara%27_temple,_offerings_Sacred_Lotus_flowers.jpg" },
   },
   {
-    src: "https://images.unsplash.com/photo-1531058020387-3be344556be6?w=1600&q=80",
-    alt: "Outdoor ceremony arch",
-    caption: "Under open skies",
+    src: "/gallery/kandyan-drummer.jpg",
+    alt: "A Kandyan drummer playing a geta bera",
+    caption: "The beat of the geta bera",
+    credit: { author: "Idobi", licence: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Kandy_0948.jpg" },
   },
   {
-    src: "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=1600&q=80",
-    alt: "Wedding party celebration",
-    caption: "Surrounded by our people",
+    src: "/gallery/lotus-bloom.jpg",
+    alt: "A hand holding a white lotus bud beside the water",
+    caption: "A single lotus",
+    credit: { author: "Peter van der Sluijs", licence: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Lotus_flower_Sri_Lanka.JPG" },
   },
   {
-    src: "https://images.unsplash.com/photo-1474552226712-ac0f0961a954?w=1600&q=80",
-    alt: "Couple holding hands",
-    caption: "Hand in hand",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1600&q=80",
-    alt: "Couple laughing",
-    caption: "Joy, unfiltered",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=1600&q=80",
-    alt: "Evening reception lights",
-    caption: "Lights, love, laughter",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1486746290722-483e8f1e44d2?w=1600&q=80",
-    alt: "Wedding aisle view",
-    caption: "Down the aisle",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=1600&q=80",
-    alt: "Bridal bouquet detail",
-    caption: "Soft petals & promises",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=1600&q=80",
-    alt: "Couple sunset silhouette",
-    caption: "Sunset with you",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1460978812857-470ed1c77af0?w=1600&q=80",
-    alt: "Wedding signage",
-    caption: "This way to forever",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1533488765986-dfa2a9939acd?w=1600&q=80",
-    alt: "Table setting candles",
-    caption: "Candlelit dinner",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1600&q=80",
-    alt: "Groom attire detail",
-    caption: "Classic & sharp",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80",
-    alt: "Confetti celebration",
-    caption: "And they cheered",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=1600&q=80",
-    alt: "Outdoor garden vows",
-    caption: "Among the greenery",
+    src: "/gallery/drum.jpg",
+    alt: "A drummer in traditional Kandyan dress",
+    caption: "Kandyan drumming",
+    credit: { author: "Schnobby", licence: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Kandyan_dance_4.jpg" },
   },
 ];
 
@@ -651,7 +632,9 @@ export const WEDDING_TEMPLATES: Record<number, WeddingTheme> = {
       background: "#faf8f5",
       foreground: "#1c1917",
       accent: "#b8860b",
-      muted: "#78716c",
+      accentText: "#856108",
+      onAccent: "#ffffff",
+      muted: "#6c6661",
       surface: "#fffefb",
       border: "#d4af37",
     },
@@ -664,7 +647,9 @@ export const WEDDING_TEMPLATES: Record<number, WeddingTheme> = {
       background: "#fafafa",
       foreground: "#0a0a0a",
       accent: "#404040",
-      muted: "#737373",
+      accentText: "#404040",
+      onAccent: "#ffffff",
+      muted: "#626262",
       surface: "#ffffff",
       border: "#e5e5e5",
     },
@@ -677,6 +662,8 @@ export const WEDDING_TEMPLATES: Record<number, WeddingTheme> = {
       background: "#fdf2f8",
       foreground: "#831843",
       accent: "#be185d",
+      accentText: "#b9175b",
+      onAccent: "#ffffff",
       muted: "#9d174d",
       surface: "#fff1f2",
       border: "#fbcfe8",
@@ -690,6 +677,8 @@ export const WEDDING_TEMPLATES: Record<number, WeddingTheme> = {
       background: "#0c0a09",
       foreground: "#fafaf9",
       accent: "#d4af37",
+      accentText: "#d4af37",
+      onAccent: "#0c0a09",
       muted: "#a8a29e",
       surface: "#1c1917",
       border: "#d4af37",
@@ -703,6 +692,8 @@ export const WEDDING_TEMPLATES: Record<number, WeddingTheme> = {
       background: "#f5f0e6",
       foreground: "#422006",
       accent: "#92400e",
+      accentText: "#92400e",
+      onAccent: "#ffffff",
       muted: "#78350f",
       surface: "#fef3c7",
       border: "#a16207",
@@ -716,7 +707,9 @@ export const WEDDING_TEMPLATES: Record<number, WeddingTheme> = {
       background: "#f0f9ff",
       foreground: "#0c4a6e",
       accent: "#0284c7",
-      muted: "#0369a1",
+      accentText: "#02669a",
+      onAccent: "#ffffff",
+      muted: "#03669c",
       surface: "#e0f2fe",
       border: "#7dd3fc",
     },
@@ -729,6 +722,8 @@ export const WEDDING_TEMPLATES: Record<number, WeddingTheme> = {
       background: "#fff7ed",
       foreground: "#431407",
       accent: "#ea580c",
+      accentText: "#a93f09",
+      onAccent: "#ffffff",
       muted: "#9a3412",
       surface: "#ffedd5",
       border: "#fdba74",
@@ -742,11 +737,13 @@ export const WEDDING_TEMPLATES: Record<number, WeddingTheme> = {
       background: "#1e1b4b",
       foreground: "#e0e7ff",
       accent: "#c4b5fd",
-      muted: "#a5b4fc",
+      accentText: "#c4b5fd",
+      onAccent: "#1e1b4b",
+      muted: "#aab8fc",
       surface: "#312e81",
       border: "#818cf8",
     },
-    fonts: { headingVar: "--font-cormorant", bodyVar: "--font-italiana" },
+    fonts: { headingVar: "--font-cormorant", bodyVar: "--font-cormorant" },
   },
   9: {
     templateId: 9,
@@ -755,7 +752,9 @@ export const WEDDING_TEMPLATES: Record<number, WeddingTheme> = {
       background: "#fafafa",
       foreground: "#171717",
       accent: "#525252",
-      muted: "#737373",
+      accentText: "#525252",
+      onAccent: "#ffffff",
+      muted: "#646464",
       surface: "#ffffff",
       border: "#d4d4d4",
     },
@@ -768,6 +767,8 @@ export const WEDDING_TEMPLATES: Record<number, WeddingTheme> = {
       background: "#f0fdf4",
       foreground: "#14532d",
       accent: "#15803d",
+      accentText: "#127136",
+      onAccent: "#ffffff",
       muted: "#166534",
       surface: "#dcfce7",
       border: "#86efac",
@@ -781,7 +782,9 @@ export const WEDDING_TEMPLATES: Record<number, WeddingTheme> = {
       background: "#f4f5f0",
       foreground: "#2a3428",
       accent: "#c07888",
-      muted: "#6b7c6a",
+      accentText: "#9b485b",
+      onAccent: "#ffffff",
+      muted: "#586657",
       surface: "#eef1e9",
       border: "#adc4a0",
     },
@@ -794,6 +797,8 @@ export const WEDDING_TEMPLATES: Record<number, WeddingTheme> = {
       background: "#060b18",
       foreground: "#dde4f5",
       accent: "#c8b86a",
+      accentText: "#c8b86a",
+      onAccent: "#060b18",
       muted: "#8898c0",
       surface: "#0d1428",
       border: "#3a5090",
@@ -807,7 +812,9 @@ export const WEDDING_TEMPLATES: Record<number, WeddingTheme> = {
       background: "#fffaf8",
       foreground: "#281820",
       accent: "#d05870",
-      muted: "#9a7080",
+      accentText: "#b7344e",
+      onAccent: "#ffffff",
+      muted: "#7f5a68",
       surface: "#fff5f4",
       border: "#f0c0c8",
     },
@@ -820,6 +827,8 @@ export const WEDDING_TEMPLATES: Record<number, WeddingTheme> = {
       background: "#180810",
       foreground: "#f5eae0",
       accent: "#d4af37",
+      accentText: "#d4af37",
+      onAccent: "#180810",
       muted: "#c09888",
       surface: "#24101a",
       border: "#7a3858",
@@ -833,7 +842,9 @@ export const WEDDING_TEMPLATES: Record<number, WeddingTheme> = {
       background: "#fdf5e2",
       foreground: "#3b2808",
       accent: "#c47c20",
-      muted: "#8a6030",
+      accentText: "#8d5917",
+      onAccent: "#ffffff",
+      muted: "#865d2f",
       surface: "#fef8eb",
       border: "#dfa040",
     },
@@ -846,6 +857,10 @@ export const WEDDING_TEMPLATES: Record<number, WeddingTheme> = {
 export const MOCK_COUPLES: CoupleInvite[] = [
   {
     slug: "supun-thilini",
+    partnerARole: "groom",
+    partnerBRole: "bride",
+    hosts: "Mr. & Mrs. Sunil Perera",
+    maxGuests: 4,
     partnerA: "Supun",
     partnerB: "Thilini",
     date: "Saturday, December 5, 2026",
@@ -857,6 +872,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "kasun-dilrukshi",
+    partnerARole: "groom",
+    partnerBRole: "bride",
+    hosts: "Mr. & Mrs. Ranjith Fernando",
+    maxGuests: 2,
     partnerA: "Kasun",
     partnerB: "Dilrukshi",
     date: "Saturday, December 12, 2026",
@@ -868,6 +887,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "damsarani-supun",
+    partnerARole: "bride",
+    partnerBRole: "groom",
+    hosts: "Mr. & Mrs. Gamini Jayasinghe",
+    maxGuests: 5,
     partnerA: "Damsarani",
     partnerB: "Supun",
     date: "Sunday, December 6, 2026",
@@ -879,6 +902,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "nuwan-sachini",
+    partnerARole: "groom",
+    partnerBRole: "bride",
+    hosts: "Mr. & Mrs. Asoka Bandara",
+    maxGuests: 4,
     partnerA: "Nuwan",
     partnerB: "Sachini",
     date: "Saturday, December 19, 2026",
@@ -890,6 +917,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "ishara-chamara",
+    partnerARole: "bride",
+    partnerBRole: "groom",
+    hosts: "Mr. & Mrs. Lalith Wickramasinghe",
+    maxGuests: 6,
     partnerA: "Ishara",
     partnerB: "Chamara",
     date: "Sunday, December 13, 2026",
@@ -901,6 +932,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "dinesh-priyanka",
+    partnerARole: "groom",
+    partnerBRole: "bride",
+    hosts: "Mr. & Mrs. Mahinda de Silva",
+    maxGuests: 4,
     partnerA: "Dinesh",
     partnerB: "Priyanka",
     date: "Saturday, December 26, 2026",
@@ -912,6 +947,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "roshan-hansika",
+    partnerARole: "groom",
+    partnerBRole: "bride",
+    hosts: "Mr. & Mrs. Nihal Gunawardena",
+    maxGuests: 3,
     partnerA: "Roshan",
     partnerB: "Hansika",
     date: "Friday, December 4, 2026",
@@ -923,6 +962,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "asela-manasha",
+    partnerARole: "groom",
+    partnerBRole: "bride",
+    hosts: "Mr. & Mrs. Upali Dissanayake",
+    maxGuests: 5,
     partnerA: "Asela",
     partnerB: "Manasha",
     date: "Saturday, December 5, 2026",
@@ -934,6 +977,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "tharaka-sandali",
+    partnerARole: "groom",
+    partnerBRole: "bride",
+    hosts: "Mr. & Mrs. Sarath Amarasinghe",
+    maxGuests: 2,
     partnerA: "Tharaka",
     partnerB: "Sandali",
     date: "Sunday, December 20, 2026",
@@ -945,6 +992,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "pasan-hiruni",
+    partnerARole: "groom",
+    partnerBRole: "bride",
+    hosts: "Mr. & Mrs. Priyantha Rajapaksa",
+    maxGuests: 6,
     partnerA: "Pasan",
     partnerB: "Hiruni",
     date: "Saturday, December 12, 2026",
@@ -956,6 +1007,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "chamari-dilantha",
+    partnerARole: "bride",
+    partnerBRole: "groom",
+    hosts: "Mr. & Mrs. Kamal Senanayake",
+    maxGuests: 4,
     partnerA: "Chamari",
     partnerB: "Dilantha",
     date: "Sunday, December 27, 2026",
@@ -967,6 +1022,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "ravindu-amaya",
+    partnerARole: "groom",
+    partnerBRole: "bride",
+    hosts: "Mr. & Mrs. Ajith Weerasinghe",
+    maxGuests: 4,
     partnerA: "Ravindu",
     partnerB: "Amaya",
     date: "Friday, December 11, 2026",
@@ -978,6 +1037,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "kavindi-shehan",
+    partnerARole: "bride",
+    partnerBRole: "groom",
+    hosts: "Mr. & Mrs. Rohan Herath",
+    maxGuests: 3,
     partnerA: "Kavindi",
     partnerB: "Shehan",
     date: "Saturday, December 19, 2026",
@@ -989,6 +1052,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "malinda-sithara",
+    partnerARole: "groom",
+    partnerBRole: "bride",
+    hosts: "Mr. & Mrs. Nimal Wijeratne",
+    maxGuests: 5,
     partnerA: "Malinda",
     partnerB: "Sithara",
     date: "Saturday, December 26, 2026",
@@ -1000,6 +1067,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "thilina-devindi",
+    partnerARole: "groom",
+    partnerBRole: "bride",
+    hosts: "Mr. & Mrs. Sisira Ekanayake",
+    maxGuests: 4,
     partnerA: "Thilina",
     partnerB: "Devindi",
     date: "Sunday, December 6, 2026",
@@ -1011,6 +1082,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "chamara-nimesha",
+    partnerARole: "groom",
+    partnerBRole: "bride",
+    hosts: "Mr. & Mrs. Anura Ratnayake",
+    maxGuests: 4,
     partnerA: "Chamara",
     partnerB: "Nimesha",
     date: "Saturday, December 5, 2026",
@@ -1125,16 +1200,4 @@ export function buildDefaultAgenda(venue: string): AgendaItem[] {
 
 export function getThemeForTemplateId(id: number): WeddingTheme | undefined {
   return WEDDING_TEMPLATES[id];
-}
-
-/** Safely decode invitee name from query (handles %20, +, unicode). */
-export function decodeInviteParam(raw: string | string[] | undefined): string {
-  if (raw === undefined) return "Guest";
-  const first = Array.isArray(raw) ? raw[0] : raw;
-  if (!first || first.trim() === "") return "Guest";
-  try {
-    return decodeURIComponent(first.replace(/\+/g, " "));
-  } catch {
-    return first.replace(/\+/g, " ");
-  }
 }

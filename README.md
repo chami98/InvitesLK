@@ -42,3 +42,15 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 # InvitesLK
 # InvitesLK
 # InvitesLK
+
+## Tests
+
+```bash
+npx playwright install chromium   # once
+npm test                          # builds, then runs screenshot, accessibility and behaviour checks
+npm run test:update               # after an intended visual change
+```
+
+The committed screenshots were taken on macOS; other operating systems render text differently and need their own baselines.
+
+Templates share `components/templates/InvitationLayout.tsx`; each design is one entry in `designs.tsx`.

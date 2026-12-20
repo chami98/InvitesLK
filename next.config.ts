@@ -1,15 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-        pathname: "/**",
-      },
-    ],
-  },
+  // The social-preview routes read these at request time.
+  outputFileTracingIncludes: { "/**": ["./assets/og-fonts/*.ttf", "./app/icon.svg"] },
 };
 
 export default nextConfig;
