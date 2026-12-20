@@ -24,6 +24,7 @@ export type GalleryImage = {
   src: string;
   alt: string;
   caption?: string;
+  credit?: { author: string; licence: string; url: string };
 };
 
 export type AgendaItem = {
@@ -35,6 +36,8 @@ export type AgendaItem = {
   location?: string;
 };
 
+export type PartnerRole = "bride" | "groom";
+
 export type CoupleInvite = {
   slug: string;
   partnerA: string;
@@ -44,6 +47,15 @@ export type CoupleInvite = {
   /** Optional Google Maps link for an exact pin (falls back to a search for `venue`). */
   venueMapUrl?: string;
   templateId: number;
+  /** Who is who. Drives wording such as "their daughter" / "their son". */
+  partnerARole?: PartnerRole;
+  partnerBRole?: PartnerRole;
+  /** Hosts' line, normally partnerA's parents, e.g. "Mr. & Mrs. Sunil Perera". */
+  hosts?: string;
+  /** Last day guests can reply (YYYY-MM-DD, Sri Lanka time). Defaults to 7 days before the wedding. */
+  rsvpDeadline?: string;
+  /** Largest party size (including the guest) this invitation accepts. Defaults to 10. */
+  maxGuests?: number;
   /** Curated placeholder photos (replace with your own). */
   gallery: GalleryImage[];
   /** Wedding day timeline. */
@@ -52,107 +64,70 @@ export type CoupleInvite = {
   rsvpPin: string;
 };
 
-/** Stock wedding photography for demos — rotate by offset so each couple feels unique. */
+/**
+ * Demo photography from Wikimedia Commons (resized and cropped). Captions describe only what is
+ * pictured, never the fictional couple, and each licence requires the credit shown in the gallery.
+ */
 const WEDDING_PHOTOS: GalleryImage[] = [
   {
-    src: "https://images.unsplash.com/photo-1519741497674-611481863552?w=1600&q=80",
-    alt: "Bride and groom walking together",
-    caption: "Walking into forever",
+    src: "/gallery/poruwa-ceremony.jpg",
+    alt: "A couple standing on a flower-topped Poruwa during a wedding ceremony",
+    caption: "The Poruwa ceremony",
+    credit: { author: "Chethikapri", licence: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:A_traditional_Sri_Lankan_wedding_ceremony.jpg" },
   },
   {
-    src: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1600&q=80",
-    alt: "Wedding rings and flowers",
-    caption: "Details that tell our story",
+    src: "/gallery/kandyan-attire.jpg",
+    alt: "Kandyan bridal and groom attire with a cascading white bouquet",
+    caption: "Kandyan wedding dress",
+    credit: { author: "ChanakaW", licence: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Sri_lankan_Bride_and_Groom.png" },
   },
   {
-    src: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1600&q=80",
-    alt: "Couple embracing outdoors",
-    caption: "Golden hour, golden hearts",
+    src: "/gallery/traditional-welcome.jpg",
+    alt: "Kandyan dancers and drummers performing a traditional welcome",
+    caption: "A traditional welcome",
+    credit: { author: "Wildphotosapiens", licence: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Sri_Lankan_Wedding.jpg" },
   },
   {
-    src: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=1600&q=80",
-    alt: "Wedding reception tables",
-    caption: "Where we'll celebrate with you",
+    src: "/gallery/kiribath.jpg",
+    alt: "Squares of kiribath, Sri Lankan milk rice, served on a glass plate",
+    caption: "Kiribath",
+    credit: { author: "AntanO", licence: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Kiribath.jpg" },
   },
   {
-    src: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=1600&q=80",
-    alt: "Bouquet close-up",
-    caption: "Blooms for the big day",
+    src: "/gallery/saree-bouquet.jpg",
+    alt: "A teal and white saree with a matching bouquet",
+    caption: "Saree and blooms",
+    credit: { author: "M A Rangani", licence: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Sri_Lankan_bridesmaid_wearing_a_Kandyan_saree.jpg" },
   },
   {
-    src: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=1600&q=80",
-    alt: "First dance",
-    caption: "Our first dance",
+    src: "/gallery/wedding-dancers.jpg",
+    alt: "Ves dancers and drummers gathered at a wedding",
+    caption: "Dancers and drummers",
+    credit: { author: "Wildphotosapiens", licence: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Sri_Lankan_Wedding_Dancers.jpg" },
   },
   {
-    src: "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1600&q=80",
-    alt: "Champagne toast",
-    caption: "Cheers to love",
+    src: "/gallery/lotus-flowers.jpg",
+    alt: "Rows of pink lotus flowers in buckets",
+    caption: "Lotus blooms",
+    credit: { author: "Pierre André Leclercq", licence: "CC0", url: "https://commons.wikimedia.org/wiki/File:Kelaniya_Raja_Maha_Vihara%27_temple,_offerings_Sacred_Lotus_flowers.jpg" },
   },
   {
-    src: "https://images.unsplash.com/photo-1531058020387-3be344556be6?w=1600&q=80",
-    alt: "Outdoor ceremony arch",
-    caption: "Under open skies",
+    src: "/gallery/kandyan-drummer.jpg",
+    alt: "A Kandyan drummer playing a geta bera",
+    caption: "The beat of the geta bera",
+    credit: { author: "Idobi", licence: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Kandy_0948.jpg" },
   },
   {
-    src: "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=1600&q=80",
-    alt: "Wedding party celebration",
-    caption: "Surrounded by our people",
+    src: "/gallery/lotus-bloom.jpg",
+    alt: "A hand holding a white lotus bud beside the water",
+    caption: "A single lotus",
+    credit: { author: "Peter van der Sluijs", licence: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Lotus_flower_Sri_Lanka.JPG" },
   },
   {
-    src: "https://images.unsplash.com/photo-1474552226712-ac0f0961a954?w=1600&q=80",
-    alt: "Couple holding hands",
-    caption: "Hand in hand",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1600&q=80",
-    alt: "Couple laughing",
-    caption: "Joy, unfiltered",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=1600&q=80",
-    alt: "Evening reception lights",
-    caption: "Lights, love, laughter",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1486746290722-483e8f1e44d2?w=1600&q=80",
-    alt: "Wedding aisle view",
-    caption: "Down the aisle",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=1600&q=80",
-    alt: "Bridal bouquet detail",
-    caption: "Soft petals & promises",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=1600&q=80",
-    alt: "Couple sunset silhouette",
-    caption: "Sunset with you",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1460978812857-470ed1c77af0?w=1600&q=80",
-    alt: "Wedding signage",
-    caption: "This way to forever",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1533488765986-dfa2a9939acd?w=1600&q=80",
-    alt: "Table setting candles",
-    caption: "Candlelit dinner",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1600&q=80",
-    alt: "Groom attire detail",
-    caption: "Classic & sharp",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80",
-    alt: "Confetti celebration",
-    caption: "And they cheered",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=1600&q=80",
-    alt: "Outdoor garden vows",
-    caption: "Among the greenery",
+    src: "/gallery/drum.jpg",
+    alt: "A drummer in traditional Kandyan dress",
+    caption: "Kandyan drumming",
+    credit: { author: "Schnobby", licence: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Kandyan_dance_4.jpg" },
   },
 ];
 
@@ -846,6 +821,10 @@ export const WEDDING_TEMPLATES: Record<number, WeddingTheme> = {
 export const MOCK_COUPLES: CoupleInvite[] = [
   {
     slug: "supun-thilini",
+    partnerARole: "groom",
+    partnerBRole: "bride",
+    hosts: "Mr. & Mrs. Sunil Perera",
+    maxGuests: 4,
     partnerA: "Supun",
     partnerB: "Thilini",
     date: "Saturday, December 5, 2026",
@@ -857,6 +836,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "kasun-dilrukshi",
+    partnerARole: "groom",
+    partnerBRole: "bride",
+    hosts: "Mr. & Mrs. Ranjith Fernando",
+    maxGuests: 2,
     partnerA: "Kasun",
     partnerB: "Dilrukshi",
     date: "Saturday, December 12, 2026",
@@ -868,6 +851,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "damsarani-supun",
+    partnerARole: "bride",
+    partnerBRole: "groom",
+    hosts: "Mr. & Mrs. Gamini Jayasinghe",
+    maxGuests: 5,
     partnerA: "Damsarani",
     partnerB: "Supun",
     date: "Sunday, December 6, 2026",
@@ -879,6 +866,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "nuwan-sachini",
+    partnerARole: "groom",
+    partnerBRole: "bride",
+    hosts: "Mr. & Mrs. Asoka Bandara",
+    maxGuests: 4,
     partnerA: "Nuwan",
     partnerB: "Sachini",
     date: "Saturday, December 19, 2026",
@@ -890,6 +881,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "ishara-chamara",
+    partnerARole: "bride",
+    partnerBRole: "groom",
+    hosts: "Mr. & Mrs. Lalith Wickramasinghe",
+    maxGuests: 6,
     partnerA: "Ishara",
     partnerB: "Chamara",
     date: "Sunday, December 13, 2026",
@@ -901,6 +896,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "dinesh-priyanka",
+    partnerARole: "groom",
+    partnerBRole: "bride",
+    hosts: "Mr. & Mrs. Mahinda de Silva",
+    maxGuests: 4,
     partnerA: "Dinesh",
     partnerB: "Priyanka",
     date: "Saturday, December 26, 2026",
@@ -912,6 +911,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "roshan-hansika",
+    partnerARole: "groom",
+    partnerBRole: "bride",
+    hosts: "Mr. & Mrs. Nihal Gunawardena",
+    maxGuests: 3,
     partnerA: "Roshan",
     partnerB: "Hansika",
     date: "Friday, December 4, 2026",
@@ -923,6 +926,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "asela-manasha",
+    partnerARole: "groom",
+    partnerBRole: "bride",
+    hosts: "Mr. & Mrs. Upali Dissanayake",
+    maxGuests: 5,
     partnerA: "Asela",
     partnerB: "Manasha",
     date: "Saturday, December 5, 2026",
@@ -934,6 +941,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "tharaka-sandali",
+    partnerARole: "groom",
+    partnerBRole: "bride",
+    hosts: "Mr. & Mrs. Sarath Amarasinghe",
+    maxGuests: 2,
     partnerA: "Tharaka",
     partnerB: "Sandali",
     date: "Sunday, December 20, 2026",
@@ -945,6 +956,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "pasan-hiruni",
+    partnerARole: "groom",
+    partnerBRole: "bride",
+    hosts: "Mr. & Mrs. Priyantha Rajapaksa",
+    maxGuests: 6,
     partnerA: "Pasan",
     partnerB: "Hiruni",
     date: "Saturday, December 12, 2026",
@@ -956,6 +971,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "chamari-dilantha",
+    partnerARole: "bride",
+    partnerBRole: "groom",
+    hosts: "Mr. & Mrs. Kamal Senanayake",
+    maxGuests: 4,
     partnerA: "Chamari",
     partnerB: "Dilantha",
     date: "Sunday, December 27, 2026",
@@ -967,6 +986,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "ravindu-amaya",
+    partnerARole: "groom",
+    partnerBRole: "bride",
+    hosts: "Mr. & Mrs. Ajith Weerasinghe",
+    maxGuests: 4,
     partnerA: "Ravindu",
     partnerB: "Amaya",
     date: "Friday, December 11, 2026",
@@ -978,6 +1001,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "kavindi-shehan",
+    partnerARole: "bride",
+    partnerBRole: "groom",
+    hosts: "Mr. & Mrs. Rohan Herath",
+    maxGuests: 3,
     partnerA: "Kavindi",
     partnerB: "Shehan",
     date: "Saturday, December 19, 2026",
@@ -989,6 +1016,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "malinda-sithara",
+    partnerARole: "groom",
+    partnerBRole: "bride",
+    hosts: "Mr. & Mrs. Nimal Wijeratne",
+    maxGuests: 5,
     partnerA: "Malinda",
     partnerB: "Sithara",
     date: "Saturday, December 26, 2026",
@@ -1000,6 +1031,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "thilina-devindi",
+    partnerARole: "groom",
+    partnerBRole: "bride",
+    hosts: "Mr. & Mrs. Sisira Ekanayake",
+    maxGuests: 4,
     partnerA: "Thilina",
     partnerB: "Devindi",
     date: "Sunday, December 6, 2026",
@@ -1011,6 +1046,10 @@ export const MOCK_COUPLES: CoupleInvite[] = [
   },
   {
     slug: "chamara-nimesha",
+    partnerARole: "groom",
+    partnerBRole: "bride",
+    hosts: "Mr. & Mrs. Anura Ratnayake",
+    maxGuests: 4,
     partnerA: "Chamara",
     partnerB: "Nimesha",
     date: "Saturday, December 5, 2026",

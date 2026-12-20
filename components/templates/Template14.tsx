@@ -50,15 +50,15 @@ export function Template14({ theme, inviteeName, couple, onOpenRSVP }: TemplateP
 
   return (
     <div
-      className="relative flex min-h-dvh items-center justify-center px-4 py-12 sm:px-8 sm:py-16"
+      className="relative flex min-h-dvh items-center justify-center px-4 pb-20 pt-24 sm:px-8 sm:py-16"
       style={{ backgroundColor: colors.background }}
     >
       {/* Rose corner clusters */}
-      <div className="pointer-events-none absolute -right-4 -top-4 z-10">
+      <div className="pointer-events-none absolute -right-4 top-20 z-10 w-[105px] sm:w-[180px] [&>svg]:h-auto [&>svg]:w-full">
         <FloralCornerCluster palette={palette} size={180} />
       </div>
       <div
-        className="pointer-events-none absolute -bottom-4 -left-4 z-10"
+        className="pointer-events-none absolute -bottom-4 -left-4 z-10 w-[95px] sm:w-[150px] [&>svg]:h-auto [&>svg]:w-full"
         style={{ transform: "rotate(180deg)" }}
       >
         <FloralCornerCluster palette={palette} size={150} />

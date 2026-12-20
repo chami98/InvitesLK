@@ -1,6 +1,7 @@
 "use client";
 
 import { headingStyle } from "@/components/ThemeWrapper";
+import { VenueMap } from "@/components/VenueMap";
 import { getVenueEmbedUrl, getVenueMapsLink, type CoupleInvite, type WeddingTheme } from "@/lib/data";
 import { motion, useReducedMotion } from "framer-motion";
 import { MapPin, Navigation } from "lucide-react";
@@ -73,13 +74,10 @@ export function VenueMapSection({ theme, templateId, couple }: VenueMapSectionPr
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.6, delay: 0.1, ease }}
         >
-          <iframe
-            title={`Map of ${couple.venue}`}
-            src={getVenueEmbedUrl(couple.venue)}
-            className="block h-72 w-full border-0 sm:h-96"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
+          <VenueMap
+            venue={couple.venue}
+            embedUrl={getVenueEmbedUrl(couple.venue)}
+            mapsLink={getVenueMapsLink(couple)}
           />
         </motion.div>
 

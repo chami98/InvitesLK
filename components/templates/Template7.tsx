@@ -15,7 +15,7 @@ export function Template7({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
 
   return (
     <div
-      className="relative flex min-h-dvh items-center justify-center px-4 py-10 sm:px-8 sm:py-16"
+      className="relative flex min-h-dvh items-center justify-center px-4 pb-10 pt-28 sm:px-8 sm:py-16"
       style={{ backgroundColor: colors.background }}
     >
       {/* Warm gradient wash */}
@@ -35,17 +35,17 @@ export function Template7({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
         />
 
         {/* Floral corners */}
-        <div className="pointer-events-none absolute -right-8 -top-8 z-10">
+        <div className="pointer-events-none absolute -right-8 -top-8 z-10 w-[105px] sm:w-[170px] [&>svg]:h-auto [&>svg]:w-full">
           <FloralCornerCluster palette={palette} size={180} />
         </div>
         <div
-          className="pointer-events-none absolute -bottom-8 -left-8 z-10"
+          className="pointer-events-none absolute -bottom-8 -left-8 z-10 w-[105px] sm:w-[145px] [&>svg]:h-auto [&>svg]:w-full"
           style={{ transform: "rotate(180deg)" }}
         >
           <FloralCornerCluster palette={palette} size={145} />
         </div>
 
-        <div className="relative z-[1] px-10 pb-12 pt-12 text-center sm:px-12">
+        <div className="relative z-[1] px-10 pb-12 pt-24 text-center sm:pt-16 sm:px-12">
           <AnimatedBlock>
             <p
               className="text-[0.6rem] uppercase tracking-[0.38em]"

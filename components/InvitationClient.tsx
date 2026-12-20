@@ -15,7 +15,9 @@ import {
   weddingStaggerContainer,
 } from "@/components/WeddingPageLoad";
 import { TemplateRouter } from "@/components/templates/TemplateRouter";
+import { useNow } from "@/components/useNow";
 import type { CoupleInvite, WeddingTheme } from "@/lib/data";
+import { DEFAULT_MAX_GUESTS, getEventStatus } from "@/lib/event";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useCallback, useRef, useState } from "react";
 
@@ -23,10 +25,34 @@ type InvitationClientProps = {
   couple: CoupleInvite;
   theme: WeddingTheme;
   inviteeName: string;
+  /** Server time, so the first client render agrees with the HTML. */
+  initialNow: number;
 };
 
-export function InvitationClient({ couple, theme, inviteeName }: InvitationClientProps) {
+export function InvitationClient({
+  couple,
+  theme,
+  inviteeName,
+  initialNow,
+}: InvitationClientProps) {
   const [rsvpOpen, setRsvpOpen] = useState(false);
+  const triggerRef = useRef<HTMLElement | null>(null);
+  const openRsvp = useCallback((e: React.MouseEvent<HTMLElement>) => {
+    triggerRef.current = e.currentTarget;
+    setRsvpOpen(true);
+  }, []);
+  const closeRsvp = useCallback(() => {
+    setRsvpOpen(false);
+    // Safari does not focus buttons on click, so restore focus explicitly.
+    requestAnimationFrame(() => triggerRef.current?.focus());
+  }, []);
+  const event = getEventStatus(couple, useNow(initialNow));
+  const past = event.phase === "past";
+  const gallery = (
+    <motion.div variants={weddingSectionVariants} className="w-full">
+      <GallerySection theme={theme} templateId={couple.templateId} couple={couple} past={past} />
+    </motion.div>
+  );
   const surface = theme.colors.surface ?? theme.colors.background;
   const reducedMotion = useReducedMotion();
   const [envelopeOpened, setEnvelopeOpened] = useState(false);
@@ -55,21 +81,31 @@ export function InvitationClient({ couple, theme, inviteeName }: InvitationClien
               theme={theme}
               couple={couple}
               inviteeName={inviteeName}
-              onOpenRSVP={() => setRsvpOpen(true)}
+              onOpenRSVP={openRsvp}
             />
           </motion.div>
           <motion.div variants={weddingSectionVariants} className="w-full">
-            <CountdownTimer theme={theme} templateId={couple.templateId} couple={couple} />
+            <CountdownTimer
+              theme={theme}
+              templateId={couple.templateId}
+              couple={couple}
+              status={event}
+              initialNow={initialNow}
+            />
           </motion.div>
+          {past ? gallery : null}
           <motion.div variants={weddingSectionVariants} className="w-full">
-            <AgendaSection theme={theme} templateId={couple.templateId} couple={couple} />
+            <AgendaSection
+              theme={theme}
+              templateId={couple.templateId}
+              couple={couple}
+              phase={event.phase}
+            />
           </motion.div>
           <motion.div variants={weddingSectionVariants} className="w-full">
             <VenueMapSection theme={theme} templateId={couple.templateId} couple={couple} />
           </motion.div>
-          <motion.div variants={weddingSectionVariants} className="w-full">
-            <GallerySection theme={theme} templateId={couple.templateId} couple={couple} />
-          </motion.div>
+          {past ? null : gallery}
         </motion.main>
       </ThemeWrapper>
       <InviteChrome
@@ -77,7 +113,7 @@ export function InvitationClient({ couple, theme, inviteeName }: InvitationClien
         surfaceColor={surface}
         coupleLabel={`${couple.partnerA} & ${couple.partnerB}`}
         inviteeName={inviteeName}
-        onRSVP={() => setRsvpOpen(true)}
+        onRSVP={openRsvp}
       />
       <AnimatePresence>
         {envelopeOpened ? null : (
@@ -100,12 +136,15 @@ export function InvitationClient({ couple, theme, inviteeName }: InvitationClien
       />
       <RSVPModal
         open={rsvpOpen}
-        onClose={() => setRsvpOpen(false)}
+        onClose={closeRsvp}
         accentColor={theme.colors.accent}
         foreground={theme.colors.foreground}
         surface={theme.colors.surface}
         inviteeName={inviteeName}
         coupleSlug={couple.slug}
+        coupleLabel={`${couple.partnerA} & ${couple.partnerB}`}
+        maxGuests={couple.maxGuests ?? DEFAULT_MAX_GUESTS}
+        event={event}
       />
     </>
   );

@@ -4,6 +4,7 @@ import { AnimatedBlock } from "@/components/AnimatedBlock";
 import { FloralSmallCorner, PALETTES } from "@/components/FloralSvg";
 import { headingStyle } from "@/components/ThemeWrapper";
 import { VenueLink } from "@/components/VenueLink";
+import { getHostCopy } from "@/lib/copy";
 import { Calendar, MapPin } from "lucide-react";
 import type { TemplateProps } from "./types";
 
@@ -12,10 +13,11 @@ export function Template2({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
   const { colors } = theme;
   const border = colors.border ?? colors.accent;
   const palette = PALETTES.blushPink;
+  const hostCopy = getHostCopy(couple);
 
   return (
     <div
-      className="relative flex min-h-dvh items-center justify-center px-4 py-10 sm:px-8 sm:py-16"
+      className="relative flex min-h-dvh items-center justify-center px-4 pb-10 pt-24 sm:px-8 sm:py-16"
       style={{ backgroundColor: colors.background }}
     >
       <div className="relative w-full max-w-[25rem]" style={{ backgroundColor: "#ffffff" }}>
@@ -58,11 +60,11 @@ export function Template2({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
 
           <AnimatedBlock delay={0.08}>
             <p className="mt-6 text-sm leading-relaxed" style={{ color: colors.muted }}>
-              Mr. &amp; Mrs. [Bride&apos;s parents] request
+              {hostCopy.hosts}
               <br />
-              the honour of your presence
+              {hostCopy.request}
               <br />
-              at the marriage of their daughter
+              {hostCopy.occasion}
             </p>
           </AnimatedBlock>
 

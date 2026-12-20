@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:placeholders": "node scripts/check-placeholders.mjs",
+    "prebuild": "npm run check:placeholders"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^6.5.1",

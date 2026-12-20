@@ -2,6 +2,7 @@
 
 import { AnimatedBlock } from "@/components/AnimatedBlock";
 import { FloralWreath, FloralSmallCorner, PALETTES } from "@/components/FloralSvg";
+import { NamesFrame } from "@/components/templates/NamesFrame";
 import { headingStyle } from "@/components/ThemeWrapper";
 import { VenueLink } from "@/components/VenueLink";
 import { Calendar, MapPin } from "lucide-react";
@@ -15,37 +16,33 @@ export function Template11({ theme, inviteeName, couple, onOpenRSVP }: TemplateP
 
   return (
     <div
-      className="relative flex min-h-dvh items-center justify-center px-4 py-14 sm:px-8 sm:py-20"
+      className="relative flex min-h-dvh items-center justify-center px-4 pb-20 pt-24 sm:px-8 sm:py-20"
       style={{ backgroundColor: colors.background }}
     >
       {/* All-four-corner small floral accents */}
-      <div className="pointer-events-none absolute left-3 top-3 z-10">
+      <div className="pointer-events-none absolute left-3 top-3 z-10 w-[64px] sm:w-[100px] [&>svg]:h-auto [&>svg]:w-full">
         <FloralSmallCorner palette={palette} size={100} />
       </div>
       <div
-        className="pointer-events-none absolute right-3 top-3 z-10"
+        className="pointer-events-none absolute right-3 top-[4.5rem] z-10 w-[64px] sm:w-[100px] [&>svg]:h-auto [&>svg]:w-full"
         style={{ transform: "scaleX(-1)" }}
       >
         <FloralSmallCorner palette={palette} size={100} />
       </div>
       <div
-        className="pointer-events-none absolute bottom-3 left-3 z-10"
+        className="pointer-events-none absolute bottom-3 left-3 z-10 w-[56px] sm:w-[80px] [&>svg]:h-auto [&>svg]:w-full"
         style={{ transform: "scaleY(-1)" }}
       >
         <FloralSmallCorner palette={palette} size={80} />
       </div>
       <div
-        className="pointer-events-none absolute bottom-3 right-3 z-10"
+        className="pointer-events-none absolute bottom-3 right-3 z-10 w-[56px] sm:w-[80px] [&>svg]:h-auto [&>svg]:w-full"
         style={{ transform: "scale(-1,-1)" }}
       >
         <FloralSmallCorner palette={palette} size={80} />
       </div>
 
       <div className="relative flex w-full max-w-sm flex-col items-center text-center">
-        {/* Full wreath — no gap at top */}
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <FloralWreath palette={palette} size={360} gapDeg={0} />
-        </div>
 
         <div className="relative z-[1] w-full px-8 py-4 sm:px-12">
           <AnimatedBlock>
@@ -81,19 +78,21 @@ export function Template11({ theme, inviteeName, couple, onOpenRSVP }: TemplateP
             <p className="mt-6 text-xs uppercase tracking-[0.22em]" style={{ color: colors.muted }}>
               to celebrate the union of
             </p>
-            <p
-              className="mt-5 text-[3rem] font-normal leading-none sm:text-[3.4rem]"
+            <NamesFrame decoration={<FloralWreath palette={palette} size={360} gapDeg={0} />}>
+              <p
+              className="text-[2.3rem] font-normal leading-none sm:text-[2.6rem]"
               style={headingStyle(theme)}
             >
               {couple.partnerA}
             </p>
-            <p className="mt-2 text-sm" style={{ color: colors.accent }}>✿ &amp; ✿</p>
+            <p className="mt-1 text-sm" style={{ color: colors.accent }}>✿ &amp; ✿</p>
             <p
-              className="mt-2 text-[3rem] font-normal leading-none sm:text-[3.4rem]"
+              className="mt-1 text-[2.3rem] font-normal leading-none sm:text-[2.6rem]"
               style={headingStyle(theme)}
             >
               {couple.partnerB}
             </p>
+            </NamesFrame>
           </AnimatedBlock>
 
           <AnimatedBlock delay={0.28}>

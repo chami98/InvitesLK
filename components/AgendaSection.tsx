@@ -2,6 +2,7 @@
 
 import { headingStyle } from "@/components/ThemeWrapper";
 import type { AgendaItem, CoupleInvite, WeddingTheme } from "@/lib/data";
+import type { EventPhase } from "@/lib/event";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   CalendarClock,
@@ -21,6 +22,13 @@ type AgendaSectionProps = {
   theme: WeddingTheme;
   templateId: number;
   couple: CoupleInvite;
+  phase: EventPhase;
+};
+
+const INTRO: Record<EventPhase, string> = {
+  upcoming: "Here's how we'll celebrate. Times are a guide and we'll keep things wonderfully relaxed.",
+  today: "Here's how we're celebrating today.",
+  past: "Here's how the day unfolded.",
 };
 
 function getAgendaIcon(title: string): LucideIcon {
@@ -37,7 +45,7 @@ function getAgendaIcon(title: string): LucideIcon {
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-export function AgendaSection({ theme, templateId, couple }: AgendaSectionProps) {
+export function AgendaSection({ theme, templateId, couple, phase }: AgendaSectionProps) {
   const { agenda } = couple;
   if (!agenda.length) return null;
 
@@ -91,7 +99,7 @@ export function AgendaSection({ theme, templateId, couple }: AgendaSectionProps)
           </div>
 
           <p className="max-w-md text-pretty text-sm leading-relaxed text-[color:var(--theme-muted)] sm:text-base">
-            Here&apos;s how we&apos;ll celebrate — times are a guide and we&apos;ll keep things wonderfully relaxed.
+            {INTRO[phase]}
           </p>
         </motion.div>
 

@@ -18,11 +18,11 @@ export function Template8({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
 
   return (
     <div
-      className="relative flex min-h-dvh flex-col items-center px-4 py-10 sm:px-8 sm:py-14"
+      className="relative flex min-h-dvh flex-col items-center px-4 pb-52 pt-20 sm:px-8 sm:pb-56 sm:pt-14"
       style={{ backgroundColor: colors.background }}
     >
       {/* Top small corner accent */}
-      <div className="pointer-events-none absolute left-4 top-4 z-10">
+      <div className="pointer-events-none absolute left-2 top-2 z-10 w-[72px] sm:w-[130px] [&>svg]:h-auto [&>svg]:w-full">
         <FloralCornerCluster palette={palette} size={130} />
       </div>
 

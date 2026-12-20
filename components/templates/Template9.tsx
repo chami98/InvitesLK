@@ -15,7 +15,7 @@ export function Template9({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
 
   return (
     <div
-      className="relative flex min-h-dvh items-center justify-center px-4 py-10 sm:px-8 sm:py-16"
+      className="relative flex min-h-dvh items-center justify-center px-4 pb-10 pt-24 sm:px-8 sm:py-16"
       style={{ backgroundColor: colors.background }}
     >
       <div

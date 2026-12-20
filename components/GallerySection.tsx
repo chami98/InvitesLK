@@ -27,9 +27,11 @@ type GallerySectionProps = {
   theme: WeddingTheme;
   templateId: number;
   couple: CoupleInvite;
+  /** After the wedding the gallery becomes the main attraction. */
+  past?: boolean;
 };
 
-export function GallerySection({ theme, templateId, couple }: GallerySectionProps) {
+export function GallerySection({ theme, templateId, couple, past }: GallerySectionProps) {
   const { gallery } = couple;
   if (!gallery.length) return null;
 
@@ -63,11 +65,10 @@ export function GallerySection({ theme, templateId, couple }: GallerySectionProp
               className="text-3xl font-normal sm:text-4xl"
               style={headingStyle(theme)}
             >
-              Our story in frames
+              {past ? "Relive the celebration" : "Our story in frames"}
             </h2>
             <p className="max-w-xl text-pretty text-sm leading-relaxed text-[color:var(--theme-muted)] sm:text-base">
-              Moments with {couple.partnerA} & {couple.partnerB} — swipe, tap the dots, or use the
-              arrows to explore.
+              A few moments. Swipe, tap the dots, or use the arrows to explore.
             </p>
           </div>
         </ScrollReveal>
@@ -84,6 +85,25 @@ export function GallerySection({ theme, templateId, couple }: GallerySectionProp
         <div className="mt-10">
           <GalleryMosaic images={gallery} accentColor={theme.colors.accent} />
         </div>
+        {gallery.some((img) => img.credit) ? (
+          <details className="mt-6 text-center text-xs text-[color:var(--theme-muted)]">
+            <summary className="inline-flex min-h-11 cursor-pointer items-center underline underline-offset-4">
+              Sample photo credits
+            </summary>
+            <ul className="space-y-1">
+              {gallery.map(({ src, caption, credit }) =>
+                credit ? (
+                  <li key={src}>
+                    <a href={credit.url} target="_blank" rel="noopener noreferrer" className="underline">
+                      {caption}
+                    </a>{" "}
+                    · {credit.author} · {credit.licence} · cropped and resized
+                  </li>
+                ) : null,
+              )}
+            </ul>
+          </details>
+        ) : null}
       </div>
     </section>
   );

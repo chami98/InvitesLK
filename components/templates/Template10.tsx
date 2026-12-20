@@ -2,6 +2,7 @@
 
 import { AnimatedBlock } from "@/components/AnimatedBlock";
 import { FloralWreath, FloralDivider, PALETTES } from "@/components/FloralSvg";
+import { NamesFrame } from "@/components/templates/NamesFrame";
 import { headingStyle } from "@/components/ThemeWrapper";
 import { VenueLink } from "@/components/VenueLink";
 import { Calendar, MapPin } from "lucide-react";
@@ -15,17 +16,13 @@ export function Template10({ theme, inviteeName, couple, onOpenRSVP }: TemplateP
 
   return (
     <div
-      className="relative flex min-h-dvh items-center justify-center overflow-hidden px-4 py-12 sm:px-8 sm:py-20"
+      className="relative flex min-h-dvh items-center justify-center overflow-hidden px-4 pb-12 pt-20 sm:px-8 sm:py-20"
       style={{ backgroundColor: colors.background }}
     >
       {/* Radial gradient background */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-emerald-100/50 via-transparent to-transparent" />
 
       <div className="relative flex w-full max-w-sm flex-col items-center text-center">
-        {/* Botanical wreath centered behind content */}
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <FloralWreath palette={palette} size={360} gapDeg={100} />
-        </div>
 
         <div className="relative z-[1] w-full px-6 py-4 sm:px-10">
           {/* Sprout / garden badge */}
@@ -73,21 +70,23 @@ export function Template10({ theme, inviteeName, couple, onOpenRSVP }: TemplateP
             <p className="text-xs uppercase tracking-[0.2em]" style={{ color: colors.muted }}>
               Together with family &amp; friends
             </p>
-            <p
-              className="mt-4 text-[2.6rem] font-normal leading-none sm:text-[3rem]"
+            <NamesFrame decoration={<FloralWreath palette={palette} size={360} gapDeg={100} />}>
+              <p
+              className="text-[2.3rem] font-normal leading-none sm:text-[2.6rem]"
               style={{ ...headingStyle(theme), color: colors.accent }}
             >
               {couple.partnerA}
             </p>
-            <p className="mt-2 text-xl" style={{ color: colors.muted }}>
+            <p className="mt-1 text-xl" style={{ color: colors.muted }}>
               &amp;
             </p>
             <p
-              className="mt-2 text-[2.6rem] font-normal leading-none sm:text-[3rem]"
+              className="mt-1 text-[2.3rem] font-normal leading-none sm:text-[2.6rem]"
               style={{ ...headingStyle(theme), color: colors.accent }}
             >
               {couple.partnerB}
             </p>
+            </NamesFrame>
           </AnimatedBlock>
 
           <AnimatedBlock delay={0.3}>

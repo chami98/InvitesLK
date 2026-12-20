@@ -2,6 +2,7 @@
 
 import { AnimatedBlock } from "@/components/AnimatedBlock";
 import { GeometricFloralFrame, PALETTES } from "@/components/FloralSvg";
+import { NamesFrame } from "@/components/templates/NamesFrame";
 import { headingStyle } from "@/components/ThemeWrapper";
 import { VenueLink } from "@/components/VenueLink";
 import { Calendar, MapPin } from "lucide-react";
@@ -15,21 +16,12 @@ export function Template4({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
 
   return (
     <div
-      className="relative flex min-h-dvh items-center justify-center overflow-hidden px-4 py-12 sm:px-8 sm:py-16"
+      className="relative flex min-h-dvh items-center justify-center overflow-hidden px-4 pb-12 pt-20 sm:px-8 sm:py-16"
       style={{ backgroundColor: colors.background }}
     >
-      {/* Geometric frame layer — sits behind text */}
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-        <GeometricFloralFrame
-          accent={gold}
-          palette={palette}
-          width={440}
-          height={580}
-        />
-      </div>
 
       {/* Card text — sits on top */}
-      <div className="relative z-[1] w-full max-w-xs py-6 text-center sm:max-w-sm">
+      <div className="relative z-[1] w-full max-w-[440px] py-6 text-center">
         <AnimatedBlock>
           <div className="flex items-center justify-center gap-3">
             <span className="h-px w-8 opacity-50" style={{ backgroundColor: gold }} />
@@ -53,10 +45,11 @@ export function Template4({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
         </AnimatedBlock>
 
         <AnimatedBlock delay={0.18}>
-          <div
-            className="mx-auto mt-10 border-t border-b py-10"
-            style={{ borderColor: `${gold}40` }}
+          <NamesFrame
+            className="mt-4 aspect-[440/520] w-[min(92vw,440px)]"
+            decoration={<GeometricFloralFrame accent={gold} palette={palette} width={440} height={520} />}
           >
+            <div className="w-[min(54vw,240px)]">
             <p
               className="text-[0.65rem] uppercase tracking-[0.3em]"
               style={{ color: colors.muted }}
@@ -64,19 +57,20 @@ export function Template4({ theme, inviteeName, couple, onOpenRSVP }: TemplatePr
               Celebrating the marriage of
             </p>
             <p
-              className="mt-5 text-[2.8rem] font-normal uppercase tracking-widest sm:text-[3.2rem]"
+              className="mt-4 text-[2.3rem] font-normal uppercase tracking-wider sm:text-[2.8rem]"
               style={headingStyle(theme)}
             >
               {couple.partnerA}
             </p>
             <p className="mt-1 text-sm" style={{ color: gold }}>✦</p>
             <p
-              className="mt-1 text-[2.8rem] font-normal uppercase tracking-widest sm:text-[3.2rem]"
+              className="mt-1 text-[2.3rem] font-normal uppercase tracking-wider sm:text-[2.8rem]"
               style={headingStyle(theme)}
             >
               {couple.partnerB}
             </p>
-          </div>
+            </div>
+          </NamesFrame>
         </AnimatedBlock>
 
         <AnimatedBlock delay={0.26}>

@@ -16,7 +16,7 @@ type InviteChromeProps = {
   surfaceColor: string;
   coupleLabel: string;
   inviteeName: string;
-  onRSVP: () => void;
+  onRSVP: (e: React.MouseEvent<HTMLElement>) => void;
 };
 
 export function InviteChrome({ accentColor, surfaceColor, coupleLabel, inviteeName, onRSVP }: InviteChromeProps) {
@@ -52,7 +52,7 @@ export function InviteChrome({ accentColor, surfaceColor, coupleLabel, inviteeNa
     <>
       <a
         href="#main"
-        className="fixed left-4 top-4 z-[60] -translate-y-[140%] rounded-full bg-white px-4 py-2 text-sm font-medium text-neutral-900 shadow-lg ring-1 ring-black/10 transition focus:translate-y-0 focus:outline-none"
+        className="sr-only rounded-full bg-white text-sm font-medium text-neutral-900 shadow-lg ring-1 ring-black/10 focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:px-4 focus:py-3"
       >
         Skip to invitation
       </a>

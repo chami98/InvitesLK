@@ -1,13 +1,6 @@
 import { InvitationClient } from "@/components/InvitationClient";
-import {
-  decodeInviteParam,
-  getCoupleBySlug,
-  getThemeForTemplateId,
-  pickGallery,
-  buildDefaultAgenda,
-  hashSlug,
-} from "@/lib/data";
-import { supabase } from "@/lib/supabase";
+import { fetchCouple } from "@/lib/couples";
+import { decodeInviteParam, getThemeForTemplateId } from "@/lib/data";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -16,38 +9,8 @@ type PageProps = {
   searchParams: Promise<{ invite?: string | string[] }>;
 };
 
-async function fetchCouple(coupleSlug: string) {
-  // Check mock data first
-  let couple = getCoupleBySlug(coupleSlug);
-  if (couple) return couple;
-
-  // Try database
-  try {
-    const { data } = await supabase
-      .from("couples")
-      .select("*")
-      .eq("slug", coupleSlug)
-      .single();
-
-    if (data) {
-      return {
-        slug: data.slug,
-        partnerA: data.partner_a,
-        partnerB: data.partner_b,
-        date: data.date,
-        venue: data.venue,
-        templateId: data.template_id,
-        gallery: pickGallery(hashSlug(data.slug)),
-        agenda: buildDefaultAgenda(data.venue),
-        rsvpPin: data.rsvp_pin,
-      };
-    }
-    return undefined;
-  } catch (err) {
-    console.error(`Error fetching couple ${coupleSlug}:`, err);
-    return undefined;
-  }
-}
+/** Read once per request; the client keeps it fresh after hydration. */
+const currentTime = () => Date.now();
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { coupleSlug } = await params;
@@ -72,5 +35,12 @@ export default async function CoupleInvitePage({ params, searchParams }: PagePro
 
   const inviteeName = decodeInviteParam(sp.invite);
 
-  return <InvitationClient couple={couple} theme={theme} inviteeName={inviteeName} />;
+  return (
+    <InvitationClient
+      couple={couple}
+      theme={theme}
+      inviteeName={inviteeName}
+      initialNow={currentTime()}
+    />
+  );
 }

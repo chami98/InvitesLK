@@ -11,8 +11,7 @@ function CherryBlossomBranch({ flip = false }: { flip?: boolean }) {
   return (
     <svg
       viewBox="0 0 280 120"
-      width={280}
-      height={120}
+      className="h-auto w-[230px] sm:w-[280px]"
       aria-hidden
       style={{ overflow: "visible", transform: flip ? "scaleX(-1)" : undefined }}
     >
@@ -93,7 +92,7 @@ export function Template13({ theme, inviteeName, couple, onOpenRSVP }: TemplateP
 
   return (
     <div
-      className="relative flex min-h-dvh flex-col items-center justify-center px-4 py-10 sm:px-8 sm:py-12"
+      className="relative flex min-h-dvh flex-col items-center justify-center px-4 py-32 sm:px-8"
       style={{ backgroundColor: colors.background }}
     >
       {/* Top blossom branch */}
