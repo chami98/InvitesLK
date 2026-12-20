@@ -22,40 +22,42 @@ import {
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
+// No preloading: it is per build, not per template, so every page would fetch every family.
+// The browser downloads only the faces a page actually renders.
 const playfair = Playfair_Display({
   subsets: ["latin"],
-  variable: "--font-playfair",
+  variable: "--font-playfair", preload: false,
 });
-const lora = Lora({ subsets: ["latin"], variable: "--font-lora" });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const lora = Lora({ subsets: ["latin"], variable: "--font-lora", preload: false });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", preload: false });
 const greatVibes = Great_Vibes({
   weight: "400",
   subsets: ["latin"],
-  variable: "--font-great-vibes",
+  variable: "--font-great-vibes", preload: false,
 });
-const cormorant = Cormorant({ subsets: ["latin"], variable: "--font-cormorant" });
-const cinzel = Cinzel({ subsets: ["latin"], variable: "--font-cinzel" });
-const jost = Jost({ subsets: ["latin"], variable: "--font-jost" });
+const cormorant = Cormorant({ subsets: ["latin"], variable: "--font-cormorant", preload: false });
+const cinzel = Cinzel({ subsets: ["latin"], variable: "--font-cinzel", preload: false });
+const jost = Jost({ subsets: ["latin"], variable: "--font-jost", preload: false });
 const libreBaskerville = Libre_Baskerville({
   weight: ["400", "700"],
   subsets: ["latin"],
-  variable: "--font-libre-baskerville",
+  variable: "--font-libre-baskerville", preload: false,
 });
-const caveat = Caveat({ subsets: ["latin"], variable: "--font-caveat" });
-const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
-const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
-const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces" });
-const nunito = Nunito({ subsets: ["latin"], variable: "--font-nunito" });
+const caveat = Caveat({ subsets: ["latin"], variable: "--font-caveat", preload: false });
+const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", preload: false });
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", preload: false });
+const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", preload: false });
+const nunito = Nunito({ subsets: ["latin"], variable: "--font-nunito", preload: false });
 const italiana = Italiana({
   weight: "400",
   subsets: ["latin"],
-  variable: "--font-italiana",
+  variable: "--font-italiana", preload: false,
 });
-const syne = Syne({ subsets: ["latin"], variable: "--font-syne" });
+const syne = Syne({ subsets: ["latin"], variable: "--font-syne", preload: false });
 const parisienne = Parisienne({
   weight: "400",
   subsets: ["latin"],
-  variable: "--font-parisienne",
+  variable: "--font-parisienne", preload: false,
 });
 
 // Not preloaded: browsers only fetch these when a page actually contains Sinhala or Tamil.

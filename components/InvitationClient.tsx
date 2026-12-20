@@ -13,7 +13,7 @@ import {
   weddingSectionVariants,
   weddingStaggerContainer,
 } from "@/components/WeddingPageLoad";
-import { TemplateRouter } from "@/components/templates/TemplateRouter";
+import { InvitationLayout } from "@/components/templates/InvitationLayout";
 import { useMusic } from "@/components/useMusic";
 import { useNow } from "@/components/useNow";
 import { usePrefersReducedMotion } from "@/components/usePrefersReducedMotion";
@@ -53,16 +53,21 @@ export function InvitationClient({
   }, []);
   const event = getEventStatus(couple, useNow(initialNow));
   const past = event.phase === "past";
-  const gallery = (
-    <motion.div data-reveal variants={weddingSectionVariants} className="w-full">
-      <GallerySection theme={theme} templateId={couple.templateId} couple={couple} past={past} />
-    </motion.div>
-  );
   const surface = theme.colors.surface ?? theme.colors.background;
   const reducedMotion = usePrefersReducedMotion();
   const [envelopeTapped, setEnvelopeOpened] = useState(false);
   // With reduced motion there is no envelope: the card is shown straight away.
   const envelopeOpened = envelopeTapped || reducedMotion;
+  const gallery = (
+    <motion.div
+      data-reveal
+      variants={weddingSectionVariants}
+      // Behind the envelope nobody can see the photos, so don't download them yet.
+      className={`w-full ${envelopeOpened ? "" : "[content-visibility:hidden]"}`}
+    >
+      <GallerySection theme={theme} templateId={couple.templateId} couple={couple} past={past} />
+    </motion.div>
+  );
   const handleEnvelopeOpened = useCallback(() => setEnvelopeOpened(true), []);
   const music = useMusic();
 
@@ -84,7 +89,8 @@ export function InvitationClient({
           animate={envelopeOpened ? "show" : "hidden"}
         >
           <motion.div data-reveal variants={weddingSectionVariants} className="w-full">
-            <TemplateRouter
+            <InvitationLayout
+              locale={locale}
               templateId={couple.templateId}
               theme={theme}
               couple={couple}

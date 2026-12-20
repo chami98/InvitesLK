@@ -93,7 +93,8 @@ export function EnvelopeIntro({
 
       <motion.div
         className="relative mb-10 text-center"
-        initial={{ opacity: 0, y: -12 }}
+        // Never start invisible: these names are the largest paint and must not wait for scripts.
+        initial={{ y: -12 }}
         animate={isOpening ? { opacity: 0, y: -12 } : { opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: easeOut }}
       >
@@ -115,7 +116,7 @@ export function EnvelopeIntro({
         aria-hidden
         className="relative block aspect-[3/2] w-[min(86vw,26rem)]"
         style={{ perspective: "1200px" }}
-        initial={{ opacity: 0, y: 24, scale: 0.96 }}
+        initial={{ y: 24, scale: 0.96 }}
         animate={
           isOpening
             ? { opacity: 1, y: 60, scale: 1 }
@@ -125,7 +126,6 @@ export function EnvelopeIntro({
           isOpening
             ? { duration: 0.8, delay: 0.8, ease: easeOut }
             : {
-                opacity: { duration: 0.8, ease: easeOut },
                 scale: { duration: 0.8, ease: easeOut },
                 y: { duration: 3, repeat: Infinity, ease: "easeInOut", delay: 0.8 },
               }

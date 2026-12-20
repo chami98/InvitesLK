@@ -55,7 +55,7 @@ const FAQ = [
   ["Can each guest see their own name?", "Yes. Each personal link greets that guest by name."],
   ["How do RSVPs work?", "Guests reply on the invitation. You see replies in a PIN-protected dashboard. Replies close 7 days before the wedding unless you choose another date."],
   ["Can we limit how many people each invitation brings?", "Yes. You set the largest party size the RSVP form accepts."],
-  ["Can it be in Sinhala or Tamil?", "Names can be in Sinhala or Tamil, and the main invitation wording is available in both."],
+  ["Can it be in Sinhala or Tamil?", "Names can be in Sinhala or Tamil. The envelope, countdown and main card headings are available in both; the rest of the page is in English for now."],
   ["Will the invitation show up on Google?", "Invitation pages ask search engines not to list them. Anyone who has the link can still open it."],
 ];
 

@@ -162,7 +162,6 @@ export function ImageCarousel({
               fill
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 720px"
-              priority={safeIndex === 0}
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10" />
             {current.caption ? (

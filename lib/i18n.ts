@@ -3,6 +3,7 @@ export const LOCALES = ["en", "si", "ta"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 const en = {
+  and: "and",
   dear: "Dear",
   guest: "Guest",
   dearGuest: "Dear Guest",
@@ -26,6 +27,7 @@ export type Dictionary = typeof en;
 
 // Sinhala and Tamil drafts: have a native speaker check them before selling in either language.
 const si: Dictionary = {
+  and: "සහ",
   dear: "ආදරණීය",
   guest: "අමුත්තා",
   dearGuest: "ආදරණීය අමුත්තා",
@@ -46,6 +48,7 @@ const si: Dictionary = {
 };
 
 const ta: Dictionary = {
+  and: "மற்றும்",
   dear: "அன்புள்ள",
   guest: "விருந்தினர்",
   dearGuest: "அன்புள்ள விருந்தினர்",
