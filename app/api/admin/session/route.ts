@@ -1,4 +1,4 @@
-import { ADMIN_COOKIE, ADMIN_SCOPE, adminPin, pinMatches } from "@/lib/admin-auth";
+import { ADMIN_COOKIE, ADMIN_SCOPE, adminPin, isAdmin, pinMatches } from "@/lib/admin-auth";
 import {
   SESSION_MAX_AGE,
   clearFailures,
@@ -6,19 +6,15 @@ import {
   dashboardConfigured,
   recordFailure,
   retryAfterSeconds,
-  verifySession,
   visitorId,
 } from "@/lib/dashboard-auth";
-import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
 
 /** Is this browser signed in as admin? */
 export async function GET() {
-  const pin = adminPin();
-  const value = (await cookies()).get(ADMIN_COOKIE)?.value;
-  return NextResponse.json({ ok: Boolean(pin) && verifySession(ADMIN_SCOPE, pin!, value) });
+  return NextResponse.json({ ok: await isAdmin() });
 }
 
 export async function POST(request: Request) {

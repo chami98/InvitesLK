@@ -24,6 +24,7 @@ export default defineConfig({
       NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:9",
       NEXT_PUBLIC_SUPABASE_ANON_KEY: "test",
       DASHBOARD_SECRET: "test-only-dashboard-secret",
+      ADMIN_PIN: "test-only-admin-pin",
     },
   },
 });

@@ -1,3 +1,4 @@
+import { isAdmin } from "@/lib/admin-auth";
 import { parseEventDay } from "@/lib/event";
 import { supabase } from "@/lib/supabase";
 import { MOCK_COUPLES, WEDDING_TEMPLATES } from "@/lib/data";
@@ -70,6 +71,9 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  if (!(await isAdmin())) {
+    return NextResponse.json({ error: "Admin sign-in required" }, { status: 401 });
+  }
   const body = await request.json().catch(() => null);
   if (!body) {
     return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
@@ -198,6 +202,9 @@ export async function POST(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+  if (!(await isAdmin())) {
+    return NextResponse.json({ error: "Admin sign-in required" }, { status: 401 });
+  }
   const { searchParams } = new URL(request.url);
   const coupleId = searchParams.get("coupleId");
 
