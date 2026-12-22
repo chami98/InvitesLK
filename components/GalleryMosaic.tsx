@@ -32,6 +32,7 @@ export function GalleryMosaic({ images, accentColor }: GalleryMosaicProps) {
               src={img.src}
               alt={img.alt}
               fill
+              style={{ objectPosition: img.position }}
               className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
               sizes="(max-width: 768px) 50vw, 25vw"
             />

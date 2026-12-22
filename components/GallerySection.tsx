@@ -102,7 +102,7 @@ export function GallerySection({ theme, templateId, couple, past }: GallerySecti
                     >
                       {caption}
                     </a>{" "}
-                    · {credit.author} · {credit.licence} · cropped and resized
+                    · {credit.author} · {credit.licence} · {credit.edits ?? "cropped and resized"}
                   </li>
                 ) : null,
               )}

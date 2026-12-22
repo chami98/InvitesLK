@@ -16,6 +16,7 @@ export type CarouselImage = {
   src: string;
   alt: string;
   caption?: string;
+  position?: string;
 };
 
 type ImageCarouselProps = {
@@ -161,6 +162,7 @@ export function ImageCarousel({
               alt={current.alt}
               fill
               className="object-cover"
+              style={{ objectPosition: current.position }}
               sizes="(max-width: 768px) 100vw, 720px"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10" />
