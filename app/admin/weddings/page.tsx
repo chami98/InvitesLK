@@ -1,5 +1,7 @@
 "use client";
 
+import { ButtonLink, cardClass, errorClass, serif } from "@/components/ui";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ExternalLink, Trash2, Eye, MessageCircle, Copy } from "lucide-react";
@@ -73,7 +75,7 @@ export default function AdminWeddingsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <div className="text-slate-400">Loading weddings...</div>
+        <div className="text-muted">Loading weddings...</div>
       </div>
     );
   }
@@ -81,34 +83,31 @@ export default function AdminWeddingsPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-normal tracking-wide text-white">Manage Weddings</h1>
-          <p className="mt-2 text-slate-400">
+          <h1 className="text-3xl text-ink" style={serif}>Manage Weddings</h1>
+          <p className="mt-2 text-muted">
             {weddings.length} wedding{weddings.length !== 1 ? "s" : ""} created
           </p>
         </div>
-        <Link
-          href="/admin/create-wedding"
-          className="rounded-lg bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 px-4 py-2 text-sm font-medium text-white transition shadow-lg hover:shadow-blue-500/20"
-        >
+        <ButtonLink href="/admin/create-wedding" variant="primary">
           + Create New
-        </Link>
+        </ButtonLink>
       </div>
 
       {error && (
-        <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+        <div role="alert" className={errorClass}>
           {error}
         </div>
       )}
 
       {/* Weddings List */}
       {weddings.length === 0 ? (
-        <div className="rounded-2xl border border-slate-700/50 bg-slate-800/50 backdrop-blur-sm px-8 py-16 text-center shadow-xl">
-          <p className="text-slate-400">No weddings created yet</p>
+        <div className={`${cardClass} py-16 text-center`}>
+          <p className="text-muted">No weddings created yet</p>
           <Link
             href="/admin/create-wedding"
-            className="mt-4 inline-block text-blue-400 hover:text-blue-300 transition"
+            className="mt-4 inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4"
           >
             Create your first wedding →
           </Link>
@@ -118,20 +117,20 @@ export default function AdminWeddingsPage() {
           {weddings.map((wedding) => (
             <div
               key={wedding.id}
-              className="group rounded-xl border border-slate-700/30 bg-slate-800/30 hover:bg-slate-800/60 p-4 transition"
+              className={cardClass}
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="flex-1 min-w-0">
-                  <h3 className="font-semibold text-white group-hover:text-blue-300 transition">
+                  <h2 className="font-semibold text-ink">
                     {wedding.partner_a} &amp; {wedding.partner_b}
-                  </h3>
-                  <div className="mt-3 grid gap-2 text-sm text-slate-400 sm:grid-cols-2">
+                  </h2>
+                  <div className="mt-3 grid gap-2 text-sm text-muted sm:grid-cols-2">
                     <p>📅 {wedding.date}</p>
                     <p>📍 {wedding.venue}</p>
                     <p className="font-mono">🔗 /{wedding.slug}</p>
                     <p>🎨 Template {wedding.template_id}</p>
                   </div>
-                  <p className="mt-3 text-xs text-slate-500">
+                  <p className="mt-3 text-xs text-muted">
                     Created {new Date(wedding.created_at).toLocaleDateString()}
                   </p>
                 </div>
@@ -141,8 +140,9 @@ export default function AdminWeddingsPage() {
                     href={`/${wedding.slug}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-lg p-2.5 text-slate-400 hover:text-blue-400 hover:bg-blue-400/10 transition"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted hover:text-primary hover:bg-hover"
                     title="View invitation"
+                    aria-label="View invitation"
                   >
                     <Eye size={16} />
                   </a>
@@ -150,19 +150,21 @@ export default function AdminWeddingsPage() {
                     href={`/${wedding.slug}/dashboard`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-lg p-2.5 text-slate-400 hover:text-blue-400 hover:bg-blue-400/10 transition"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted hover:text-primary hover:bg-hover"
                     title="Open couple dashboard"
+                    aria-label="Open couple dashboard"
                   >
                     <ExternalLink size={16} />
                   </a>
                   <button
                     onClick={() => handleCopyLink(wedding.slug)}
-                    className={`inline-flex items-center gap-1 rounded-lg p-2.5 transition ${
+                    className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg ${
                       copiedSlug === wedding.slug
-                        ? "text-green-400 bg-green-400/10"
-                        : "text-slate-400 hover:text-slate-200 hover:bg-slate-700/50"
+                        ? "text-primary bg-panel-ink"
+                        : "text-muted hover:text-ink hover:bg-hover"
                     }`}
                     title="Copy invitation link"
+                    aria-label="Copy invitation link"
                   >
                     <Copy size={16} />
                   </button>
@@ -173,15 +175,17 @@ export default function AdminWeddingsPage() {
                         `${wedding.partner_a} & ${wedding.partner_b}`
                       )
                     }
-                    className="inline-flex items-center gap-1 rounded-lg p-2.5 text-slate-400 hover:text-green-500 hover:bg-green-500/10 transition"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted hover:text-primary hover:bg-hover"
                     title="Share on WhatsApp"
+                    aria-label="Share on WhatsApp"
                   >
                     <MessageCircle size={16} />
                   </button>
                   <button
                     onClick={() => handleDelete(wedding.id, wedding.slug)}
-                    className="inline-flex items-center gap-1 rounded-lg p-2.5 text-slate-400 hover:text-red-400 hover:bg-red-400/10 transition"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted hover:text-danger hover:bg-danger-soft"
                     title="Delete wedding"
+                    aria-label="Delete wedding"
                   >
                     <Trash2 size={16} />
                   </button>

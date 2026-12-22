@@ -34,12 +34,12 @@ type Props = {
 const PAGE = 20;
 const MESSAGE_PAGE = 5;
 
-const card = "rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-5";
-const heading = "text-lg font-semibold text-stone-900";
+const card = "rounded-2xl border border-line bg-surface p-4 shadow-sm sm:p-5";
+const heading = "text-lg font-semibold text-ink";
 const button =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-stone-300 bg-white px-4 py-2 text-center leading-snug text-sm font-semibold text-stone-800 hover:bg-stone-100 print:hidden";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line-strong bg-surface px-4 py-2 text-center leading-snug text-sm font-semibold text-ink-strong hover:bg-hover print:hidden";
 const primary =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-emerald-800 px-4 py-2 text-center leading-snug text-sm font-semibold text-white hover:bg-emerald-900 print:hidden";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-center leading-snug text-sm font-semibold text-white hover:bg-primary-hover print:hidden";
 
 const timeFormat = (locale: Locale, options: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat(locale === "en" ? "en-GB" : locale, { timeZone: "Asia/Colombo", ...options });
@@ -111,15 +111,15 @@ export function DashboardView({ couple, t, locale, languagePicker, onSignOut, on
   return (
     <>
       <PrintStyles />
-      <header data-section="header" className="border-b border-stone-200 bg-white print:hidden">
+      <header data-section="header" className="border-b border-line bg-surface print:hidden">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2 sm:px-6">
           <div className="flex items-center gap-4">
-            <Link href="/" className="flex min-h-11 items-center gap-2 font-semibold text-stone-900">
+            <Link href="/" className="flex min-h-11 items-center gap-2 font-semibold text-ink">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/icon.svg" alt="" width={28} height={28} />
               InvitesLK
             </Link>
-            <a href={`/${couple.slug}`} className="inline-flex min-h-11 items-center text-sm font-medium text-emerald-900 underline underline-offset-4">
+            <a href={`/${couple.slug}`} className="inline-flex min-h-11 items-center text-sm font-medium text-primary-ink underline underline-offset-4">
               {t.backToInvitation}
             </a>
           </div>
@@ -149,7 +149,7 @@ export function DashboardView({ couple, t, locale, languagePicker, onSignOut, on
           <a className={button} href={`/rsvp/${couple.slug}/seating`}>
             {t.seating}
           </a>
-          <p role="status" aria-live="polite" className="ml-auto text-sm text-stone-700 print:hidden">
+          <p role="status" aria-live="polite" className="ml-auto text-sm text-ink-soft print:hidden">
             {status}
           </p>
         </div>
@@ -157,14 +157,14 @@ export function DashboardView({ couple, t, locale, languagePicker, onSignOut, on
         {load.state === "loading" && <Skeleton t={t} />}
         {load.state === "error" && (
           <div role="alert" className={`${card} text-center`}>
-            <p className="font-medium text-red-800">{t.loadFailed}</p>
+            <p className="font-medium text-danger">{t.loadFailed}</p>
             <button type="button" onClick={refresh} className={`${primary} mt-3`}>
               {t.retry}
             </button>
           </div>
         )}
         {load.state === "ready" && <Loaded couple={couple} t={t} locale={locale} rows={load.rows} link={link} />}
-        <p className="pb-4 text-center text-xs text-stone-600 print:hidden">{t.privacy}</p>
+        <p className="pb-4 text-center text-xs text-muted print:hidden">{t.privacy}</p>
       </main>
     </>
   );
@@ -179,12 +179,12 @@ function Hero({ couple, t, load, locale }: { couple: DashboardCouple; t: Dashboa
   const summary = load.state === "ready" ? summarise(load.rows) : null;
 
   return (
-    <section data-section="hero" className="rounded-2xl bg-emerald-950 px-5 py-4 text-white shadow-sm sm:px-6 md:flex md:items-center md:justify-between md:gap-6">
+    <section data-section="hero" className="rounded-2xl bg-panel px-5 py-4 text-white shadow-sm sm:px-6 md:flex md:items-center md:justify-between md:gap-6">
       <div>
         <h1 className="text-2xl sm:text-3xl" style={{ fontFamily: "var(--font-playfair), serif" }}>
           {couple.names}
         </h1>
-        <p className="mt-1 text-emerald-100">
+        <p className="mt-1 text-panel-ink">
           {couple.date} · {couple.venue}
         </p>
       </div>
@@ -194,7 +194,7 @@ function Hero({ couple, t, load, locale }: { couple: DashboardCouple; t: Dashboa
           <>
             <p className="text-lg font-semibold">{t.thanksTitle}</p>
             {summary && (
-              <p className="mt-0.5 text-sm text-emerald-100">
+              <p className="mt-0.5 text-sm text-panel-ink">
                 {fill(t.thanksBody, {
                   guests: plural(locale, t.guestCount, summary.attendingPeople),
                   replies: plural(locale, t.replyCount, summary.replies),
@@ -206,7 +206,7 @@ function Hero({ couple, t, load, locale }: { couple: DashboardCouple; t: Dashboa
           <p className="text-lg font-semibold">{t.today}</p>
         ) : diff !== null ? (
           <>
-            <p className="text-sm text-emerald-100">{t.countdownUntil}</p>
+            <p className="text-sm text-panel-ink">{t.countdownUntil}</p>
             <dl className="mt-1 flex gap-5 md:justify-end">
               {[
                 [Math.floor(diff / 86_400_000), t.days],
@@ -215,7 +215,7 @@ function Hero({ couple, t, load, locale }: { couple: DashboardCouple; t: Dashboa
               ].map(([value, label]) => (
                 <div key={label as string}>
                   <dd className="text-3xl font-semibold tabular-nums">{value}</dd>
-                  <dt className="text-xs uppercase tracking-wider text-emerald-100">{label}</dt>
+                  <dt className="text-xs uppercase tracking-wider text-panel-ink">{label}</dt>
                 </div>
               ))}
             </dl>
@@ -314,7 +314,7 @@ function Loaded({ couple, t, locale, rows, link }: { couple: DashboardCouple; t:
       <div className="grid gap-4 lg:grid-cols-[1fr_21rem]">
         <section className={`${card} text-center`}>
           <h2 className={heading}>{t.emptyTitle}</h2>
-          <p className="mx-auto mt-1 max-w-md text-stone-700">{t.emptyBody}</p>
+          <p className="mx-auto mt-1 max-w-md text-ink-soft">{t.emptyBody}</p>
           <a
             className={`${primary} mt-4`}
             href={`https://wa.me/?text=${encodeURIComponent(fill(t.shareMessage, { names: couple.names, url: link }))}`}
@@ -336,20 +336,20 @@ function Loaded({ couple, t, locale, rows, link }: { couple: DashboardCouple; t:
     <>
       <section data-section="summary" className="grid grid-cols-2 gap-3 md:grid-cols-4" aria-label={t.replies}>
         <FilterStat label={t.attending} active={filter === "attending"} onClick={() => toggle("attending")} t={t}
-          value={summary.attendingPeople} unit={plural(locale, t.guestUnit, summary.attendingPeople)} sub={plural(locale, t.replyCount, summary.attendingReplies)} tone="text-emerald-900" />
+          value={summary.attendingPeople} unit={plural(locale, t.guestUnit, summary.attendingPeople)} sub={plural(locale, t.replyCount, summary.attendingReplies)} tone="text-primary-ink" />
         <FilterStat label={t.maybe} active={filter === "maybe"} onClick={() => toggle("maybe")} t={t}
-          value={summary.maybePeople} unit={plural(locale, t.guestUnit, summary.maybePeople)} sub={plural(locale, t.replyCount, summary.maybeReplies)} tone="text-amber-900" />
+          value={summary.maybePeople} unit={plural(locale, t.guestUnit, summary.maybePeople)} sub={plural(locale, t.replyCount, summary.maybeReplies)} tone="text-warn" />
         <FilterStat label={t.declined} active={filter === "not_attending"} onClick={() => toggle("not_attending")} t={t}
-          value={summary.declinedReplies} unit={plural(locale, t.replyUnit, summary.declinedReplies)} sub="" tone="text-stone-800" />
+          value={summary.declinedReplies} unit={plural(locale, t.replyUnit, summary.declinedReplies)} sub="" tone="text-ink-strong" />
         <div className={`${card} flex flex-col`}>
-          <p className="text-sm font-medium text-stone-700">{t.waiting}</p>
+          <p className="text-sm font-medium text-ink-soft">{t.waiting}</p>
           {invitedCount > 0 ? (
             <>
-              <p className="mt-1 text-3xl font-semibold tabular-nums text-stone-800">
+              <p className="mt-1 text-3xl font-semibold tabular-nums text-ink-strong">
                 {Math.max(0, invitedCount - summary.replies)}
-                <span className="ml-1 text-sm font-normal text-stone-600">{plural(locale, t.replyUnit, Math.max(0, invitedCount - summary.replies))}</span>
+                <span className="ml-1 text-sm font-normal text-muted">{plural(locale, t.replyUnit, Math.max(0, invitedCount - summary.replies))}</span>
               </p>
-              <p className="min-h-5 text-xs text-stone-700">
+              <p className="min-h-5 text-xs text-ink-soft">
                 {summary.replies >= invitedCount ? t.allReplied : fill(t.repliedOf, { replies: summary.replies, invited: invitedCount })}
               </p>
               <div
@@ -360,12 +360,12 @@ function Loaded({ couple, t, locale, rows, link }: { couple: DashboardCouple; t:
                 aria-valuenow={Math.min(100, Math.round((summary.replies / invitedCount) * 100))}
                 className="mt-2 h-1.5 overflow-hidden rounded-full bg-stone-200"
               >
-                <div className="h-full bg-emerald-700" style={{ width: `${Math.min(100, (summary.replies / invitedCount) * 100)}%` }} />
+                <div className="h-full bg-accent" style={{ width: `${Math.min(100, (summary.replies / invitedCount) * 100)}%` }} />
               </div>
             </>
           ) : (
             <>
-              <button type="button" onClick={focusInvited} className="mt-1 inline-flex min-h-11 items-center self-start text-left text-sm font-semibold text-emerald-900 underline underline-offset-4">
+              <button type="button" onClick={focusInvited} className="mt-1 inline-flex min-h-11 items-center self-start text-left text-sm font-semibold text-primary-ink underline underline-offset-4">
                 {t.addInvitesSent}
               </button>
               <p className="min-h-5" />
@@ -398,14 +398,14 @@ function FilterStat({ label, value, unit, sub, tone, active, onClick, t }: { lab
       aria-pressed={active}
       aria-label={`${fill(t.filterByStatus, { status: label })}: ${value} ${unit}`}
       onClick={onClick}
-      className={`${card} flex flex-col items-start text-left hover:bg-stone-50 ${active ? "ring-2 ring-emerald-800" : ""}`}
+      className={`${card} flex flex-col items-start text-left hover:bg-app ${active ? "ring-2 ring-primary" : ""}`}
     >
-      <span className="text-sm font-medium text-stone-700">{label}</span>
+      <span className="text-sm font-medium text-ink-soft">{label}</span>
       <span className={`mt-1 text-3xl font-semibold tabular-nums ${tone}`}>
         {value}
-        <span className="ml-1 text-sm font-normal text-stone-600">{unit}</span>
+        <span className="ml-1 text-sm font-normal text-muted">{unit}</span>
       </span>
-      <span className="min-h-5 text-xs text-stone-700">{sub}</span>
+      <span className="min-h-5 text-xs text-ink-soft">{sub}</span>
     </button>
   );
 }
@@ -420,9 +420,9 @@ const icons: Record<Attendance, ReactNode> = {
 
 function Badge({ attendance, label }: { attendance: Attendance; label: string }) {
   const style = {
-    attending: "border-emerald-800 bg-emerald-800 text-white",
-    maybe: "border-dashed border-amber-800 bg-amber-50 text-amber-950",
-    not_attending: "border-stone-400 bg-white text-stone-800",
+    attending: "border-primary bg-primary text-white",
+    maybe: "border-dashed border-warn-line bg-warn-soft text-warn-strong",
+    not_attending: "border-stone-400 bg-surface text-ink-strong",
   }[attendance];
   return (
     <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${style}`}>
@@ -456,7 +456,7 @@ function Replies({ t, locale, rows, isNew, filter, setFilter, query, setQuery }:
             type="button"
             aria-pressed={filter === key}
             onClick={() => { setFilter(key); setLimit(PAGE); }}
-            className={`min-h-11 rounded-full border px-4 text-sm font-semibold ${filter === key ? "border-emerald-900 bg-emerald-900 text-white" : "border-stone-300 bg-white text-stone-800 hover:bg-stone-100"}`}
+            className={`min-h-11 rounded-full border px-4 text-sm font-semibold ${filter === key ? "border-primary bg-primary-hover text-white" : "border-line-strong bg-surface text-ink-strong hover:bg-hover"}`}
           >
             {text} <span className="tabular-nums">({count(key)})</span>
           </button>
@@ -464,38 +464,38 @@ function Replies({ t, locale, rows, isNew, filter, setFilter, query, setQuery }:
       </div>
       <label className="mt-3 block print:hidden">
         <span className="sr-only">{t.search}</span>
-        <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setLimit(PAGE); }} placeholder={t.search} className="min-h-11 w-full rounded-lg border border-stone-300 px-3" />
+        <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setLimit(PAGE); }} placeholder={t.search} className="min-h-11 w-full rounded-lg border border-line-strong px-3" />
       </label>
 
       {shown.length === 0 ? (
         <div className="py-8 text-center">
-          <p className="font-semibold text-stone-900">{t.noMatchesTitle}</p>
-          <p className="mt-1 text-sm text-stone-700">{t.noMatchesBody}</p>
+          <p className="font-semibold text-ink">{t.noMatchesTitle}</p>
+          <p className="mt-1 text-sm text-ink-soft">{t.noMatchesBody}</p>
           <button type="button" onClick={clear} className={`${button} mt-3`}>
             {t.clearFilters}
           </button>
         </div>
       ) : (
         <>
-          <ul className="mt-3 divide-y divide-stone-200">
+          <ul className="mt-3 divide-y divide-line">
             {shown.map((row, i) => (
               <li key={row.id} className={`py-3 ${i >= limit ? "hidden print:list-item" : ""}`}>
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="font-semibold text-stone-900">{row.guest_name}</span>
+                  <span className="font-semibold text-ink">{row.guest_name}</span>
                   <Badge attendance={row.attendance} label={label[row.attendance]} />
                   {isNew(row) && <span className="rounded-full bg-stone-900 px-2 py-0.5 text-xs font-semibold text-white">{t.newMarker}</span>}
-                  <time dateTime={row.submitted_at} className="ml-auto text-xs text-stone-700">
+                  <time dateTime={row.submitted_at} className="ml-auto text-xs text-ink-soft">
                     {timeFormat(locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(row.submitted_at))}
                   </time>
                 </div>
                 {row.attendance !== "not_attending" && (
-                  <p className="mt-1 text-sm text-stone-700">
+                  <p className="mt-1 text-sm text-ink-soft">
                     {plural(locale, t.guestCount, row.party_size)}
                     {row.attendance === "attending" && row.meal_preference && row.meal_preference !== "no_preference" && <> · {meal[row.meal_preference]}</>}
                   </p>
                 )}
                 {row.message && (
-                  <p className="mt-2 border-l-2 border-stone-300 pl-3 text-stone-800">
+                  <p className="mt-2 border-l-2 border-line-strong pl-3 text-ink-strong">
                     <span className="sr-only">{t.messageLabel}: </span>“{row.message}”
                   </p>
                 )}
@@ -531,17 +531,17 @@ function Messages({ couple, t, rows }: { couple: DashboardCouple; t: DashboardTe
         )}
       </div>
       {withMessage.length === 0 ? (
-        <p className="mt-2 text-stone-700">{t.noMessages}</p>
+        <p className="mt-2 text-ink-soft">{t.noMessages}</p>
       ) : (
         <>
           <p className="hidden print:block print:text-2xl">{couple.names}</p>
           <ul className="mt-3 space-y-4">
             {withMessage.map((r, i) => (
               <li key={r.id} className={i >= limit ? "hidden print:list-item" : ""}>
-                <blockquote className="border-l-4 border-emerald-800 pl-3 text-lg leading-relaxed text-stone-900" style={{ fontFamily: "var(--font-lora), serif" }}>
+                <blockquote className="border-l-4 border-primary pl-3 text-lg leading-relaxed text-ink" style={{ fontFamily: "var(--font-lora), serif" }}>
                   {r.message}
                 </blockquote>
-                <p className="mt-1 pl-3 text-sm font-medium text-stone-700">{r.guest_name}</p>
+                <p className="mt-1 pl-3 text-sm font-medium text-ink-soft">{r.guest_name}</p>
               </li>
             ))}
           </ul>
@@ -566,10 +566,10 @@ function Timeline({ t, rows, locale }: { t: DashboardText; rows: DashboardRow[];
     <section data-section="timeline" className={card}>
       <h2 className={heading}>{days.length < 3 ? t.timelineFew : t.timeline}</h2>
       {days.length < 3 ? (
-        <dl className="mt-2 divide-y divide-stone-200">
+        <dl className="mt-2 divide-y divide-line">
           {days.map((d) => (
             <div key={d.day} className="flex justify-between py-2">
-              <dt className="text-stone-800">{fmt(d.day)}</dt>
+              <dt className="text-ink-strong">{fmt(d.day)}</dt>
               <dd className="font-semibold tabular-nums">{plural(locale, t.replyCount, d.count)}</dd>
             </div>
           ))}
@@ -580,19 +580,19 @@ function Timeline({ t, rows, locale }: { t: DashboardText; rows: DashboardRow[];
             <div className="mt-4 flex h-28 items-end gap-1.5" role="img" aria-label={days.map((d) => `${fmt(d.day)}: ${d.count}`).join(", ")}>
               {days.map((d) => (
                 <div key={d.day} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end">
-                  {labelled && <span className="mb-0.5 text-xs tabular-nums text-stone-800">{d.count}</span>}
-                  <div className="w-full rounded-t bg-emerald-700" style={{ height: `${Math.max(3, (d.count / max) * 80)}%`, opacity: d.count ? 1 : 0.3 }} />
+                  {labelled && <span className="mb-0.5 text-xs tabular-nums text-ink-strong">{d.count}</span>}
+                  <div className="w-full rounded-t bg-accent" style={{ height: `${Math.max(3, (d.count / max) * 80)}%`, opacity: d.count ? 1 : 0.3 }} />
                 </div>
               ))}
             </div>
-            <p className="mt-1 flex justify-between text-xs text-stone-700">
+            <p className="mt-1 flex justify-between text-xs text-ink-soft">
               <span>{fmt(days[0].day)}</span>
               <span>{fmt(days[days.length - 1].day)}</span>
             </p>
           </div>
         </>
       )}
-      {share !== null && <p className="mt-2 text-sm text-stone-700">{fill(t.earlyShare, { pct: Math.round(share * 100) })}</p>}
+      {share !== null && <p className="mt-2 text-sm text-ink-soft">{fill(t.earlyShare, { pct: Math.round(share * 100) })}</p>}
     </section>
   );
 }
@@ -625,11 +625,11 @@ function ShareCard({ t, link }: { t: DashboardText; link: string }) {
   return (
     <section data-section="share" className={card}>
       <h2 className={heading}>{t.share}</h2>
-      <p className="mt-1 text-sm text-stone-700">{t.shareHint}</p>
-      <label htmlFor="dash-link" className="mt-3 block text-sm font-medium text-stone-900">
+      <p className="mt-1 text-sm text-ink-soft">{t.shareHint}</p>
+      <label htmlFor="dash-link" className="mt-3 block text-sm font-medium text-ink">
         {t.link}
       </label>
-      <input id="dash-link" readOnly value={link} onFocus={(e) => e.currentTarget.select()} className="mt-1 min-h-11 w-full rounded-lg border border-stone-300 bg-stone-50 px-3 text-sm" />
+      <input id="dash-link" readOnly value={link} onFocus={(e) => e.currentTarget.select()} className="mt-1 min-h-11 w-full rounded-lg border border-line-strong bg-app px-3 text-sm" />
     </section>
   );
 }
@@ -648,20 +648,20 @@ function Meals({ couple, t, summary }: { couple: DashboardCouple; t: DashboardTe
         {rows.map(([label, n]) => (
           <div key={label}>
             <div className="flex justify-between">
-              <dt className="text-stone-800">{label}</dt>
+              <dt className="text-ink-strong">{label}</dt>
               <dd className="font-semibold tabular-nums">{n}</dd>
             </div>
             <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-stone-200" aria-hidden="true">
-              <div className="h-full bg-emerald-700" style={{ width: `${total ? (n / total) * 100 : 0}%` }} />
+              <div className="h-full bg-accent" style={{ width: `${total ? (n / total) * 100 : 0}%` }} />
             </div>
           </div>
         ))}
-        <div className="flex justify-between border-t border-stone-200 pt-2">
-          <dt className="font-semibold text-stone-900">{t.mealsTotal}</dt>
+        <div className="flex justify-between border-t border-line pt-2">
+          <dt className="font-semibold text-ink">{t.mealsTotal}</dt>
           <dd className="font-semibold tabular-nums">{total}</dd>
         </div>
       </dl>
-      <p className="mt-2 text-xs text-stone-700">{t.mealsNote}</p>
+      <p className="mt-2 text-xs text-ink-soft">{t.mealsNote}</p>
       <div className="mt-3">
         <CopyButton text={catererText(couple.names, summary)} label={t.copyCaterer} t={t} />
       </div>
@@ -673,7 +673,7 @@ function NumberField({ id, label, hint, invalid, value, onChange, inputRef }: { 
   const bad = !validNumber(value);
   return (
     <div>
-      <label htmlFor={`dash-${id}`} className="text-sm font-medium text-stone-900">
+      <label htmlFor={`dash-${id}`} className="text-sm font-medium text-ink">
         {label}
       </label>
       <input
@@ -685,9 +685,9 @@ function NumberField({ id, label, hint, invalid, value, onChange, inputRef }: { 
         onChange={(e) => onChange(e.target.value.trim())}
         aria-invalid={bad || undefined}
         aria-describedby={`dash-${id}-hint`}
-        className={`mt-1 min-h-11 w-full rounded-lg border px-3 tabular-nums ${bad ? "border-red-700" : "border-stone-300"}`}
+        className={`mt-1 min-h-11 w-full rounded-lg border px-3 tabular-nums ${bad ? "border-danger-solid" : "border-line-strong"}`}
       />
-      <p id={`dash-${id}-hint`} className={`mt-1 text-xs ${bad ? "font-medium text-red-800" : "text-stone-700"}`}>
+      <p id={`dash-${id}-hint`} className={`mt-1 text-xs ${bad ? "font-medium text-danger" : "text-ink-soft"}`}>
         {bad ? invalid : hint}
       </p>
     </div>
@@ -713,18 +713,18 @@ function Planning({ t, summary, invited, capacity, onInvited, onCapacity, invite
         <NumberField id="capacity" label={t.capacity} hint={t.capacityHint} invalid={t.invalidNumber} value={capacity} onChange={onCapacity} />
       </div>
       {cap > 0 && (
-        <div className="mt-4 border-t border-stone-200 pt-3">
-          <p className="text-sm font-medium text-stone-900">{fill(t.placesFilled, { n: filled, cap })}</p>
+        <div className="mt-4 border-t border-line pt-3">
+          <p className="text-sm font-medium text-ink">{fill(t.placesFilled, { n: filled, cap })}</p>
           <div className="mt-2 h-2 overflow-hidden rounded-full bg-stone-200" role="progressbar" aria-label={fill(t.placesFilled, { n: filled, cap })} aria-valuemin={0} aria-valuemax={cap} aria-valuenow={Math.min(filled, cap)}>
-            <div className={over ? "h-full bg-red-700" : near ? "h-full bg-amber-600" : "h-full bg-emerald-700"} style={{ width: `${pct}%` }} />
+            <div className={over ? "h-full bg-danger-solid" : near ? "h-full bg-warn-bar" : "h-full bg-accent"} style={{ width: `${pct}%` }} />
           </div>
-          <p role={over ? "alert" : "status"} className={`mt-2 text-sm font-medium ${over ? "text-red-800" : near ? "text-amber-900" : "text-stone-800"}`}>
+          <p role={over ? "alert" : "status"} className={`mt-2 text-sm font-medium ${over ? "text-danger" : near ? "text-warn" : "text-ink-strong"}`}>
             {over ? fill(t.overCapacity, { n: -left }) : near ? fill(t.nearLimit, { n: left }) : fill(t.roomLeft, { n: left })}
           </p>
-          {summary.maybePeople > 0 && <p className="text-sm text-stone-700">{fill(t.maybeNote, { n: summary.maybePeople })}</p>}
+          {summary.maybePeople > 0 && <p className="text-sm text-ink-soft">{fill(t.maybeNote, { n: summary.maybePeople })}</p>}
         </div>
       )}
-      <p className="mt-3 text-xs text-stone-700">{t.savedHere}</p>
+      <p className="mt-3 text-xs text-ink-soft">{t.savedHere}</p>
     </section>
   );
 }

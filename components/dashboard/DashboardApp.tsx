@@ -29,12 +29,12 @@ export function DashboardApp({ couple, initialUnlocked }: { couple: DashboardCou
   }
 
   const languagePicker = (
-    <label className="flex items-center gap-2 text-sm text-stone-600">
+    <label className="flex items-center gap-2 text-sm text-muted">
       <span>{t.language}</span>
       <select
         value={locale}
         onChange={(e) => setLocale(e.target.value as Locale)}
-        className="min-h-11 rounded-lg border border-stone-300 bg-white px-2 text-stone-900"
+        className="min-h-11 rounded-lg border border-line-strong bg-surface px-2 text-ink"
       >
         {LOCALES.map((l) => (
           <option key={l} value={l}>
@@ -47,7 +47,7 @@ export function DashboardApp({ couple, initialUnlocked }: { couple: DashboardCou
 
   return (
     <div
-      className="min-h-dvh bg-stone-50 text-stone-900"
+      className="app-theme min-h-dvh bg-app text-ink"
       lang={locale}
       style={{ fontFamily: locale === "si" ? "var(--font-noto-sinhala), var(--font-inter), sans-serif" : locale === "ta" ? "var(--font-noto-tamil), var(--font-inter), sans-serif" : undefined }}
     >
@@ -110,14 +110,14 @@ function Gate({
   return (
     <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center px-4 py-10">
       <div className="mb-4 flex justify-end">{languagePicker}</div>
-      <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
-        <h1 className="text-2xl text-stone-900" style={{ fontFamily: "var(--font-playfair), serif" }}>
+      <div className="rounded-2xl border border-line bg-surface p-6 shadow-sm">
+        <h1 className="text-2xl text-ink" style={{ fontFamily: "var(--font-playfair), serif" }}>
           {t.title}
         </h1>
-        <p className="mt-1 font-medium text-stone-700">{couple.names}</p>
-        <p className="mt-3 text-sm text-stone-600">{t.gateIntro}</p>
+        <p className="mt-1 font-medium text-ink-soft">{couple.names}</p>
+        <p className="mt-3 text-sm text-muted">{t.gateIntro}</p>
         <form onSubmit={submit} className="mt-5">
-          <label htmlFor="dash-pin" className="text-sm font-medium text-stone-800">
+          <label htmlFor="dash-pin" className="text-sm font-medium text-ink-strong">
             {t.pinLabel}
           </label>
           <input
@@ -131,21 +131,21 @@ function Gate({
             onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))}
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? "dash-pin-error" : undefined}
-            className="mt-1 min-h-12 w-full rounded-lg border border-stone-300 px-3 text-center text-lg tracking-widest"
+            className="mt-1 min-h-12 w-full rounded-lg border border-line-strong px-3 text-center text-lg tracking-widest"
           />
-          <p id="dash-pin-error" role="alert" className="mt-2 min-h-5 text-sm text-red-700">
+          <p id="dash-pin-error" role="alert" className="mt-2 min-h-5 text-sm text-danger-solid">
             {error}
           </p>
           <button
             type="submit"
             disabled={pin.length === 0 || busy}
-            className="mt-3 min-h-12 w-full rounded-lg bg-emerald-800 px-4 font-semibold text-white hover:bg-emerald-900 disabled:opacity-50"
+            className="mt-3 min-h-12 w-full rounded-lg bg-primary px-4 font-semibold text-white hover:bg-primary-hover disabled:opacity-50"
           >
             {t.unlock}
           </button>
         </form>
       </div>
-      <p className="mt-4 text-center text-xs text-stone-600">{t.privacy}</p>
+      <p className="mt-4 text-center text-xs text-muted">{t.privacy}</p>
     </main>
   );
 }

@@ -1,3 +1,4 @@
+import { AppHeader, AppPage, headerLinkClass, serif } from "@/components/ui";
 import { SeatingChart } from "@/components/SeatingChart";
 import { cookieName, verifySession } from "@/lib/dashboard-auth";
 import { cookies } from "next/headers";
@@ -36,38 +37,24 @@ export default async function SeatingPage({ params }: PageProps) {
   const rsvpResponses = rows ?? [];
 
   return (
-    <div className="min-h-dvh bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
-        <div className="relative w-full">
-          {/* Decorative gradient orbs */}
-          <div className="fixed inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
-        </div>
-
-        {/* Header */}
-        <header className="relative border-b border-slate-700/50 bg-slate-900/80 backdrop-blur px-4 py-6 sm:px-8 sm:py-8">
-          <div className="mx-auto max-w-5xl">
-            <div className="mb-3 flex gap-2">
-              <Link
-                href={`/${coupleSlug}/dashboard`}
-                className="text-xs text-slate-400 transition hover:text-slate-300"
-              >
-                ← Back to dashboard
-              </Link>
-            </div>
-            <div>
-              <h1 className="text-2xl font-normal tracking-wide text-white">Seating Arrangement</h1>
-              <p className="mt-1 text-sm text-slate-400">
-                {couple.partnerA} &amp; {couple.partnerB}
-              </p>
-            </div>
-          </div>
-        </header>
-
-        <main className="relative mx-auto max-w-5xl px-4 py-12 sm:px-8">
-          <SeatingChart coupleSlug={coupleSlug} rsvpResponses={rsvpResponses} />
-        </main>
-        </div>
-    </div>
+    <AppPage>
+      <AppHeader
+        wide="max-w-5xl"
+        left={
+          <Link href={`/${coupleSlug}/dashboard`} className={headerLinkClass}>
+            ← Back to dashboard
+          </Link>
+        }
+      />
+      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+        <h1 className="text-3xl text-ink sm:text-4xl" style={serif}>
+          Seating arrangement
+        </h1>
+        <p className="mb-6 mt-1 text-sm text-muted">
+          {couple.partnerA} &amp; {couple.partnerB}
+        </p>
+        <SeatingChart coupleSlug={coupleSlug} rsvpResponses={rsvpResponses} />
+      </main>
+    </AppPage>
   );
 }

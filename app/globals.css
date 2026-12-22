@@ -1,8 +1,40 @@
 @import "tailwindcss";
 
+/* One light palette shared by the home page, dashboard, seating and admin pages.
+   Values are the Tailwind stone/emerald/amber/red shades the dashboard already used.
+   Invitation templates and design previews set their own colours and do not use these. */
+@theme {
+  --color-app: #fafaf9; /* stone-50 */
+  --color-surface: #ffffff;
+  --color-hover: #f5f5f4; /* stone-100 */
+  --color-line: #e7e5e4; /* stone-200 */
+  --color-line-strong: #d6d3d1; /* stone-300 */
+  --color-ink: #1c1917; /* stone-900 */
+  --color-ink-strong: #292524; /* stone-800 */
+  --color-ink-soft: #44403c; /* stone-700 */
+  --color-accent: #047857; /* emerald-700, chart bars */
+  --color-muted: #57534e; /* stone-600 */
+  --color-primary: #065f46; /* emerald-800 */
+  --color-primary-hover: #064e3b; /* emerald-900 */
+  --color-primary-ink: #064e3b; /* emerald-900, text on tinted backgrounds */
+  --color-panel: #022c22; /* emerald-950 */
+  --color-panel-ink: #d1fae5; /* emerald-100 */
+  --color-warn-soft: #fffbeb; /* amber-50 */
+  --color-warn-line: #92400e; /* amber-800 */
+  --color-warn: #78350f; /* amber-900 */
+  --color-warn-strong: #451a03; /* amber-950 */
+  --color-warn-bar: #d97706; /* amber-600 */
+  --color-danger: #991b1b; /* red-800 */
+  --color-line-dark: #a8a29e; /* stone-400 */
+  --color-danger-solid: #b91c1c; /* red-700 */
+  --color-danger-soft: #fef2f2; /* red-50 */
+  --color-danger-line: #fca5a5; /* red-300 */
+}
+
 :root {
+  color-scheme: light;
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1c1917;
 }
 
 @theme inline {
@@ -12,11 +44,9 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* App pages (not invitations) use the emerald focus ring. */
+.app-theme {
+  --focus-ring: #065f46;
 }
 
 html {

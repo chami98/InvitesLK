@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Plus, Trash2, Download } from "lucide-react";
+import { Button, cardClass, errorClass, inputClass, labelClass } from "@/components/ui";
 import type { SeatingTable, RSVPRow, GuestSeating } from "@/lib/supabase";
 
 type DraggedGuest = {
@@ -175,7 +176,7 @@ export function SeatingChart({
   if (loading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <div className="text-slate-400">Loading seating data...</div>
+        <div role="status" className="text-muted">Loading seating data...</div>
       </div>
     );
   }
@@ -184,53 +185,49 @@ export function SeatingChart({
     <div className="space-y-6">
       {/* Error message */}
       {error && (
-        <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+        <div role="alert" className={errorClass}>
           {error}
         </div>
       )}
 
       {/* Controls */}
-      <div className="rounded-2xl border border-slate-700/50 bg-slate-800/50 backdrop-blur-sm p-6 shadow-xl">
+      <div className={cardClass}>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
           <div className="flex-1">
-            <label className="block text-sm font-medium text-slate-300">Table Capacity</label>
+            <label htmlFor="table-capacity" className={`block ${labelClass}`}>
+              Table capacity
+            </label>
             <input
+              id="table-capacity"
               type="number"
               min="1"
               max="20"
               value={newTableCapacity}
               onChange={(e) => setNewTableCapacity(e.target.value)}
-              className="mt-2 w-full rounded-lg border border-slate-600/50 bg-slate-900/50 px-4 py-2 text-sm text-slate-100 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 outline-none transition"
+              className={`${inputClass} mt-2`}
             />
           </div>
-          <button
-            onClick={addTable}
-            className="flex items-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 px-4 py-2 text-sm font-medium text-white transition shadow-lg hover:shadow-blue-500/20"
-          >
-            <Plus size={16} />
-            Add Table
-          </button>
-          <button
-            onClick={exportToCSV}
-            disabled={tables.length === 0}
-            className="flex items-center gap-2 rounded-lg border border-slate-600/50 px-4 py-2 text-sm font-medium text-slate-300 hover:bg-slate-700/50 hover:text-white transition disabled:opacity-50"
-          >
-            <Download size={16} />
+          <Button variant="primary" onClick={addTable}>
+            <Plus size={16} aria-hidden />
+            Add table
+          </Button>
+          <Button onClick={exportToCSV} disabled={tables.length === 0}>
+            <Download size={16} aria-hidden />
             Export CSV
-          </button>
+          </Button>
         </div>
       </div>
 
       {/* Section Header */}
       <div className="mt-8">
-        <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-slate-400">
-          Seating Tables {tables.length > 0 && `(${tables.length})`}
+        <p className="mb-4 text-sm font-semibold text-ink">
+          Seating tables {tables.length > 0 && `(${tables.length})`}
         </p>
 
         {/* Seating layout */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {tables.length === 0 ? (
-            <div className="col-span-full rounded-xl border border-slate-700/50 bg-slate-800/50 backdrop-blur-sm px-6 py-12 text-center text-sm text-slate-400 shadow-xl">
+            <div className={`${cardClass} col-span-full py-12 text-center text-sm text-muted`}>
               No tables yet. Create tables to start seating guests.
             </div>
         ) : (
@@ -270,12 +267,12 @@ export function SeatingChart({
 
       {/* Unassigned guests */}
       <div className="mt-8">
-        <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-slate-400">
-          Unassigned Guests ({unassignedGuests.length})
+        <p className="mb-4 text-sm font-semibold text-ink">
+          Unassigned guests ({unassignedGuests.length})
         </p>
-        <div className="rounded-xl border border-slate-700/50 bg-slate-800/50 backdrop-blur-sm p-6 shadow-xl">
+        <div className={cardClass}>
           {unassignedGuests.length === 0 ? (
-            <p className="text-sm text-slate-400">All guests are assigned!</p>
+            <p className="text-sm text-muted">All guests are assigned!</p>
           ) : (
             <div className="space-y-2">
               {unassignedGuests.map((guest) => (
@@ -293,22 +290,22 @@ export function SeatingChart({
                       setDraggedGuest({ rsvpId: guest.id, name: guest.guest_name });
                     }
                   }}
-                  className={`select-none rounded-lg border px-3 py-2 text-sm transition cursor-grab active:cursor-grabbing ${
+                  className={`select-none rounded-lg border px-3 py-2 text-sm cursor-grab active:cursor-grabbing ${
                     draggedGuest?.rsvpId === guest.id
-                      ? "border-blue-400/50 bg-blue-900/50 text-blue-100"
-                      : "border-slate-600/50 bg-slate-900/50 text-slate-100 hover:bg-slate-800"
+                      ? "border-primary bg-panel-ink text-primary"
+                      : "border-line-strong bg-surface text-ink hover:bg-hover"
                   }`}
                 >
                   {guest.guest_name}
                   {draggedGuest?.rsvpId === guest.id && (
-                    <span className="ml-2 text-xs text-blue-300">(selected)</span>
+                    <span className="ml-2 text-xs font-medium text-primary">(selected)</span>
                   )}
                 </div>
               ))}
             </div>
           )}
           {draggedGuest && (
-            <p className="mt-4 text-xs text-slate-400">
+            <p className="mt-4 text-xs text-muted">
               ✓ {draggedGuest.name} selected. Tap a table to assign.
             </p>
           )}
@@ -344,22 +341,22 @@ function TableCard({
       onDrop={onDrop}
       onDragEnter={(e) => {
         e.preventDefault();
-        e.currentTarget.classList.add("border-blue-400/75", "bg-blue-900/20");
+        e.currentTarget.classList.add("border-primary", "bg-panel-ink");
       }}
       onDragLeave={(e) => {
-        e.currentTarget.classList.remove("border-blue-400/75", "bg-blue-900/20");
+        e.currentTarget.classList.remove("border-primary", "bg-panel-ink");
       }}
-      className={`select-none rounded-xl border-2 border-dashed p-4 transition backdrop-blur-sm shadow-xl cursor-pointer ${
+      className={`select-none rounded-xl border-2 border-dashed p-4 shadow-sm cursor-pointer ${
         isSelected
-          ? "border-blue-400/75 bg-blue-900/30 hover:bg-blue-900/40"
-          : "border-slate-600/50 bg-slate-800/50 hover:border-blue-400/50 hover:bg-slate-800"
+          ? "border-primary bg-panel-ink"
+          : "border-line-strong bg-surface hover:border-primary hover:bg-hover"
       }`}
     >
       <div className="mb-4 flex items-center justify-between">
         <div>
-          <h4 className="font-semibold text-white">Table {table.table_number}</h4>
-          <p className="mt-1 text-xs text-slate-400">
-            {guests.length} / {table.capacity} guests
+          <h4 className="font-semibold text-ink">Table {table.table_number}</h4>
+          <p className={`mt-1 text-xs ${guests.length >= table.capacity ? "font-semibold text-warn" : "text-muted"}`}>
+            {guests.length} / {table.capacity} guests{guests.length >= table.capacity ? " · full" : ""}
           </p>
         </div>
         <button
@@ -367,7 +364,7 @@ function TableCard({
             e.stopPropagation();
             onDeleteTable(table.id);
           }}
-          className="text-slate-400 hover:text-red-400 transition"
+          className="text-muted hover:text-danger"
         >
           <Trash2 size={16} />
         </button>
@@ -375,22 +372,22 @@ function TableCard({
 
       <div className="space-y-2">
         {guests.length === 0 ? (
-          <p className="py-6 text-center text-sm text-slate-400">
+          <p className="py-6 text-center text-sm text-muted">
             {isSelected ? "Select a guest to assign" : "Drag guests here or tap to select"}
           </p>
         ) : (
           guests.map((guest) => (
             <div
               key={guest.id}
-              className="flex items-center justify-between rounded-lg bg-slate-900/50 px-3 py-2 text-sm"
+              className="flex items-center justify-between gap-2 rounded-lg border border-line bg-app px-3 py-1 text-sm"
             >
-              <span className="text-slate-100">{guest.guest_name}</span>
+              <span className="text-ink">{guest.guest_name}</span>
               <button
                 onClick={(e) => {
                   e.stopPropagation();
                   onRemoveGuest(guest.rsvp_id);
                 }}
-                className="text-slate-400 hover:text-red-400 transition"
+                className="text-muted hover:text-danger"
               >
                 ×
               </button>

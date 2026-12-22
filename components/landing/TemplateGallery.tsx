@@ -5,6 +5,7 @@ import { fontStack } from "@/components/ThemeWrapper";
 import { enquiryLink } from "@/lib/business";
 import type { WeddingTheme } from "@/lib/data";
 import { initial } from "@/lib/i18n";
+import { buttonClass } from "@/components/ui";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -34,10 +35,10 @@ export function TemplateGallery({ designs }: { designs: Design[] }) {
             type="button"
             aria-pressed={filter === style}
             onClick={() => setFilter(style)}
-            className={`min-h-11 rounded-full border px-5 text-sm font-medium ${
+            className={`min-h-11 rounded-lg border px-5 text-sm font-semibold ${
               filter === style
-                ? "border-white bg-white text-slate-900"
-                : "border-slate-500 text-slate-200 hover:border-white"
+                ? "border-primary bg-primary text-white"
+                : "border-line-strong bg-surface text-ink-soft hover:bg-hover"
             }`}
           >
             {style}
@@ -83,7 +84,7 @@ function DesignCard({ theme, partnerA, partnerB, date, href, palette }: Design) 
           {name}
         </h3>
 
-        <div aria-hidden className="relative mt-5 h-24 w-40 rounded-md shadow-lg" style={{ backgroundColor: surface, border: `1px solid ${border}` }}>
+        <div aria-hidden className="relative mt-5 h-24 w-40 rounded-md" style={{ backgroundColor: surface, border: `1px solid ${border}` }}>
           <div
             className="absolute inset-x-0 top-0 h-[60%]"
             style={{ backgroundColor: border, opacity: 0.25, clipPath: "polygon(0 0, 100% 0, 50% 100%)" }}
@@ -109,14 +110,14 @@ function DesignCard({ theme, partnerA, partnerB, date, href, palette }: Design) 
         <Link
           href={href}
           prefetch={false}
-          className="inline-flex min-h-11 items-center justify-center rounded-full border border-slate-400 text-sm font-medium text-white hover:border-white"
+          className={buttonClass("secondary")}
           aria-label={`Preview the ${name} design`}
         >
           Preview
         </Link>
         <a
           href={enquiryLink(`Hello InvitesLK, I'd like to use the ${name} design for our wedding.`)}
-          className="inline-flex min-h-11 items-center justify-center rounded-full bg-white text-sm font-semibold text-slate-900 hover:bg-slate-200"
+          className={buttonClass("primary")}
           aria-label={`Use this design: ${name}`}
         >
           Use this design

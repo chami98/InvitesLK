@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { WEDDING_TEMPLATES } from "@/lib/data";
-import Link from "next/link";
+import { Button, ButtonLink, errorClass, labelClass, serif } from "@/components/ui";
 
 function formatDateForDisplay(isoDate: string): string {
   if (!isoDate) return "";
@@ -95,9 +95,9 @@ export function CreateWeddingForm() {
   };
 
   return (
-    <div className="mx-auto max-w-2xl rounded-2xl border border-slate-700/50 bg-slate-800/50 backdrop-blur-sm p-8 shadow-xl">
-      <h2 className="mb-2 text-3xl font-normal tracking-wide text-white">Create Wedding</h2>
-      <p className="mb-8 text-slate-400">
+    <div className="mx-auto max-w-2xl rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-8">
+      <h2 className="mb-2 text-3xl text-ink" style={serif}>Create Wedding</h2>
+      <p className="mb-8 text-muted">
         Set up a new wedding invitation with your details.
       </p>
 
@@ -105,7 +105,7 @@ export function CreateWeddingForm() {
         {/* Partner Names */}
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-sm font-medium text-slate-300">
+            <label className={`block ${labelClass}`}>
               Partner A Name *
             </label>
             <input
@@ -115,11 +115,11 @@ export function CreateWeddingForm() {
               onChange={handleChange}
               placeholder="e.g., John"
               required
-              className="mt-2 w-full rounded-xl border border-slate-600/50 bg-slate-900/50 px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 outline-none transition"
+              className="mt-2 min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-300">
+            <label className={`block ${labelClass}`}>
               Partner B Name *
             </label>
             <input
@@ -129,7 +129,7 @@ export function CreateWeddingForm() {
               onChange={handleChange}
               placeholder="e.g., Jane"
               required
-              className="mt-2 w-full rounded-xl border border-slate-600/50 bg-slate-900/50 px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 outline-none transition"
+              className="mt-2 min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted"
             />
           </div>
         </div>
@@ -137,7 +137,7 @@ export function CreateWeddingForm() {
         {/* Date and Venue */}
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-sm font-medium text-slate-300">
+            <label className={`block ${labelClass}`}>
               Wedding Date *
             </label>
             <input
@@ -146,16 +146,16 @@ export function CreateWeddingForm() {
               value={formData.date}
               onChange={handleChange}
               required
-              className="mt-2 w-full rounded-xl border border-slate-600/50 bg-slate-900/50 px-4 py-3 text-sm text-slate-100 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 outline-none transition"
+              className="mt-2 min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm text-ink"
             />
             {formData.date && (
-              <p className="mt-2 text-xs text-slate-400">
+              <p className="mt-2 text-xs text-muted">
                 Preview: {formatDateForDisplay(formData.date)}
               </p>
             )}
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-300">
+            <label className={`block ${labelClass}`}>
               Venue *
             </label>
             <input
@@ -165,14 +165,14 @@ export function CreateWeddingForm() {
               onChange={handleChange}
               placeholder="e.g., Galadari Hotel, Colombo"
               required
-              className="mt-2 w-full rounded-xl border border-slate-600/50 bg-slate-900/50 px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 outline-none transition"
+              className="mt-2 min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted"
             />
           </div>
         </div>
 
         {/* Google Maps link */}
         <div>
-          <label className="block text-sm font-medium text-slate-300">
+          <label className={`block ${labelClass}`}>
             Google Maps Link (optional)
           </label>
           <input
@@ -181,16 +181,16 @@ export function CreateWeddingForm() {
             value={formData.venueMapUrl}
             onChange={handleChange}
             placeholder="e.g., https://maps.app.goo.gl/..."
-            className="mt-2 w-full rounded-xl border border-slate-600/50 bg-slate-900/50 px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 outline-none transition"
+            className="mt-2 min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted"
           />
-          <p className="mt-2 text-xs text-slate-400">
+          <p className="mt-2 text-xs text-muted">
             Paste the venue&apos;s share link from Google Maps for an exact pin. If left blank, guests get a map search for the venue name.
           </p>
         </div>
 
         {/* Template Selection */}
         <div>
-          <label className="block text-sm font-medium text-slate-300">
+          <label className={`block ${labelClass}`}>
             Invitation Template *
           </label>
           <select
@@ -198,7 +198,7 @@ export function CreateWeddingForm() {
             value={formData.templateId}
             onChange={handleChange}
             required
-            className="mt-2 w-full rounded-xl border border-slate-600/50 bg-slate-900/50 px-4 py-3 text-sm text-slate-100 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 outline-none transition"
+            className="mt-2 min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm text-ink"
           >
             <option value="">Select a template...</option>
             {Object.entries(WEDDING_TEMPLATES).map(([id, template]) => (
@@ -207,14 +207,14 @@ export function CreateWeddingForm() {
               </option>
             ))}
           </select>
-          <p className="mt-2 text-xs text-slate-400">
+          <p className="mt-2 text-xs text-muted">
             Choose the design and color scheme for your invitation
           </p>
         </div>
 
         {/* Hosts and RSVP rules (all optional) */}
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="block text-sm font-medium text-slate-300">
+          <label className={`block ${labelClass}`}>
             Hosts’ line (optional)
             <input
               type="text"
@@ -223,29 +223,29 @@ export function CreateWeddingForm() {
               name="hosts"
               value={formData.hosts}
               onChange={handleChange}
-              className="mt-2 w-full rounded-xl border border-slate-600/50 bg-slate-900/50 px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 outline-none transition"
+              className="mt-2 min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted"
             />
           </label>
-          <label className="block text-sm font-medium text-slate-300">
+          <label className={`block ${labelClass}`}>
             Partner A is the
             <select name="partnerARole" value={formData.partnerARole} onChange={handleChange}
-              className="mt-2 w-full rounded-xl border border-slate-600/50 bg-slate-900/50 px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 outline-none transition">
+              className="mt-2 min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted">
               <option value="">Not specified</option>
               <option value="bride">Bride</option>
               <option value="groom">Groom</option>
             </select>
           </label>
-          <label className="block text-sm font-medium text-slate-300">
+          <label className={`block ${labelClass}`}>
             RSVP deadline (default: 7 days before)
             <input
               type="date"
               name="rsvpDeadline"
               value={formData.rsvpDeadline}
               onChange={handleChange}
-              className="mt-2 w-full rounded-xl border border-slate-600/50 bg-slate-900/50 px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 outline-none transition"
+              className="mt-2 min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted"
             />
           </label>
-          <label className="block text-sm font-medium text-slate-300">
+          <label className={`block ${labelClass}`}>
             Max guests per invitation (default: 10)
             <input
               type="number"
@@ -254,14 +254,14 @@ export function CreateWeddingForm() {
               name="maxGuests"
               value={formData.maxGuests}
               onChange={handleChange}
-              className="mt-2 w-full rounded-xl border border-slate-600/50 bg-slate-900/50 px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 outline-none transition"
+              className="mt-2 min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted"
             />
           </label>
         </div>
 
         {/* RSVP PIN */}
         <div>
-          <label className="block text-sm font-medium text-slate-300">
+          <label className={`block ${labelClass}`}>
             RSVP Dashboard PIN *
           </label>
           <input
@@ -272,49 +272,40 @@ export function CreateWeddingForm() {
             placeholder="e.g., 1234"
             required
             minLength={4}
-            className="mt-2 w-full rounded-xl border border-slate-600/50 bg-slate-900/50 px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 outline-none transition"
+            className="mt-2 min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted"
           />
-          <p className="mt-2 text-xs text-slate-400">
+          <p className="mt-2 text-xs text-muted">
             Minimum 4 characters. Use this to access your RSVP dashboard.
           </p>
         </div>
 
         {/* Error Message */}
         {error && (
-          <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+          <div role="alert" className={errorClass}>
             {error}
           </div>
         )}
 
         {/* Success Message */}
         {success && (
-          <div className="rounded-lg border border-green-500/30 bg-green-500/10 px-4 py-3 text-sm text-green-400">
+          <div className="rounded-lg border border-primary bg-panel-ink px-4 py-3 text-sm text-primary">
             {success}
           </div>
         )}
 
         {/* Buttons */}
         <div className="flex gap-3 pt-4">
-          <button
-            type="submit"
-            disabled={loading}
-            className="flex-1 rounded-lg bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 px-4 py-3 text-sm font-medium text-white transition shadow-lg hover:shadow-blue-500/20 disabled:opacity-50"
-          >
+          <Button type="submit" variant="primary" disabled={loading} className="flex-1">
             {loading ? "Creating..." : "Create Wedding"}
-          </button>
-          <Link
-            href="/admin"
-            className="rounded-lg border border-slate-600/50 px-4 py-3 text-sm font-medium text-slate-300 hover:bg-slate-700/50 hover:text-white transition"
-          >
-            Cancel
-          </Link>
+          </Button>
+          <ButtonLink href="/admin">Cancel</ButtonLink>
         </div>
       </form>
 
       {/* Info Box */}
-      <div className="mt-8 rounded-lg border border-blue-500/30 bg-blue-500/10 p-4">
-        <h3 className="text-sm font-semibold text-blue-400">After Creating</h3>
-        <ul className="mt-3 space-y-2 text-sm text-blue-300">
+      <div className="mt-8 rounded-lg border border-primary bg-panel-ink p-4">
+        <h3 className="text-sm font-semibold text-primary">After Creating</h3>
+        <ul className="mt-3 space-y-2 text-sm text-primary">
           <li className="flex items-center gap-2"><span>✓</span> Your invitation will be live at /{formData.partnerA && formData.partnerB ? `${formData.partnerA.toLowerCase()}-${formData.partnerB.toLowerCase()}` : "your-names"}</li>
           <li className="flex items-center gap-2"><span>✓</span> Share the invitation URL with guests to collect RSVPs</li>
           <li className="flex items-center gap-2"><span>✓</span> Use your PIN to access the RSVP dashboard</li>

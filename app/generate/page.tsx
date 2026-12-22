@@ -1,5 +1,6 @@
 "use client";
 
+import { AppPage, Button } from "@/components/ui";
 import { MOCK_COUPLES } from "@/lib/data";
 import { guestLink, whatsappGuestMessage } from "@/lib/share";
 import { Check, Copy, ExternalLink, Sparkles, Users } from "lucide-react";
@@ -69,88 +70,78 @@ function GenerateContent() {
 
   if (!slug || !couple) {
     return (
-      <div className="min-h-dvh bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
-        {/* Decorative gradient orbs */}
-        <div className="fixed inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
-        </div>
+      <AppPage>
 
-        <header className="relative border-b border-slate-700/50 bg-slate-900/80 backdrop-blur px-6 py-12 text-center sm:px-10">
+        <header className="border-b border-line bg-surface px-6 py-10 text-center sm:px-10">
           <div className="inline-flex items-center justify-center gap-2 mb-4">
-            <Sparkles className="text-blue-400" size={20} />
-            <p className="text-xs font-semibold uppercase tracking-[0.38em] text-slate-400">
+            <Sparkles className="text-primary" size={20} />
+            <p className="text-xs font-semibold uppercase tracking-[0.38em] text-muted">
               InvitesLK
             </p>
-            <Sparkles className="text-blue-400" size={20} />
+            <Sparkles className="text-primary" size={20} />
           </div>
           <h1
-            className="mt-2 text-4xl font-normal tracking-wide text-white"
+            className="mt-2 text-4xl text-ink"
             style={{ fontFamily: "var(--font-playfair), serif" }}
           >
             Generate Invite URLs
           </h1>
-          <p className="mt-2 text-sm text-slate-400">Create personalized invitation links for your guests</p>
+          <p className="mt-2 text-sm text-muted">Create personalized invitation links for your guests</p>
         </header>
 
-        <main className="relative mx-auto max-w-2xl px-4 py-16 sm:px-6">
-          <div className="rounded-2xl border border-slate-700/50 bg-slate-800/50 backdrop-blur-sm p-8 shadow-2xl text-center">
-            <Users className="mx-auto mb-4 text-blue-400" size={32} />
-            <p className="text-sm text-slate-300 mb-3">
+        <main className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
+          <div className="rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-8 text-center">
+            <Users className="mx-auto mb-4 text-primary" size={32} />
+            <p className="text-sm text-ink-soft mb-3">
               Pass a couple slug via the{" "}
-              <code className="rounded bg-slate-900 px-2.5 py-1 text-blue-300 font-mono text-xs">
+              <code className="rounded bg-hover px-2.5 py-1 text-primary font-mono text-xs">
                 ?couple=
               </code>{" "}
               query parameter.
             </p>
-            <p className="font-mono text-xs text-slate-500 bg-slate-900 rounded px-4 py-3 inline-block">
+            <p className="font-mono text-xs text-ink-soft bg-hover rounded px-4 py-3 inline-block">
               /generate?couple=damsarani-supun
             </p>
-            <p className="mt-4 text-xs text-slate-400">
-              Example: <span className="text-blue-300">inviteslk.vercel.app/generate?couple=supun-thilini</span>
+            <p className="mt-4 text-xs text-muted">
+              Example: <span className="text-primary">inviteslk.vercel.app/generate?couple=supun-thilini</span>
             </p>
           </div>
         </main>
-      </div>
+      </AppPage>
     );
   }
 
   return (
-    <div className="min-h-dvh bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
-      {/* Decorative gradient orbs */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
-      </div>
+    <AppPage>
 
       {/* Header */}
-      <header className="relative border-b border-slate-700/50 bg-slate-900/80 backdrop-blur px-6 py-12 text-center sm:px-10">
+      <header className="border-b border-line bg-surface px-6 py-10 text-center sm:px-10">
         <div className="inline-flex items-center justify-center gap-2 mb-4">
-          <Sparkles className="text-blue-400" size={20} />
-          <p className="text-xs font-semibold uppercase tracking-[0.38em] text-slate-400">
+          <Sparkles className="text-primary" size={20} />
+          <p className="text-xs font-semibold uppercase tracking-[0.38em] text-muted">
             InvitesLK
           </p>
-          <Sparkles className="text-blue-400" size={20} />
+          <Sparkles className="text-primary" size={20} />
         </div>
         <h1
-          className="mt-2 text-4xl font-normal tracking-wide text-white"
+          className="mt-2 text-4xl text-ink"
           style={{ fontFamily: "var(--font-playfair), serif" }}
         >
           {couple.partnerA} &amp; {couple.partnerB}
         </h1>
-        <p className="mt-2 text-sm text-slate-400">
+        <p className="mt-2 text-sm text-muted">
           {couple.date} · {couple.venue}
         </p>
       </header>
 
-      <main className="relative mx-auto max-w-3xl px-4 py-12 sm:px-6">
+      <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
         {/* Guest Names Input */}
-        <section className="mb-8 rounded-2xl border border-slate-700/50 bg-slate-800/50 backdrop-blur-sm p-8 shadow-xl">
+        <section className="mb-8 rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-8">
           <div className="flex items-center gap-3 mb-5">
-            <Users className="text-blue-400" size={24} />
+            <Users className="text-primary" size={24} />
             <div>
-              <h2 className="text-lg font-semibold text-white">Guest Names</h2>
-              <p className="text-sm text-slate-400">one per line</p>
+              <h2 className="text-lg font-semibold text-ink">Guest Names</h2>
+              <p className="text-sm text-muted">one per line</p>
             </div>
           </div>
           <textarea
@@ -158,31 +149,28 @@ function GenerateContent() {
             onChange={(e) => setNamesInput(e.target.value)}
             placeholder={"Mr. & Mrs. Rodrigo\nDr. Rajan & Family\nThe Perera Family"}
             rows={8}
-            className="w-full resize-none rounded-xl border border-slate-600/50 bg-slate-900/50 px-4 py-3 font-mono text-sm text-slate-100 placeholder-slate-500 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 outline-none transition"
+            className="w-full resize-none rounded-lg border border-line-strong bg-surface px-3 py-3 font-mono text-sm text-ink placeholder:text-muted"
           />
-          <p className="mt-3 text-xs text-slate-400">
+          <p className="mt-3 text-xs text-muted">
             {names.length} guest{names.length !== 1 ? "s" : ""} registered
           </p>
         </section>
 
         {/* Generated URLs */}
         {urls.length > 0 && (
-          <section className="rounded-2xl border border-slate-700/50 bg-slate-800/50 backdrop-blur-sm p-8 shadow-xl">
+          <section className="rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-8">
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
-                <Sparkles className="text-blue-400" size={24} />
+                <Sparkles className="text-primary" size={24} />
                 <div>
-                  <h3 className="text-lg font-semibold text-white">Generated Links</h3>
-                  <p className="text-sm text-slate-400">{urls.length} personalized invitation{urls.length !== 1 ? "s" : ""}</p>
+                  <h2 className="text-lg font-semibold text-ink">Generated Links</h2>
+                  <p className="text-sm text-muted">{urls.length} personalized invitation{urls.length !== 1 ? "s" : ""}</p>
                 </div>
               </div>
-              <button
-                onClick={copyAll}
-                className="flex items-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 px-4 py-2 text-sm font-medium text-white transition shadow-lg hover:shadow-blue-500/20"
-              >
+              <Button variant="primary" onClick={copyAll}>
                 {allCopied ? (
                   <>
-                    <Check size={16} className="text-green-300" />
+                    <Check size={16} aria-hidden />
                     <span>Copied!</span>
                   </>
                 ) : (
@@ -190,19 +178,19 @@ function GenerateContent() {
                     <Copy size={16} />
                   </>
                 )}
-              </button>
+              </Button>
             </div>
 
             <ul className="space-y-3">
               {urls.map(({ name, url }) => (
                 <li
                   key={name}
-                  className="group rounded-xl border border-slate-600/30 bg-slate-900/30 hover:bg-slate-900/60 p-4 transition"
+                  className="rounded-xl border border-line bg-app p-4"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-medium text-white group-hover:text-blue-300 transition">{name}</p>
-                      <p className="mt-2 break-all font-mono text-xs text-slate-500 group-hover:text-slate-400 transition">
+                      <p className="text-sm font-medium text-ink">{name}</p>
+                      <p className="mt-2 break-all font-mono text-xs text-muted">
                         {url}
                       </p>
                     </div>
@@ -211,17 +199,17 @@ function GenerateContent() {
                         href={url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="rounded-lg p-2.5 text-slate-400 hover:text-blue-400 hover:bg-blue-400/10 transition"
+                        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted hover:text-primary hover:bg-hover"
                         title="Open invitation"
                       >
                         <ExternalLink size={16} />
                       </a>
                       <button
                         onClick={() => copyOne(url)}
-                        className={`rounded-lg p-2.5 transition ${
+                        className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg ${
                           copied === url
-                            ? "text-green-400 bg-green-400/10"
-                            : "text-slate-400 hover:text-slate-200 hover:bg-slate-700/50"
+                            ? "text-primary bg-panel-ink"
+                            : "text-muted hover:text-ink hover:bg-hover"
                         }`}
                         title="Copy URL"
                       >
@@ -233,7 +221,7 @@ function GenerateContent() {
                       </button>
                       <button
                         onClick={() => shareWhatsApp(name, url)}
-                        className="rounded-lg p-2.5 text-slate-400 hover:text-green-500 hover:bg-green-500/10 transition"
+                        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted hover:text-primary hover:bg-hover"
                         title="Share on WhatsApp"
                       >
                         <WhatsAppIcon size={16} />
@@ -249,11 +237,11 @@ function GenerateContent() {
         {/* Empty State */}
         {names.length === 0 && (
           <section className="text-center">
-            <Users className="mx-auto mb-4 text-slate-600" size={48} />
-            <p className="text-slate-400">Enter guest names above to generate personalized invitation links</p>
+            <Users className="mx-auto mb-4 text-muted" size={48} />
+            <p className="text-muted">Enter guest names above to generate personalized invitation links</p>
           </section>
         )}
       </main>
-    </div>
+    </AppPage>
   );
 }
