@@ -11,13 +11,13 @@ The admin panel is a protected area where you can create and manage wedding invi
 Add this to your `.env.local` file:
 
 ```bash
-NEXT_PUBLIC_ADMIN_PIN=your-secure-pin-here
+ADMIN_PIN=your-secure-pin-here
 ```
 
 **Choose a secure PIN:**
 - Minimum 4 characters recommended
 - Can be numeric or alphanumeric
-- Example: `NEXT_PUBLIC_ADMIN_PIN=1234` or `NEXT_PUBLIC_ADMIN_PIN=secure-admin-pin`
+- Example: `ADMIN_PIN=1234` or `ADMIN_PIN=secure-admin-pin`
 
 ### 2. Restart Your Dev Server
 
@@ -70,8 +70,8 @@ AdminAuthGate checks sessionStorage
 If not authenticated:
   → Show PIN login form
   → User enters PIN
-  → Validate against NEXT_PUBLIC_ADMIN_PIN
-  → Store "admin_auth" in sessionStorage
+  → Server validates against ADMIN_PIN
+  → Server sets a signed httpOnly cookie (needs DASHBOARD_SECRET)
   → Grant access
 ```
 
@@ -106,7 +106,7 @@ If not authenticated:
 ```bash
 NEXT_PUBLIC_SUPABASE_URL=your-supabase-url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-key
-NEXT_PUBLIC_ADMIN_PIN=your-admin-pin
+ADMIN_PIN=your-admin-pin
 ```
 
 ### Examples
@@ -114,7 +114,7 @@ NEXT_PUBLIC_ADMIN_PIN=your-admin-pin
 # .env.local
 NEXT_PUBLIC_SUPABASE_URL=https://abc123.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGc...
-NEXT_PUBLIC_ADMIN_PIN=1234
+ADMIN_PIN=1234
 ```
 
 ## Workflow
@@ -157,7 +157,7 @@ Guests access:
 ## Troubleshooting
 
 ### "Invalid admin PIN"
-- Check `.env.local` has correct `NEXT_PUBLIC_ADMIN_PIN`
+- Check `.env.local` has correct `ADMIN_PIN`
 - Verify dev server restarted after adding PIN
 - Ensure no extra spaces in PIN
 
@@ -222,7 +222,7 @@ Get all weddings
 ## FAQ
 
 **Q: Can I change the admin PIN?**
-A: Yes, update `NEXT_PUBLIC_ADMIN_PIN` in `.env.local` and restart the server.
+A: Yes, update `ADMIN_PIN` in `.env.local` and restart the server.
 
 **Q: Can I have multiple admin PINs?**
 A: Current implementation uses one PIN. For multiple admins, upgrade to user accounts.

@@ -14,16 +14,20 @@ export function AdminAuthGate({ children }: AdminAuthGateProps) {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // Check if already authenticated
+  // The server holds the PIN and sets a signed cookie, so nothing secret reaches the browser.
   useEffect(() => {
-    const savedAuth = sessionStorage.getItem("admin_auth");
-    if (savedAuth) {
-      setIsAuthenticated(true);
-    }
-    setLoading(false);
+    let cancelled = false;
+    fetch("/api/admin/session")
+      .then((r) => r.json())
+      .then((d) => !cancelled && setIsAuthenticated(Boolean(d.ok)))
+      .catch(() => {})
+      .finally(() => !cancelled && setLoading(false));
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
 
@@ -32,18 +36,22 @@ export function AdminAuthGate({ children }: AdminAuthGateProps) {
       return;
     }
 
-    // In production, this should validate against a secure backend
-    // For now, it validates against environment variable
-    const adminPin = process.env.NEXT_PUBLIC_ADMIN_PIN;
-
-    if (pin === adminPin) {
-      sessionStorage.setItem("admin_auth", "true");
-      setIsAuthenticated(true);
-      setPin("");
-    } else {
-      setError("Invalid admin PIN");
-      setPin("");
+    try {
+      const res = await fetch("/api/admin/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pin }),
+      });
+      if (res.ok) {
+        setIsAuthenticated(true);
+      } else {
+        const d = await res.json().catch(() => ({}));
+        setError(d.error ?? "Invalid admin PIN");
+      }
+    } catch {
+      setError("Could not reach the server. Try again.");
     }
+    setPin("");
   };
 
   if (loading) {
@@ -84,9 +92,6 @@ export function AdminAuthGate({ children }: AdminAuthGateProps) {
                   placeholder="Enter PIN"
                   autoFocus
                   className={`${inputClass} mt-2 text-center text-lg tracking-widest`}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") handleLogin(e as any);
-                  }}
                 />
               </div>
 

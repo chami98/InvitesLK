@@ -4,8 +4,8 @@ import { Button } from "@/components/ui";
 import { LogOut } from "lucide-react";
 
 export function AdminLogoutButton() {
-  const handleLogout = () => {
-    sessionStorage.removeItem("admin_auth");
+  const handleLogout = async () => {
+    await fetch("/api/admin/session", { method: "DELETE" }).catch(() => {});
     window.location.href = "/";
   };
 
