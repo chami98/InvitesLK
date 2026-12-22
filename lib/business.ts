@@ -10,13 +10,6 @@ export const BUSINESS = {
   instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "",
 };
 
-/** Draft tier names and contents. Confirm them and fill in real prices (null shows a placeholder). */
-export const PRICING: { name: string; priceLkr: number | null; features: string[] }[] = [
-  { name: "Essential", priceLkr: null, features: ["One design of your choice", "Personal link for each guest", "Venue map and agenda"] },
-  { name: "Classic", priceLkr: null, features: ["Everything in Essential", "Online RSVP with guest limits", "Your own photo gallery"] },
-  { name: "Signature", priceLkr: null, features: ["Everything in Classic", "Seating planner", "Sinhala or Tamil wording"] },
-];
-
 /** Real quotes only, published with the couple's permission. Empty shows marked placeholders. */
 export const TESTIMONIALS: { quote: string; name: string }[] = [];
 

@@ -1,6 +1,7 @@
 import { GuestLinks } from "@/components/landing/GuestLinks";
+import { Pricing } from "@/components/landing/Pricing";
 import { TemplateGallery, type Design, type Style } from "@/components/landing/TemplateGallery";
-import { BUSINESS, enquiryLink, PRICING, TESTIMONIALS } from "@/lib/business";
+import { BUSINESS, enquiryLink, TESTIMONIALS } from "@/lib/business";
 import { MOCK_COUPLES, WEDDING_TEMPLATES } from "@/lib/data";
 import { SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
@@ -54,7 +55,7 @@ const FAQ = [
   ["Do guests need to install an app?", "No. The invitation opens in the browser on any phone or computer."],
   ["Can each guest see their own name?", "Yes. Each personal link greets that guest by name."],
   ["How do RSVPs work?", "Guests reply on the invitation. You see replies in a PIN-protected dashboard. Replies close 7 days before the wedding unless you choose another date."],
-  ["Can we limit how many people each invitation brings?", "Yes. You set the largest party size the RSVP form accepts."],
+  ["Can we limit how many people each invitation brings?", "Yes, on the Classic and Signature plans. You set the largest party size the RSVP form accepts."],
   ["Can it be in Sinhala or Tamil?", "Names can be in Sinhala or Tamil. The envelope, countdown and main card headings are available in both; the rest of the page is in English for now."],
   ["Will the invitation show up on Google?", "Invitation pages ask search engines not to list them. Anyone who has the link can still open it."],
 ];
@@ -87,13 +88,19 @@ const secondary =
   "inline-flex min-h-12 items-center justify-center rounded-full border border-slate-400 px-7 text-sm font-semibold text-white hover:border-white";
 const create = enquiryLink("Hello InvitesLK, we'd like to create our wedding invitation.");
 
-function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+function Section({ id, title, subtitle, children }: {
+  id: string;
+  title: string;
+  subtitle?: string;
+  children: React.ReactNode;
+}) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-6 border-t border-slate-800 px-4 py-16 sm:px-8 sm:py-20">
       <div className="mx-auto max-w-7xl">
-        <h2 id={`${id}-title`} className="mb-10 text-balance text-center text-3xl text-white sm:text-4xl" style={serif}>
+        <h2 id={`${id}-title`} className={`text-balance text-center text-3xl text-white sm:text-4xl ${subtitle ? "mb-3" : "mb-10"}`} style={serif}>
           {title}
         </h2>
+        {subtitle ? <p className="mb-10 text-balance text-center text-sm">{subtitle}</p> : null}
         {children}
       </div>
     </section>
@@ -169,29 +176,8 @@ export default function Home() {
           <GuestLinks weddings={MOCK_COUPLES.map((c) => ({ slug: c.slug, label: `${c.partnerA} & ${c.partnerB}` }))} />
         </Section>
 
-        <Section id="pricing" title="Pricing">
-          <ul className="grid gap-5 sm:grid-cols-3">
-            {PRICING.map((tier) => (
-              <li key={tier.name} className="flex flex-col rounded-2xl border border-slate-700 p-6">
-                <h3 className="text-lg font-semibold text-white">{tier.name}</h3>
-                <p className="mt-3 text-3xl text-white" style={serif}>
-                  {tier.priceLkr === null ? (
-                    <Placeholder>price in LKR</Placeholder>
-                  ) : (
-                    `LKR ${tier.priceLkr.toLocaleString("en-LK")}`
-                  )}
-                </p>
-                <ul className="mt-4 flex-1 space-y-2 text-sm">
-                  {tier.features.map((feature) => (
-                    <li key={feature}>✓ {feature}</li>
-                  ))}
-                </ul>
-                <a href={enquiryLink(`Hello InvitesLK, I'm interested in the ${tier.name} package.`)} className={`${secondary} mt-6`}>
-                  Ask about {tier.name}
-                </a>
-              </li>
-            ))}
-          </ul>
+        <Section id="pricing" title="Pricing" subtitle="One payment per wedding. No monthly fees.">
+          <Pricing />
         </Section>
 
         <Section id="testimonials" title="From our couples">

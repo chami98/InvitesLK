@@ -57,3 +57,20 @@ test("unknown invitations get the branded 404", async ({ page }) => {
   expect(response?.status()).toBe(404);
   await expect(page.getByRole("link", { name: /back to the invites/i })).toBeVisible();
 });
+
+test("pricing compares plans, fits narrow screens and links to contact without a number", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto("/");
+  const pricing = page.locator("#pricing");
+  const toggle = pricing.getByRole("button", { name: "Compare all features" });
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(pricing.getByRole("table")).toBeHidden();
+  await toggle.focus();
+  await page.keyboard.press("Enter");
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(pricing.getByRole("table")).toBeVisible();
+  for (const name of ["Essential", "Classic", "Signature"]) {
+    await expect(pricing.getByRole("link", { name: `Choose ${name}` })).toHaveAttribute("href", /^(#contact|https:\/\/wa\.me\/\d+\?text=)/);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+});
