@@ -129,8 +129,9 @@ test.describe("dashboard with replies", () => {
   test("shows the headline, counts, meals, filters and messages", async ({ page }) => {
     await mockReplies(page, ROWS);
     await unlock(page);
-    await expect(page.getByText("4 replies so far: 5 guests attending, 1 declined.")).toBeVisible();
-    await expect(page.locator(`[data-section="summary"]`).getByText("Attending")).toBeVisible();
+    const summaryCards = page.locator(`[data-section="summary"]`);
+    await expect(summaryCards.getByRole("button", { name: /Attending.*5 guests/ })).toBeVisible();
+    await expect(summaryCards.getByRole("button", { name: /Declined.*1 reply/ })).toBeVisible();
     const meals = page.locator('[data-section="meals"]');
     await expect(meals.locator("dt", { hasText: /^Vegetarian$/ }).locator("xpath=following-sibling::dd")).toHaveText("3");
     await expect(page.getByText("So happy for you both!").first()).toBeVisible();
@@ -167,7 +168,7 @@ test.describe("dashboard with replies", () => {
     await mockReplies(page, []);
     await unlock(page);
     await expect(page.getByRole("heading", { name: "No replies yet" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Share on WhatsApp" })).toHaveAttribute("href", /^https:\/\/wa\.me\/\?text=/);
+    await expect(page.getByRole("link", { name: "Share on WhatsApp" }).first()).toHaveAttribute("href", /^https:\/\/wa\.me\/\?text=/);
   });
 
   test("a failed load offers a retry", async ({ page }) => {
@@ -178,7 +179,7 @@ test.describe("dashboard with replies", () => {
     await unlock(page);
     await expect(page.getByText("Could not load replies.")).toBeVisible();
     await page.getByRole("button", { name: "Try again" }).click();
-    await expect(page.getByText("4 replies so far", { exact: false })).toBeVisible();
+    await expect(page.locator(`[data-section="summary"]`)).toBeVisible();
   });
 
   test("works in Sinhala and has no sideways scrolling at 360px", async ({ page }) => {
@@ -189,5 +190,90 @@ test.describe("dashboard with replies", () => {
     await expect(page.getByRole("button", { name: "ඉවත් වන්න" })).toBeVisible();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow).toBeLessThanOrEqual(0);
+  });
+
+  test("a stat card applies its filter, and the filter counts match", async ({ page }) => {
+    await mockReplies(page, ROWS);
+    await unlock(page);
+    const replies = page.locator('[data-section="replies"]');
+    await expect(replies.getByRole("button", { name: "All (4)" })).toBeVisible();
+    await expect(replies.getByRole("button", { name: "Attending (2)" })).toBeVisible();
+    await page.locator('[data-section="summary"]').getByRole("button", { name: /Maybe/ }).click();
+    await expect(replies.getByRole("button", { name: "Maybe (1)" })).toHaveAttribute("aria-pressed", "true");
+    await expect(replies.getByText("Ruwan")).toBeVisible();
+    await expect(replies.getByText("Nimal Perera")).toHaveCount(0);
+  });
+
+  test("uses proper singular and plural forms", async ({ page }) => {
+    await mockReplies(page, [row({ id: "1", guest_name: "Solo", party_size: 1 })]);
+    await unlock(page);
+    await expect(page.locator('[data-section="summary"]').getByRole("button", { name: /Attending.*1 guest\b/ })).toBeVisible();
+    await expect(page.locator('[data-section="summary"]').getByText("1 reply", { exact: true })).toBeVisible();
+    await expect(page.getByText("1 replies")).toHaveCount(0);
+    await expect(page.getByText("1 guests")).toHaveCount(0);
+    // One day of data is a short list, not a single solid bar.
+    await expect(page.getByRole("heading", { name: "Replies so far" })).toBeVisible();
+  });
+
+  test("no search results offers to clear the filters", async ({ page }) => {
+    await mockReplies(page, ROWS);
+    await unlock(page);
+    const replies = page.locator('[data-section="replies"]');
+    await replies.getByRole("searchbox").fill("zzz");
+    await expect(replies.getByText("No replies match")).toBeVisible();
+    await replies.getByRole("button", { name: "Clear filters" }).click();
+    await expect(replies.getByText("Nimal Perera")).toBeVisible();
+    await expect(replies.getByRole("searchbox")).toHaveValue("");
+  });
+
+  test("Waiting asks for invitations sent, then validates the numbers", async ({ page }) => {
+    await mockReplies(page, ROWS);
+    await unlock(page);
+    await page.getByRole("button", { name: "Add invitations sent" }).click();
+    await expect(page.getByLabel("Invitations sent")).toBeFocused();
+    await page.getByLabel("Invitations sent").fill("2");
+    // Replies can exceed invitations; the number still waiting never goes below zero.
+    await expect(page.locator('[data-section="summary"]').getByText("Everyone has replied")).toBeVisible();
+    await expect(page.locator('[data-section="summary"]').getByText("-")).toHaveCount(0);
+    await page.getByLabel("Invitations sent").fill("12x");
+    await expect(page.getByText("Enter a whole number from 0 to 99999.")).toBeVisible();
+    await page.getByLabel("Venue or catering limit (guests)").fill("5");
+    await expect(page.getByText("5 of 5 places filled")).toBeVisible();
+    await expect(page.getByText("Nearly full: 0 left.")).toBeVisible();
+  });
+
+  test("100 replies are paged and every row is printable", async ({ page }) => {
+    const many = Array.from({ length: 120 }, (_, i) =>
+      row({ id: `r${i}`, guest_name: `Guest ${i}`, submitted_at: new Date(Date.UTC(2026, 11, 1 + (i % 9), 5, i)).toISOString() }),
+    );
+    await mockReplies(page, many);
+    await unlock(page);
+    const replies = page.locator('[data-section="replies"]');
+    await expect(replies.locator("li:visible")).toHaveCount(20);
+    await replies.getByRole("button", { name: "Show 20 more" }).click();
+    await expect(replies.locator("li:visible")).toHaveCount(40);
+    await expect(replies.locator("li")).toHaveCount(120);
+    await page.emulateMedia({ media: "print" });
+    await expect(replies.locator("li:visible")).toHaveCount(120);
+    await expect(page.getByRole("button", { name: "Refresh" })).toBeHidden();
+  });
+
+  test("layout holds from 360px to 1440px in every language", async ({ page }) => {
+    await mockReplies(page, ROWS);
+    await unlock(page);
+    for (const lang of ["en", "si", "ta"]) {
+      await page.getByLabel(/Language|භාෂාව|மொழி/).selectOption(lang);
+      for (const width of [360, 768, 1024, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+        const small = await page.evaluate(() =>
+          [...document.querySelectorAll("button, a[href], select, input")]
+            .filter((el) => (el as HTMLElement).offsetParent !== null && !el.closest(".sr-only"))
+            .filter((el) => el.getBoundingClientRect().height < 43.5 && !el.classList.contains("sr-only"))
+            .map((el) => el.outerHTML.slice(0, 80)),
+        );
+        expect(small, `${lang} ${width}px`).toEqual([]);
+      }
+    }
   });
 });
