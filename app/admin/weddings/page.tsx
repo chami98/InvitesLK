@@ -147,11 +147,11 @@ export default function AdminWeddingsPage() {
                     <Eye size={16} />
                   </a>
                   <a
-                    href={`/rsvp/${wedding.slug}`}
+                    href={`/${wedding.slug}/dashboard`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 rounded-lg p-2.5 text-slate-400 hover:text-blue-400 hover:bg-blue-400/10 transition"
-                    title="View RSVP dashboard"
+                    title="Open couple dashboard"
                   >
                     <ExternalLink size={16} />
                   </a>
