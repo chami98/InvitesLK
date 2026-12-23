@@ -116,7 +116,7 @@ export function DashboardView({ couple, t, locale, languagePicker, onSignOut, on
           <div className="flex items-center gap-4">
             <Link href="/" className="flex min-h-11 items-center gap-2 font-semibold text-ink">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/icon.svg" alt="" width={28} height={28} />
+              <img src="/logo-mark.png" alt="" width={32} height={32} />
               InvitesLK
             </Link>
             <a href={`/${couple.slug}`} className="inline-flex min-h-11 items-center text-sm font-medium text-primary-ink underline underline-offset-4">

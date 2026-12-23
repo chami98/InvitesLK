@@ -67,7 +67,7 @@ export function AppHeader({ left, right, wide = "max-w-6xl" }: { left?: ReactNod
         <div className="flex flex-wrap items-center gap-x-4">
           <Link href="/" prefetch={false} className="flex min-h-11 items-center gap-2 font-semibold text-ink">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/icon.svg" alt="" width={28} height={28} />
+            <img src="/logo-mark.png" alt="" width={32} height={32} />
             InvitesLK
           </Link>
           {left}

@@ -5,6 +5,7 @@ import { BUSINESS, enquiryLink, TESTIMONIALS } from "@/lib/business";
 import { MOCK_COUPLES, WEDDING_TEMPLATES } from "@/lib/data";
 import { SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -63,7 +64,7 @@ const FAQ = [
 const STRUCTURED_DATA = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: "InvitesLK", url: SITE_URL, logo: `${SITE_URL}/apple-icon` },
+    { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: "InvitesLK", url: SITE_URL, logo: `${SITE_URL}/logo.png` },
     {
       "@type": "Service",
       name: "Digital wedding invitations",
@@ -135,8 +136,8 @@ export default function Home() {
         <p className="text-xs font-semibold uppercase tracking-[0.38em] text-slate-300">
           Digital Wedding Invitations
         </p>
-        <h1 className="mt-4 text-5xl text-white sm:text-6xl" style={serif}>
-          InvitesLK
+        <h1 className="mx-auto mt-4 w-72 sm:w-96">
+          <Image src="/logo.png" alt="InvitesLK" width={800} height={422} priority className="h-auto w-full" />
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-balance text-base leading-relaxed">
           {DESIGNS.length} beautiful designs. Each guest opens a personal invitation with your
