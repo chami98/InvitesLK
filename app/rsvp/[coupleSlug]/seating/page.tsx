@@ -2,7 +2,7 @@ import { AppHeader, AppPage, headerLinkClass, serif } from "@/components/ui";
 import { SeatingChart } from "@/components/SeatingChart";
 import { cookieName, verifySession } from "@/lib/dashboard-auth";
 import { cookies } from "next/headers";
-import { getCoupleBySlug } from "@/lib/data";
+import { fetchCouple } from "@/lib/couples";
 import { supabase } from "@/lib/supabase";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -14,14 +14,14 @@ type PageProps = { params: Promise<{ coupleSlug: string }> };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { coupleSlug } = await params;
-  const couple = getCoupleBySlug(coupleSlug);
+  const couple = await fetchCouple(coupleSlug);
   if (!couple) return { title: "Seating Arrangement" };
   return { title: `Seating — ${couple.partnerA} & ${couple.partnerB}` };
 }
 
 export default async function SeatingPage({ params }: PageProps) {
   const { coupleSlug } = await params;
-  const couple = getCoupleBySlug(coupleSlug);
+  const couple = await fetchCouple(coupleSlug);
   if (!couple) notFound();
 
   // The PIN is checked on the server, so guest names are never sent to a locked browser.

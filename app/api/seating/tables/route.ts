@@ -1,5 +1,5 @@
 import { supabase } from "@/lib/supabase";
-import { getCoupleBySlug } from "@/lib/data";
+import { denySeating } from "@/lib/seating-auth";
 import { NextResponse } from "next/server";
 
 export async function GET(request: Request) {
@@ -10,9 +10,8 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Missing couple slug" }, { status: 400 });
   }
 
-  if (!getCoupleBySlug(coupleSlug)) {
-    return NextResponse.json({ error: "Invalid invitation" }, { status: 404 });
-  }
+  const denied = await denySeating(coupleSlug);
+  if (denied) return denied;
 
   const { data: tables, error } = await supabase
     .from("seating_tables")
@@ -43,9 +42,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Missing couple slug" }, { status: 400 });
   }
 
-  if (!getCoupleBySlug(coupleSlug)) {
-    return NextResponse.json({ error: "Invalid invitation" }, { status: 404 });
-  }
+  const denied = await denySeating(coupleSlug);
+  if (denied) return denied;
 
   const tableNum = Number(tableNumber);
   const cap = Number(capacity);
@@ -89,6 +87,15 @@ export async function DELETE(request: Request) {
   if (!tableId || typeof tableId !== "string") {
     return NextResponse.json({ error: "Missing table ID" }, { status: 400 });
   }
+
+  const { data: table } = await supabase
+    .from("seating_tables")
+    .select("couple_slug")
+    .eq("id", tableId)
+    .single();
+  if (!table) return NextResponse.json({ error: "Table not found" }, { status: 404 });
+  const denied = await denySeating(table.couple_slug);
+  if (denied) return denied;
 
   const { error } = await supabase
     .from("seating_tables")
