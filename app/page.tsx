@@ -1,4 +1,3 @@
-import { AppPage, ButtonLink, cardClass, serif as serifStyle } from "@/components/ui";
 import { GuestLinks } from "@/components/landing/GuestLinks";
 import { Pricing } from "@/components/landing/Pricing";
 import { TemplateGallery, type Design, type Style } from "@/components/landing/TemplateGallery";
@@ -82,7 +81,11 @@ const STRUCTURED_DATA = {
   ],
 };
 
-const serif = serifStyle;
+const serif = { fontFamily: "var(--font-playfair), serif" };
+const primary =
+  "inline-flex min-h-12 items-center justify-center rounded-full bg-white px-7 text-sm font-semibold text-slate-900 hover:bg-slate-200";
+const secondary =
+  "inline-flex min-h-12 items-center justify-center rounded-full border border-slate-400 px-7 text-sm font-semibold text-white hover:border-white";
 const create = enquiryLink("Hello InvitesLK, we'd like to create our wedding invitation.");
 
 function Section({ id, title, subtitle, children }: {
@@ -92,12 +95,12 @@ function Section({ id, title, subtitle, children }: {
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-6 border-t border-line px-4 py-14 sm:px-8 sm:py-16">
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-6 border-t border-slate-800 px-4 py-16 sm:px-8 sm:py-20">
       <div className="mx-auto max-w-7xl">
-        <h2 id={`${id}-title`} className={`text-balance text-center text-3xl text-ink sm:text-4xl ${subtitle ? "mb-3" : "mb-10"}`} style={serif}>
+        <h2 id={`${id}-title`} className={`text-balance text-center text-3xl text-white sm:text-4xl ${subtitle ? "mb-3" : "mb-10"}`} style={serif}>
           {title}
         </h2>
-        {subtitle ? <p className="mb-10 text-balance text-center text-sm text-muted">{subtitle}</p> : null}
+        {subtitle ? <p className="mb-10 text-balance text-center text-sm">{subtitle}</p> : null}
         {children}
       </div>
     </section>
@@ -107,7 +110,7 @@ function Section({ id, title, subtitle, children }: {
 /** Marks content the business still has to supply. */
 function Placeholder({ children }: { children: React.ReactNode }) {
   return (
-    <span className="rounded border border-dashed border-warn-line bg-warn-soft px-2 py-0.5 text-sm text-warn">
+    <span className="rounded border border-dashed border-amber-300 px-2 py-0.5 text-sm text-amber-200">
       Placeholder: {children}
     </span>
   );
@@ -122,30 +125,30 @@ export default function Home() {
   ];
 
   return (
-    <AppPage className="text-muted">
+    <div className="min-h-dvh bg-slate-900 text-slate-300">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA).replace(/</g, "\\u003c") }}
       />
 
-      <header className="bg-panel px-4 pb-16 pt-14 text-center text-white sm:px-8 sm:pt-20">
-        <p className="text-xs font-semibold uppercase tracking-[0.38em] text-panel-ink">
+      <header className="px-4 pb-16 pt-14 text-center sm:px-8 sm:pt-20">
+        <p className="text-xs font-semibold uppercase tracking-[0.38em] text-slate-300">
           Digital Wedding Invitations
         </p>
         <h1 className="mt-4 text-5xl text-white sm:text-6xl" style={serif}>
           InvitesLK
         </h1>
-        <p className="mx-auto mt-5 max-w-xl text-balance text-base leading-relaxed text-panel-ink">
+        <p className="mx-auto mt-5 max-w-xl text-balance text-base leading-relaxed">
           {DESIGNS.length} beautiful designs. Each guest opens a personal invitation with your
           agenda, venue map and online RSVP, on any device.
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <ButtonLink href={create} variant="onDark">
+          <a href={create} className={primary}>
             Create your invitation
-          </ButtonLink>
-          <ButtonLink href="#designs" variant="onDarkOutline">
+          </a>
+          <a href="#designs" className={secondary}>
             Browse designs
-          </ButtonLink>
+          </a>
         </div>
       </header>
 
@@ -153,10 +156,10 @@ export default function Home() {
         <Section id="how" title="How it works">
           <ol className="grid gap-5 sm:grid-cols-3">
             {STEPS.map(([title, text], i) => (
-              <li key={title} className={`${cardClass} sm:p-6`}>
-                <span className="text-sm font-semibold text-primary">Step {i + 1}</span>
-                <h3 className="mt-2 text-lg font-semibold text-ink">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
+              <li key={title} className="rounded-2xl border border-slate-700 p-6">
+                <span className="text-sm font-semibold text-amber-200">Step {i + 1}</span>
+                <h3 className="mt-2 text-lg font-semibold text-white">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed">{text}</p>
               </li>
             ))}
           </ol>
@@ -181,13 +184,13 @@ export default function Home() {
           <ul className="grid gap-5 sm:grid-cols-3">
             {TESTIMONIALS.length
               ? TESTIMONIALS.map((t) => (
-                  <li key={t.name} className={`${cardClass} sm:p-6`}>
-                    <blockquote className="text-sm leading-relaxed text-ink-soft">“{t.quote}”</blockquote>
-                    <p className="mt-3 text-sm font-semibold text-ink">{t.name}</p>
+                  <li key={t.name} className="rounded-2xl border border-slate-700 p-6">
+                    <blockquote className="text-sm leading-relaxed">“{t.quote}”</blockquote>
+                    <p className="mt-3 text-sm font-semibold text-white">{t.name}</p>
                   </li>
                 ))
               : [1, 2, 3].map((n) => (
-                  <li key={n} className={`${cardClass} text-center sm:p-6`}>
+                  <li key={n} className="rounded-2xl border border-slate-700 p-6 text-center">
                     <Placeholder>real couple review {n}</Placeholder>
                   </li>
                 ))}
@@ -195,13 +198,13 @@ export default function Home() {
         </Section>
 
         <Section id="faq" title="Questions">
-          <div className="mx-auto max-w-2xl divide-y divide-line">
+          <div className="mx-auto max-w-2xl divide-y divide-slate-700">
             {FAQ.map(([question, answer]) => (
               <details key={question}>
-                <summary className="flex min-h-14 cursor-pointer items-center py-3 font-medium text-ink">
+                <summary className="flex min-h-14 cursor-pointer items-center py-3 font-medium text-white">
                   {question}
                 </summary>
-                <p className="pb-5 text-sm leading-relaxed text-muted">{answer}</p>
+                <p className="pb-5 text-sm leading-relaxed">{answer}</p>
               </details>
             ))}
           </div>
@@ -212,9 +215,9 @@ export default function Home() {
             {contacts.map(([label, href, missing]) => (
               <li key={label}>
                 {href ? (
-                  <ButtonLink href={href}>
+                  <a href={href} className={secondary}>
                     {label}
-                  </ButtonLink>
+                  </a>
                 ) : (
                   <Placeholder>
                     {label}: add the {missing}
@@ -226,7 +229,7 @@ export default function Home() {
         </Section>
       </main>
 
-      <footer className="border-t border-line px-4 py-10 text-center text-sm text-muted">
+      <footer className="border-t border-slate-800 px-4 py-10 text-center text-sm">
         <nav aria-label="Footer" className="mb-4 flex flex-wrap justify-center gap-x-6">
           {[
             ["#designs", "Designs"],
@@ -234,16 +237,16 @@ export default function Home() {
             ["#faq", "FAQ"],
             ["#contact", "Contact & social"],
           ].map(([href, label]) => (
-            <a key={href} href={href} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">
+            <a key={href} href={href} className="inline-flex min-h-11 items-center underline underline-offset-4">
               {label}
             </a>
           ))}
           {BUSINESS.whatsapp ? (
-            <a href={create} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">
+            <a href={create} className="inline-flex min-h-11 items-center underline underline-offset-4">
               WhatsApp
             </a>
           ) : null}
-          <Link href="/admin" prefetch={false} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">
+          <Link href="/admin" prefetch={false} className="inline-flex min-h-11 items-center underline underline-offset-4">
             Couple admin
           </Link>
         </nav>
@@ -251,6 +254,6 @@ export default function Home() {
           © {new Date().getFullYear()} InvitesLK. Crafted with care for your special day.
         </p>
       </footer>
-    </AppPage>
+    </div>
   );
 }

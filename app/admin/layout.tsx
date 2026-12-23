@@ -18,7 +18,7 @@ export default function AdminLayout({
           wide="max-w-7xl"
           left={
             <>
-              <Link href="/admin" className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">
+              <Link href="/admin" className="inline-flex min-h-11 items-center font-semibold text-link underline underline-offset-4">
                 Admin Panel
               </Link>
               <p className="text-xs text-muted">Manage weddings</p>

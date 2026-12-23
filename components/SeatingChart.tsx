@@ -292,13 +292,13 @@ export function SeatingChart({
                   }}
                   className={`select-none rounded-lg border px-3 py-2 text-sm cursor-grab active:cursor-grabbing ${
                     draggedGuest?.rsvpId === guest.id
-                      ? "border-primary bg-panel-ink text-primary"
+                      ? "border-link bg-tint text-link"
                       : "border-line-strong bg-surface text-ink hover:bg-hover"
                   }`}
                 >
                   {guest.guest_name}
                   {draggedGuest?.rsvpId === guest.id && (
-                    <span className="ml-2 text-xs font-medium text-primary">(selected)</span>
+                    <span className="ml-2 text-xs font-medium text-link">(selected)</span>
                   )}
                 </div>
               ))}
@@ -341,15 +341,15 @@ function TableCard({
       onDrop={onDrop}
       onDragEnter={(e) => {
         e.preventDefault();
-        e.currentTarget.classList.add("border-primary", "bg-panel-ink");
+        e.currentTarget.classList.add("border-link", "bg-tint");
       }}
       onDragLeave={(e) => {
-        e.currentTarget.classList.remove("border-primary", "bg-panel-ink");
+        e.currentTarget.classList.remove("border-link", "bg-tint");
       }}
       className={`select-none rounded-xl border-2 border-dashed p-4 shadow-sm cursor-pointer ${
         isSelected
-          ? "border-primary bg-panel-ink"
-          : "border-line-strong bg-surface hover:border-primary hover:bg-hover"
+          ? "border-link bg-tint"
+          : "border-line-strong bg-surface hover:border-link hover:bg-hover"
       }`}
     >
       <div className="mb-4 flex items-center justify-between">

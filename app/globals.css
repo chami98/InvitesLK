@@ -1,34 +1,35 @@
 @import "tailwindcss";
 
-/* One light palette shared by the home page, dashboard, seating and admin pages.
-   Values are the Tailwind stone/emerald/amber/red shades the dashboard already used.
+/* One dark palette shared by the home page, dashboard, seating and admin pages.
    Invitation templates and design previews set their own colours and do not use these. */
 @theme {
-  --color-app: #fafaf9; /* stone-50 */
-  --color-surface: #ffffff;
-  --color-hover: #f5f5f4; /* stone-100 */
-  --color-line: #e7e5e4; /* stone-200 */
-  --color-line-strong: #d6d3d1; /* stone-300 */
-  --color-ink: #1c1917; /* stone-900 */
-  --color-ink-strong: #292524; /* stone-800 */
-  --color-ink-soft: #44403c; /* stone-700 */
-  --color-accent: #047857; /* emerald-700, chart bars */
-  --color-muted: #57534e; /* stone-600 */
-  --color-primary: #065f46; /* emerald-800 */
-  --color-primary-hover: #064e3b; /* emerald-900 */
-  --color-primary-ink: #064e3b; /* emerald-900, text on tinted backgrounds */
+  --color-app: #0f172a; /* slate-900, same navy as the home page */
+  --color-surface: #1e293b; /* slate-800 */
+  --color-hover: #334155; /* slate-700 */
+  --color-line: #334155; /* slate-700 */
+  --color-line-strong: #475569; /* slate-600 */
+  --color-line-dark: #94a3b8; /* slate-400 */
+  --color-ink: #f8fafc; /* slate-50 */
+  --color-ink-strong: #f1f5f9; /* slate-100 */
+  --color-ink-soft: #e2e8f0; /* slate-200 */
+  --color-muted: #cbd5e1; /* slate-300 */
+  --color-accent: #10b981; /* emerald-500, chart bars */
+  --color-primary: #047857; /* emerald-700, button fill (white text) */
+  --color-primary-hover: #065f46; /* emerald-800 */
+  --color-primary-ink: #a7f3d0; /* emerald-200, text on tinted backgrounds */
+  --color-link: #6ee7b7; /* emerald-300, links, icons and selected borders */
+  --color-tint: #064e3b; /* emerald-900, selected and success backgrounds */
   --color-panel: #022c22; /* emerald-950 */
   --color-panel-ink: #d1fae5; /* emerald-100 */
-  --color-warn-soft: #fffbeb; /* amber-50 */
-  --color-warn-line: #92400e; /* amber-800 */
-  --color-warn: #78350f; /* amber-900 */
-  --color-warn-strong: #451a03; /* amber-950 */
-  --color-warn-bar: #d97706; /* amber-600 */
-  --color-danger: #991b1b; /* red-800 */
-  --color-line-dark: #a8a29e; /* stone-400 */
-  --color-danger-solid: #b91c1c; /* red-700 */
-  --color-danger-soft: #fef2f2; /* red-50 */
-  --color-danger-line: #fca5a5; /* red-300 */
+  --color-warn-soft: #451a03; /* amber-950 */
+  --color-warn-line: #b45309; /* amber-700 */
+  --color-warn: #fcd34d; /* amber-300 */
+  --color-warn-strong: #fde68a; /* amber-200 */
+  --color-warn-bar: #f59e0b; /* amber-500 */
+  --color-danger: #fca5a5; /* red-300, error text */
+  --color-danger-solid: #b91c1c; /* red-700, destructive button fill (white text) */
+  --color-danger-soft: #450a0a; /* red-950 */
+  --color-danger-line: #991b1b; /* red-800 */
 }
 
 :root {
@@ -46,7 +47,34 @@
 
 /* App pages (not invitations) use the emerald focus ring. */
 .app-theme {
-  --focus-ring: #065f46;
+  --focus-ring: #6ee7b7;
+  color-scheme: dark; /* dark date pickers, selects and scrollbars */
+}
+
+/* Paper is white: print the app pages in the light palette. */
+@media print {
+  :root {
+    --color-app: #ffffff;
+    --color-surface: #ffffff;
+    --color-hover: #f5f5f4;
+    --color-line: #d6d3d1;
+    --color-line-strong: #a8a29e;
+    --color-line-dark: #78716c;
+    --color-ink: #1c1917;
+    --color-ink-strong: #1c1917;
+    --color-ink-soft: #292524;
+    --color-muted: #44403c;
+    --color-primary-ink: #064e3b;
+    --color-link: #065f46;
+    --color-tint: #ecfdf5;
+    --color-panel: #022c22;
+    --color-panel-ink: #d1fae5;
+    --color-warn: #78350f;
+    --color-warn-strong: #451a03;
+    --color-warn-soft: #fffbeb;
+    --color-danger: #991b1b;
+    --color-danger-soft: #fef2f2;
+  }
 }
 
 html {

@@ -14,7 +14,7 @@ const variants: Record<ButtonVariant, string> = {
   secondary: "border border-line-strong bg-surface text-ink-soft hover:bg-hover",
   danger: "bg-danger-solid text-white hover:bg-danger",
   // On the emerald-950 panel: white button with emerald text, and a white outline button.
-  onDark: "bg-white text-primary hover:bg-panel-ink [--focus-ring:#fff]",
+  onDark: "bg-white text-panel hover:bg-panel-ink [--focus-ring:#fff]",
   onDarkOutline: "border border-white text-white hover:bg-white/10 [--focus-ring:#fff]",
 };
 
@@ -79,4 +79,4 @@ export function AppHeader({ left, right, wide = "max-w-6xl" }: { left?: ReactNod
 }
 
 export const headerLinkClass =
-  "inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4";
+  "inline-flex min-h-11 items-center text-sm font-medium text-link underline underline-offset-4";

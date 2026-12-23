@@ -52,11 +52,11 @@ export default async function AdminDashboard() {
       <div className={`${cardClass} sm:p-8`}>
         <h2 className={headingClass}>Getting Started</h2>
         <ul className="mt-4 space-y-3 text-sm text-muted">
-          <li className="flex items-center gap-3"><span className="text-primary">✓</span> Create a new wedding using the form</li>
-          <li className="flex items-center gap-3"><span className="text-primary">✓</span> Share the invitation link with guests</li>
-          <li className="flex items-center gap-3"><span className="text-primary">✓</span> Manage RSVPs in the RSVP dashboard</li>
-          <li className="flex items-center gap-3"><span className="text-primary">✓</span> Set up seating arrangements</li>
-          <li className="flex items-center gap-3"><span className="text-primary">✓</span> Export data for your vendor coordination</li>
+          <li className="flex items-center gap-3"><span className="text-link">✓</span> Create a new wedding using the form</li>
+          <li className="flex items-center gap-3"><span className="text-link">✓</span> Share the invitation link with guests</li>
+          <li className="flex items-center gap-3"><span className="text-link">✓</span> Manage RSVPs in the RSVP dashboard</li>
+          <li className="flex items-center gap-3"><span className="text-link">✓</span> Set up seating arrangements</li>
+          <li className="flex items-center gap-3"><span className="text-link">✓</span> Export data for your vendor coordination</li>
         </ul>
       </div>
     </div>

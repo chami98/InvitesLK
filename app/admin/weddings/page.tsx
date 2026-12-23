@@ -107,7 +107,7 @@ export default function AdminWeddingsPage() {
           <p className="text-muted">No weddings created yet</p>
           <Link
             href="/admin/create-wedding"
-            className="mt-4 inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4"
+            className="mt-4 inline-flex min-h-11 items-center font-medium text-link underline underline-offset-4"
           >
             Create your first wedding →
           </Link>
@@ -138,7 +138,7 @@ export default function AdminWeddingsPage() {
                 <div className="flex flex-wrap gap-2">
                   <Link
                     href={`/admin/weddings/${wedding.id}/edit`}
-                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted hover:text-primary hover:bg-hover"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted hover:text-link hover:bg-hover"
                     title="Edit wedding"
                     aria-label={`Edit ${wedding.partner_a} & ${wedding.partner_b}`}
                   >
@@ -148,7 +148,7 @@ export default function AdminWeddingsPage() {
                     href={`/${wedding.slug}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted hover:text-primary hover:bg-hover"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted hover:text-link hover:bg-hover"
                     title="View invitation"
                     aria-label="View invitation"
                   >
@@ -158,7 +158,7 @@ export default function AdminWeddingsPage() {
                     href={`/${wedding.slug}/dashboard`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted hover:text-primary hover:bg-hover"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted hover:text-link hover:bg-hover"
                     title="Open couple dashboard"
                     aria-label="Open couple dashboard"
                   >
@@ -168,7 +168,7 @@ export default function AdminWeddingsPage() {
                     onClick={() => handleCopyLink(wedding.slug)}
                     className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg ${
                       copiedSlug === wedding.slug
-                        ? "text-primary bg-panel-ink"
+                        ? "text-link bg-tint"
                         : "text-muted hover:text-ink hover:bg-hover"
                     }`}
                     title="Copy invitation link"
@@ -183,7 +183,7 @@ export default function AdminWeddingsPage() {
                         `${wedding.partner_a} & ${wedding.partner_b}`
                       )
                     }
-                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted hover:text-primary hover:bg-hover"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted hover:text-link hover:bg-hover"
                     title="Share on WhatsApp"
                     aria-label="Share on WhatsApp"
                   >

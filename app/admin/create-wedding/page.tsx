@@ -14,7 +14,7 @@ export default function AdminCreateWeddingPage() {
       <div>
         <Link
           href="/admin"
-          className="inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4"
+          className="inline-flex min-h-11 items-center text-sm font-medium text-link underline underline-offset-4"
         >
           ← Back to Admin
         </Link>

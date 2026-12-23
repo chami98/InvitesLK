@@ -228,7 +228,7 @@ function Hero({ couple, t, load, locale }: { couple: DashboardCouple; t: Dashboa
 
 // ─── Loading skeleton, same grid as the loaded page ──────────────────────────
 
-const bone = "rounded bg-stone-200 motion-safe:animate-pulse";
+const bone = "rounded bg-hover motion-safe:animate-pulse";
 
 function Skeleton({ t }: { t: DashboardText }) {
   const block = (h: string) => <div className={`${card}`}><div className={`${bone} h-5 w-1/3`} /><div className={`${bone} mt-3 ${h}`} /></div>;
@@ -358,7 +358,7 @@ function Loaded({ couple, t, locale, rows, link }: { couple: DashboardCouple; t:
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-valuenow={Math.min(100, Math.round((summary.replies / invitedCount) * 100))}
-                className="mt-2 h-1.5 overflow-hidden rounded-full bg-stone-200"
+                className="mt-2 h-1.5 overflow-hidden rounded-full bg-hover"
               >
                 <div className="h-full bg-accent" style={{ width: `${Math.min(100, (summary.replies / invitedCount) * 100)}%` }} />
               </div>
@@ -398,7 +398,7 @@ function FilterStat({ label, value, unit, sub, tone, active, onClick, t }: { lab
       aria-pressed={active}
       aria-label={`${fill(t.filterByStatus, { status: label })}: ${value} ${unit}`}
       onClick={onClick}
-      className={`${card} flex flex-col items-start text-left hover:bg-app ${active ? "ring-2 ring-primary" : ""}`}
+      className={`${card} flex flex-col items-start text-left hover:bg-app ${active ? "ring-2 ring-link" : ""}`}
     >
       <span className="text-sm font-medium text-ink-soft">{label}</span>
       <span className={`mt-1 text-3xl font-semibold tabular-nums ${tone}`}>
@@ -420,9 +420,9 @@ const icons: Record<Attendance, ReactNode> = {
 
 function Badge({ attendance, label }: { attendance: Attendance; label: string }) {
   const style = {
-    attending: "border-primary bg-primary text-white",
+    attending: "border-link bg-primary text-white",
     maybe: "border-dashed border-warn-line bg-warn-soft text-warn-strong",
-    not_attending: "border-stone-400 bg-surface text-ink-strong",
+    not_attending: "border-line-dark bg-surface text-ink-strong",
   }[attendance];
   return (
     <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${style}`}>
@@ -456,7 +456,7 @@ function Replies({ t, locale, rows, isNew, filter, setFilter, query, setQuery }:
             type="button"
             aria-pressed={filter === key}
             onClick={() => { setFilter(key); setLimit(PAGE); }}
-            className={`min-h-11 rounded-full border px-4 text-sm font-semibold ${filter === key ? "border-primary bg-primary-hover text-white" : "border-line-strong bg-surface text-ink-strong hover:bg-hover"}`}
+            className={`min-h-11 rounded-full border px-4 text-sm font-semibold ${filter === key ? "border-link bg-primary-hover text-white" : "border-line-strong bg-surface text-ink-strong hover:bg-hover"}`}
           >
             {text} <span className="tabular-nums">({count(key)})</span>
           </button>
@@ -483,7 +483,7 @@ function Replies({ t, locale, rows, isNew, filter, setFilter, query, setQuery }:
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   <span className="font-semibold text-ink">{row.guest_name}</span>
                   <Badge attendance={row.attendance} label={label[row.attendance]} />
-                  {isNew(row) && <span className="rounded-full bg-stone-900 px-2 py-0.5 text-xs font-semibold text-white">{t.newMarker}</span>}
+                  {isNew(row) && <span className="rounded-full bg-ink px-2 py-0.5 text-xs font-semibold text-app">{t.newMarker}</span>}
                   <time dateTime={row.submitted_at} className="ml-auto text-xs text-ink-soft">
                     {timeFormat(locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(row.submitted_at))}
                   </time>
@@ -538,7 +538,7 @@ function Messages({ couple, t, rows }: { couple: DashboardCouple; t: DashboardTe
           <ul className="mt-3 space-y-4">
             {withMessage.map((r, i) => (
               <li key={r.id} className={i >= limit ? "hidden print:list-item" : ""}>
-                <blockquote className="border-l-4 border-primary pl-3 text-lg leading-relaxed text-ink" style={{ fontFamily: "var(--font-lora), serif" }}>
+                <blockquote className="border-l-4 border-link pl-3 text-lg leading-relaxed text-ink" style={{ fontFamily: "var(--font-lora), serif" }}>
                   {r.message}
                 </blockquote>
                 <p className="mt-1 pl-3 text-sm font-medium text-ink-soft">{r.guest_name}</p>
@@ -651,7 +651,7 @@ function Meals({ couple, t, summary }: { couple: DashboardCouple; t: DashboardTe
               <dt className="text-ink-strong">{label}</dt>
               <dd className="font-semibold tabular-nums">{n}</dd>
             </div>
-            <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-stone-200" aria-hidden="true">
+            <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-hover" aria-hidden="true">
               <div className="h-full bg-accent" style={{ width: `${total ? (n / total) * 100 : 0}%` }} />
             </div>
           </div>
@@ -715,7 +715,7 @@ function Planning({ t, summary, invited, capacity, onInvited, onCapacity, invite
       {cap > 0 && (
         <div className="mt-4 border-t border-line pt-3">
           <p className="text-sm font-medium text-ink">{fill(t.placesFilled, { n: filled, cap })}</p>
-          <div className="mt-2 h-2 overflow-hidden rounded-full bg-stone-200" role="progressbar" aria-label={fill(t.placesFilled, { n: filled, cap })} aria-valuemin={0} aria-valuemax={cap} aria-valuenow={Math.min(filled, cap)}>
+          <div className="mt-2 h-2 overflow-hidden rounded-full bg-hover" role="progressbar" aria-label={fill(t.placesFilled, { n: filled, cap })} aria-valuemin={0} aria-valuemax={cap} aria-valuenow={Math.min(filled, cap)}>
             <div className={over ? "h-full bg-danger-solid" : near ? "h-full bg-warn-bar" : "h-full bg-accent"} style={{ width: `${pct}%` }} />
           </div>
           <p role={over ? "alert" : "status"} className={`mt-2 text-sm font-medium ${over ? "text-danger" : near ? "text-warn" : "text-ink-strong"}`}>

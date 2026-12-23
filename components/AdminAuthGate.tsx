@@ -70,8 +70,8 @@ export function AdminAuthGate({ children }: AdminAuthGateProps) {
           <div className={`${cardClass} p-8`}>
             {/* Header */}
             <div className="mb-8 text-center">
-              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-panel-ink">
-                <Lock className="text-primary" size={24} />
+              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-tint">
+                <Lock className="text-link" size={24} />
               </div>
               <h1 className="text-2xl text-ink" style={serif}>Admin Access</h1>
               <p className="mt-3 text-sm text-muted">

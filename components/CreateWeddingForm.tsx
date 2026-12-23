@@ -312,7 +312,7 @@ export function CreateWeddingForm({ edit }: { edit?: { id: string; slug: string;
 
         {/* Success Message */}
         {success && (
-          <div className="rounded-lg border border-primary bg-panel-ink px-4 py-3 text-sm text-primary">
+          <div className="rounded-lg border border-link bg-tint px-4 py-3 text-sm text-link">
             {success}
           </div>
         )}
@@ -328,9 +328,9 @@ export function CreateWeddingForm({ edit }: { edit?: { id: string; slug: string;
 
       {/* Info Box */}
       {edit ? null : (
-      <div className="mt-8 rounded-lg border border-primary bg-panel-ink p-4">
-        <h3 className="text-sm font-semibold text-primary">After Creating</h3>
-        <ul className="mt-3 space-y-2 text-sm text-primary">
+      <div className="mt-8 rounded-lg border border-link bg-tint p-4">
+        <h3 className="text-sm font-semibold text-link">After Creating</h3>
+        <ul className="mt-3 space-y-2 text-sm text-link">
           <li className="flex items-center gap-2"><span>✓</span> Your invitation will be live at /{formData.partnerA && formData.partnerB ? `${formData.partnerA.toLowerCase()}-${formData.partnerB.toLowerCase()}` : "your-names"}</li>
           <li className="flex items-center gap-2"><span>✓</span> Share the invitation URL with guests to collect RSVPs</li>
           <li className="flex items-center gap-2"><span>✓</span> Use your PIN to access the RSVP dashboard</li>

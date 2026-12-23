@@ -74,11 +74,11 @@ function GenerateContent() {
 
         <header className="border-b border-line bg-surface px-6 py-10 text-center sm:px-10">
           <div className="inline-flex items-center justify-center gap-2 mb-4">
-            <Sparkles className="text-primary" size={20} />
+            <Sparkles className="text-link" size={20} />
             <p className="text-xs font-semibold uppercase tracking-[0.38em] text-muted">
               InvitesLK
             </p>
-            <Sparkles className="text-primary" size={20} />
+            <Sparkles className="text-link" size={20} />
           </div>
           <h1
             className="mt-2 text-4xl text-ink"
@@ -91,10 +91,10 @@ function GenerateContent() {
 
         <main className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
           <div className="rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-8 text-center">
-            <Users className="mx-auto mb-4 text-primary" size={32} />
+            <Users className="mx-auto mb-4 text-link" size={32} />
             <p className="text-sm text-ink-soft mb-3">
               Pass a couple slug via the{" "}
-              <code className="rounded bg-hover px-2.5 py-1 text-primary font-mono text-xs">
+              <code className="rounded bg-hover px-2.5 py-1 text-link font-mono text-xs">
                 ?couple=
               </code>{" "}
               query parameter.
@@ -103,7 +103,7 @@ function GenerateContent() {
               /generate?couple=damsarani-supun
             </p>
             <p className="mt-4 text-xs text-muted">
-              Example: <span className="text-primary">inviteslk.vercel.app/generate?couple=supun-thilini</span>
+              Example: <span className="text-link">inviteslk.vercel.app/generate?couple=supun-thilini</span>
             </p>
           </div>
         </main>
@@ -117,11 +117,11 @@ function GenerateContent() {
       {/* Header */}
       <header className="border-b border-line bg-surface px-6 py-10 text-center sm:px-10">
         <div className="inline-flex items-center justify-center gap-2 mb-4">
-          <Sparkles className="text-primary" size={20} />
+          <Sparkles className="text-link" size={20} />
           <p className="text-xs font-semibold uppercase tracking-[0.38em] text-muted">
             InvitesLK
           </p>
-          <Sparkles className="text-primary" size={20} />
+          <Sparkles className="text-link" size={20} />
         </div>
         <h1
           className="mt-2 text-4xl text-ink"
@@ -138,7 +138,7 @@ function GenerateContent() {
         {/* Guest Names Input */}
         <section className="mb-8 rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-8">
           <div className="flex items-center gap-3 mb-5">
-            <Users className="text-primary" size={24} />
+            <Users className="text-link" size={24} />
             <div>
               <h2 className="text-lg font-semibold text-ink">Guest Names</h2>
               <p className="text-sm text-muted">one per line</p>
@@ -161,7 +161,7 @@ function GenerateContent() {
           <section className="rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-8">
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
-                <Sparkles className="text-primary" size={24} />
+                <Sparkles className="text-link" size={24} />
                 <div>
                   <h2 className="text-lg font-semibold text-ink">Generated Links</h2>
                   <p className="text-sm text-muted">{urls.length} personalized invitation{urls.length !== 1 ? "s" : ""}</p>
@@ -199,7 +199,7 @@ function GenerateContent() {
                         href={url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted hover:text-primary hover:bg-hover"
+                        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted hover:text-link hover:bg-hover"
                         title="Open invitation"
                       >
                         <ExternalLink size={16} />
@@ -208,7 +208,7 @@ function GenerateContent() {
                         onClick={() => copyOne(url)}
                         className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg ${
                           copied === url
-                            ? "text-primary bg-panel-ink"
+                            ? "text-link bg-tint"
                             : "text-muted hover:text-ink hover:bg-hover"
                         }`}
                         title="Copy URL"
@@ -221,7 +221,7 @@ function GenerateContent() {
                       </button>
                       <button
                         onClick={() => shareWhatsApp(name, url)}
-                        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted hover:text-primary hover:bg-hover"
+                        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted hover:text-link hover:bg-hover"
                         title="Share on WhatsApp"
                       >
                         <WhatsAppIcon size={16} />

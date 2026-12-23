@@ -133,7 +133,7 @@ function Gate({
             aria-describedby={error ? "dash-pin-error" : undefined}
             className="mt-1 min-h-12 w-full rounded-lg border border-line-strong px-3 text-center text-lg tracking-widest"
           />
-          <p id="dash-pin-error" role="alert" className="mt-2 min-h-5 text-sm text-danger-solid">
+          <p id="dash-pin-error" role="alert" className="mt-2 min-h-5 text-sm text-danger">
             {error}
           </p>
           <button

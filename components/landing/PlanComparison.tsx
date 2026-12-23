@@ -8,7 +8,7 @@ type Row = { label: string; cells: string[] };
 
 export function PlanComparison({ columns, rows }: { columns: Column[]; rows: Row[] }) {
   const [open, setOpen] = useState(false);
-  const tint = (i: number) => (columns[i].highlighted ? "bg-hover text-ink" : "");
+  const tint = (i: number) => (columns[i].highlighted ? "bg-slate-800 text-white" : "");
 
   return (
     <div className="mt-10 text-center">
@@ -17,7 +17,7 @@ export function PlanComparison({ columns, rows }: { columns: Column[]; rows: Row
         aria-expanded={open}
         aria-controls="plan-comparison"
         onClick={() => setOpen(!open)}
-        className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-line-strong bg-surface px-6 text-sm font-semibold text-ink-soft hover:bg-hover"
+        className="inline-flex min-h-12 items-center gap-2 rounded-full border border-slate-400 px-6 text-sm font-semibold text-white hover:border-white"
       >
         Compare all features
         <ChevronDown aria-hidden className={`h-4 w-4 motion-safe:transition-transform ${open ? "rotate-180" : ""}`} />
@@ -29,23 +29,23 @@ export function PlanComparison({ columns, rows }: { columns: Column[]; rows: Row
           role="region"
           aria-label="Plan comparison"
           tabIndex={0}
-          className="overflow-x-auto rounded-2xl border border-line bg-surface"
+          className="overflow-x-auto rounded-2xl border border-slate-700"
         >
-          <table className="w-full min-w-[36rem] border-collapse text-left text-sm text-ink-soft">
+          <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
             <caption className="sr-only">Features included in each plan</caption>
             <thead>
               <tr>
-                <th scope="col" className="p-4 font-semibold text-ink">
+                <th scope="col" className="p-4 font-semibold text-white">
                   Feature
                 </th>
                 {columns.map((column, i) => (
                   <th
                     key={column.name}
                     scope="col"
-                    className={`p-4 align-bottom font-semibold text-ink ${column.highlighted ? "border-t-2 border-primary" : ""} ${tint(i)}`}
+                    className={`p-4 align-bottom font-semibold text-white ${column.highlighted ? "border-t-2 border-amber-300" : ""} ${tint(i)}`}
                   >
                     {column.badge ? (
-                      <span className="mb-1 block text-xs text-primary">{column.badge}</span>
+                      <span className="mb-1 block text-xs text-amber-200">{column.badge}</span>
                     ) : null}
                     {column.name}
                   </th>
@@ -54,8 +54,8 @@ export function PlanComparison({ columns, rows }: { columns: Column[]; rows: Row
             </thead>
             <tbody>
               {rows.map((row) => (
-                <tr key={row.label} className="border-t border-line">
-                  <th scope="row" className="p-4 font-medium text-ink">
+                <tr key={row.label} className="border-t border-slate-700">
+                  <th scope="row" className="p-4 font-medium text-slate-200">
                     {row.label}
                   </th>
                   {row.cells.map((cell, i) => (

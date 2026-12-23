@@ -1,6 +1,5 @@
 "use client";
 
-import { buttonClass, inputClass } from "@/components/ui";
 import { guestLink, whatsappGuestMessage } from "@/lib/share";
 import { Check, Copy } from "lucide-react";
 import { useState } from "react";
@@ -28,12 +27,13 @@ export function GuestLinks({ weddings }: { weddings: Wedding[] }) {
     }
   }
 
-  const field = `${inputClass} mt-2 py-2 text-base`;
-  const button = buttonClass("secondary");
+  const field = "mt-2 w-full rounded-xl border border-slate-500 bg-slate-900 px-4 py-3 text-base text-white";
+  const button =
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-slate-500 px-4 text-sm font-medium text-white hover:border-white";
 
   return (
-    <div className="mx-auto max-w-2xl rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-6">
-      <label className="block text-sm font-medium text-ink">
+    <div className="mx-auto max-w-2xl rounded-2xl border border-slate-700 bg-slate-800/60 p-6">
+      <label className="block text-sm font-medium text-slate-200">
         Sample wedding
         <select value={slug} onChange={(e) => setSlug(e.target.value)} className={field}>
           {weddings.map((w) => (
@@ -43,7 +43,7 @@ export function GuestLinks({ weddings }: { weddings: Wedding[] }) {
           ))}
         </select>
       </label>
-      <label className="mt-4 block text-sm font-medium text-ink">
+      <label className="mt-4 block text-sm font-medium text-slate-200">
         Guest names, one per line
         <textarea
           value={input}
@@ -58,8 +58,8 @@ export function GuestLinks({ weddings }: { weddings: Wedding[] }) {
         <>
           <ul className="mt-5 space-y-2">
             {names.map((name, i) => (
-              <li key={`${name}-${i}`} className="flex flex-wrap items-center gap-2 rounded-xl border border-line bg-app p-3">
-                <span className="min-w-0 flex-1 truncate text-sm text-ink">{name}</span>
+              <li key={`${name}-${i}`} className="flex flex-wrap items-center gap-2 rounded-xl bg-slate-900 p-3">
+                <span className="min-w-0 flex-1 truncate text-sm text-white">{name}</span>
                 <button
                   type="button"
                   className={button}
