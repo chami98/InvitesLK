@@ -74,282 +74,53 @@ export type CoupleInvite = {
 };
 
 /**
- * Demo photography from Wikimedia Commons (resized and cropped). Captions describe only what is
- * pictured, never the fictional couple, and each licence requires the credit shown in the gallery.
+ * One set of couple photographs shown in every invitation, demo and database wedding alike.
+ * They are stock photos from Pexels (free to use under the Pexels License); captions describe only
+ * what is pictured, never the couple named on the invitation.
  */
-const WEDDING_PHOTOS: GalleryImage[] = [
+const COUPLE_PHOTOS: GalleryImage[] = [
   {
-    src: "/gallery/poruwa-ceremony.jpg",
-    alt: "A couple standing on a flower-topped Poruwa during a wedding ceremony",
-    caption: "The Poruwa ceremony",
-    credit: { author: "Chethikapri", licence: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:A_traditional_Sri_Lankan_wedding_ceremony.jpg" },
+    src: "/gallery/couples/1.jpg",
+    alt: "A couple standing forehead to forehead by a window, smiling softly at each other",
+    caption: "Together",
+    position: "50% 38%",
+    credit: { author: "Olly", licence: "Pexels License", url: "https://www.pexels.com/photo/3756458/", edits: "resized and compressed" },
   },
   {
-    src: "/gallery/kandyan-attire.jpg",
-    alt: "Kandyan bridal and groom attire with a cascading white bouquet",
-    caption: "Kandyan wedding dress",
-    credit: { author: "ChanakaW", licence: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Sri_lankan_Bride_and_Groom.png" },
+    src: "/gallery/couples/2.jpg",
+    alt: "A couple in cream and dark winter coats pressing their foreheads together and laughing on a wooden walkway",
+    caption: "A shared laugh",
+    position: "50% 42%",
+    credit: { author: "Julia Hym", licence: "Pexels License", url: "https://www.pexels.com/photo/16355929/", edits: "resized and compressed" },
   },
   {
-    src: "/gallery/traditional-welcome.jpg",
-    alt: "Kandyan dancers and drummers performing a traditional welcome",
-    caption: "A traditional welcome",
-    credit: { author: "Wildphotosapiens", licence: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Sri_Lankan_Wedding.jpg" },
+    src: "/gallery/couples/3.jpg",
+    alt: "A smiling couple in black leather jackets, the woman resting her hand on his chest",
+    caption: "Close",
+    position: "50% 45%",
+    credit: { author: "Leeloo The First", licence: "Pexels License", url: "https://www.pexels.com/photo/4541605/", edits: "resized and compressed" },
   },
   {
-    src: "/gallery/kiribath.jpg",
-    alt: "Squares of kiribath, Sri Lankan milk rice, served on a glass plate",
-    caption: "Kiribath",
-    credit: { author: "AntanO", licence: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Kiribath.jpg" },
+    src: "/gallery/couples/4.jpg",
+    alt: "A couple in a warm embrace, he in a linen shirt and she in a yellow floral dress, looking at the camera",
+    caption: "Embrace",
+    position: "50% 32%",
+    credit: { author: "Vlada Karpovich", licence: "Pexels License", url: "https://www.pexels.com/photo/4617323/", edits: "resized and compressed" },
   },
   {
-    src: "/gallery/saree-bouquet.jpg",
-    alt: "A teal and white saree with a matching bouquet",
-    caption: "Saree and blooms",
-    credit: { author: "M A Rangani", licence: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Sri_Lankan_bridesmaid_wearing_a_Kandyan_saree.jpg" },
-  },
-  {
-    src: "/gallery/wedding-dancers.jpg",
-    alt: "Ves dancers and drummers gathered at a wedding",
-    caption: "Dancers and drummers",
-    credit: { author: "Wildphotosapiens", licence: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Sri_Lankan_Wedding_Dancers.jpg" },
-  },
-  {
-    src: "/gallery/lotus-flowers.jpg",
-    alt: "Rows of pink lotus flowers in buckets",
-    caption: "Lotus blooms",
-    credit: { author: "Pierre André Leclercq", licence: "CC0", url: "https://commons.wikimedia.org/wiki/File:Kelaniya_Raja_Maha_Vihara%27_temple,_offerings_Sacred_Lotus_flowers.jpg" },
-  },
-  {
-    src: "/gallery/kandyan-drummer.jpg",
-    alt: "A Kandyan drummer playing a geta bera",
-    caption: "The beat of the geta bera",
-    credit: { author: "Idobi", licence: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Kandy_0948.jpg" },
-  },
-  {
-    src: "/gallery/lotus-bloom.jpg",
-    alt: "A hand holding a white lotus bud beside the water",
-    caption: "A single lotus",
-    credit: { author: "Peter van der Sluijs", licence: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Lotus_flower_Sri_Lanka.JPG" },
-  },
-  {
-    src: "/gallery/drum.jpg",
-    alt: "A drummer in traditional Kandyan dress",
-    caption: "Kandyan drumming",
-    credit: { author: "Schnobby", licence: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Kandyan_dance_4.jpg" },
+    src: "/gallery/couples/5.jpg",
+    alt: "A couple smiling at each other on a terrace, she in a dark knit cardigan and he in a black sweater",
+    caption: "Joy",
+    position: "50% 50%",
+    credit: { author: "Olly", licence: "Pexels License", url: "https://www.pexels.com/photo/3764197/", edits: "resized and compressed" },
   },
 ];
 
-export function pickGallery(offset: number): GalleryImage[] {
-  const n = WEDDING_PHOTOS.length;
-  return Array.from({ length: 8 }, (_, i) => {
-    const p = WEDDING_PHOTOS[(offset + i) % n];
-    return { ...p };
-  });
+/** Every wedding shows the same photographs, in the same order. */
+export function pickGallery(_offset = 0): GalleryImage[] {
+  void _offset;
+  return COUPLE_PHOTOS.map((p) => ({ ...p }));
 }
-
-// ─── Demo galleries ──────────────────────────────────────────────────────────
-
-const shared = (name: string) => ({ ...WEDDING_PHOTOS.find((p) => p.src === `/gallery/${name}.jpg`)! });
-
-const commons = (file: string, author: string, licence = "CC BY-SA 4.0") => ({
-  author,
-  licence,
-  url: `https://commons.wikimedia.org/wiki/File:${file}`,
-  edits: "resized and compressed",
-});
-
-const photo = (
-  src: string,
-  alt: string,
-  caption: string,
-  position: string,
-  author: string,
-  licence: string,
-  url: string,
-): GalleryImage => ({ src, alt, caption, position, credit: { author, licence, url, edits: "resized and compressed" } });
-
-/** Demos with their own photo list. Database weddings use pickGallery instead. */
-const OCEAN_GALLERY: GalleryImage[] = [
-  {
-    src: "/gallery/ocean/galle-fort-lighthouse.jpg",
-    alt: "The white Galle Fort lighthouse beside coconut palms, above a stone rampart under a blue sky",
-    caption: "Galle Fort lighthouse",
-    position: "80% 50%",
-    credit: commons("Lighthouse_Galle,_Sri_Lanka.jpg", "Samal Nadeeshan"),
-  },
-  // Waiting for a licensed beach wedding setup.
-  shared("kiribath"),
-  {
-    src: "/gallery/ocean/mirissa-coast-palm.jpg",
-    alt: "A tall coconut palm above a turquoise bay with rocks and a small sandy beach",
-    caption: "The south coast at Mirissa",
-    position: "15% 50%",
-    credit: commons("Mirissa_sea_2.jpg", "Thedani Karasnagoda"),
-  },
-  {
-    src: "/gallery/ocean/frangipani-cluster.jpg",
-    alt: "A cluster of white frangipani flowers with yellow centres against a pale sky",
-    caption: "Frangipani",
-    position: "50% 48%",
-    credit: commons("Frangipani_Flowers_(95414).jpg", "NRKP97"),
-  },
-  // Waiting for a licensed seaside table.
-  shared("kandyan-drummer"),
-  {
-    src: "/gallery/ocean/ambalangoda-beach-sunset.jpg",
-    alt: "The sun setting over the sea beyond a palm-fringed beach, with small figures at the water's edge",
-    caption: "Sunset at Ambalangoda",
-    position: "80% 50%",
-    credit: commons("Beach_Sunset_Ambalangoda.jpg", "Anuksanjay"),
-  },
-];
-
-// ─── Per-demo photos (generated list; see credits for each source) ────────────
-
-const SUPUN_THILINI_GALLERY: GalleryImage[] = [
-  shared("poruwa-ceremony"),
-  shared("kandyan-attire"),
-  photo("/gallery/classic/lit-oil-lamp.jpg", "A small oil lamp with a steady flame in a brass dish", "A lit oil lamp", "40% 45%", "BRPever", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:A_lit_Diyo.jpg"),
-  shared("kiribath"),
-  photo("/gallery/classic/white-rose-bouquet.jpg", "A bridal bouquet of pale green and white roses with a broad green leaf, on a white cloth", "A white and green bouquet", "50% 72%", "Vimukthi", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:White_rose_bridal_bouquet.jpg"),
-  photo("/gallery/classic/grand-ballroom.jpg", "A hotel ballroom laid with round banquet tables on a blue patterned carpet", "An elegant ballroom", "50% 60%", "Paradisus Bali", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Puri_Bali_Grand_Ballroom_at_Paradisus_by_Meli%C3%A1_Bali.jpg"),
-];
-
-const KASUN_DILRUKSHI_GALLERY: GalleryImage[] = [
-  photo("/gallery/modern/cinnamon-grand-reception.jpg", "The reception lobby of Cinnamon Grand, Colombo, with red armchairs and a marble floor", "Cinnamon Grand, Colombo", "50% 60%", "AndyDearden", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Cinnamon_Grand,_Colombo,_Reception.jpg"),
-  photo("/gallery/modern/reception-tables.jpg", "Round banquet tables set with plates, glasses and navy gift boxes", "Reception tables", "50% 50%", "World Travel & Tourism Council", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:World_Travel_and_Tourism_Council_-_ExCom_Reception_%26_Meeting_Marble_Hall_Ayuntamiento_(34)_(52018756721).jpg"),
-  photo("/gallery/modern/pastel-bouquet.jpg", "A bridal bouquet of pink, cream and green blooms held in two hands, one wearing a ring", "A soft bouquet", "50% 60%", "Tamara Menzi", "CC0", "https://commons.wikimedia.org/wiki/File:Bridal_bouquet_(Unsplash).jpg"),
-  photo("/gallery/modern/white-cake-flowers.jpg", "A three-tier white wedding cake with a few orange flowers on a round table", "A simple wedding cake", "50% 35%", "Mwinog2777", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Mazel_Tov!_Wedding_cake_in_the_time_of_corona.jpg"),
-  photo("/gallery/modern/blue-cocktail.jpg", "A tall blue cocktail topped with fruit on a bar counter", "Cocktails", "50% 55%", "Petrdolomicky", "CC0", "https://commons.wikimedia.org/wiki/File:Cocktail_Blue_Lagoon_at_the_pitch_bar.jpg"),
-  photo("/gallery/modern/wedding-rings.jpg", "Two wedding bands, one set with small stones, resting on a pale surface", "Wedding rings", "50% 62%", "JG16?", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Wedding_rings_-_14-02-11.jpg"),
-];
-
-const DAMSARANI_SUPUN_GALLERY: GalleryImage[] = [
-  photo("/gallery/floral/pink-rose-bouquet.jpg", "A round bouquet of pink and white roses held in front of a grey dress", "A bouquet of pink roses", "50% 45%", "Steve Collis from Melbourne, Australia", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Flowers_(5726047359).jpg"),
-  photo("/gallery/floral/floral-arch.jpg", "An archway covered in colourful flowers at the entrance to a decorated space", "A floral arch", "50% 50%", "FB Celebrations", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Floral_decor.jpg"),
-  photo("/gallery/floral/flower-poruwa.jpg", "Kandyan dancers walking toward a Poruwa decorated with flowers on a red carpet", "A flower-decked Poruwa", "50% 50%", "Chethikapri", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:The_Dance_to_welcome_the_bride.jpg"),
-  photo("/gallery/floral/white-floral-centrepiece.jpg", "A table set with a white floral centrepiece, plates and glasses", "Table flowers", "50% 55%", "Bhullargraphic", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Legant_table_setting_with_white_floral_centerpiece.jpg"),
-  photo("/gallery/floral/rose-petals.jpg", "Red and white rose petals scattered along a stone path", "Scattered petals", "30% 55%", "Lankiveil", "CC BY-SA 3.0 AU", "https://commons.wikimedia.org/wiki/File:Rose_Petals.jpeg"),
-  photo("/gallery/modern/white-cake-flowers.jpg", "A three-tier white wedding cake with a few orange flowers on a round table", "A cake with flowers", "50% 35%", "Mwinog2777", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Mazel_Tov!_Wedding_cake_in_the_time_of_corona.jpg"),
-];
-
-const NUWAN_SACHINI_GALLERY: GalleryImage[] = [
-  photo("/gallery/artdeco/gold-chandelier.jpg", "A large gold chandelier hung with crystal drops", "A crystal chandelier", "50% 40%", "Kny Design (derivative work by MagentaGreen)", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Crystal_Chandelier_Al_Ameen-Mosque_(retouched).jpg"),
-  // Waiting for a licensed photo of the subject the brief names; keeps the sample rotation photo.
-  pickGallery(1)[1],
-  // Waiting for a licensed photo of the subject the brief names; keeps the sample rotation photo.
-  pickGallery(1)[2],
-  photo("/gallery/artdeco/champagne-flutes.jpg", "Four champagne flutes filled with sparkling wine", "Champagne", "50% 30%", "Waldo Jaquith", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Toasting_Champagne.jpg"),
-  photo("/gallery/artdeco/gold-leaf-cake.jpg", "A two-tier white cake painted with gold leaves and topped with a couple figurine", "A tiered cake", "50% 45%", "Sr903", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Wedding_Cake_with_cake_topper.jpeg"),
-  photo("/gallery/artdeco/green-hills.jpg", "Green hillside with coconut palms and banana plants under a cloudy sky", "Green hills", "50% 55%", "Sidanthafonseka", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:About_to_rain.jpg"),
-];
-
-const ISHARA_CHAMARA_GALLERY: GalleryImage[] = [
-  photo("/gallery/rustic/kandalama-sunset.jpg", "The sun setting behind hills across Kandalama Lake", "Sunset over Kandalama Lake", "50% 55%", "Steve Weaver", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Sun_setting_over_Kandalama_Lake,_Sri_Lanka.jpg"),
-  photo("/gallery/rustic/jar-flowers-table.jpg", "A jar of dried and wild flowers on an outdoor wooden table", "Flowers on a wooden table", "50% 75%", "Shixart1985", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Flower_arrangement_in_glass_jar_on_wooden_table_outdoors_near_a_building_in_natural_light.jpg"),
-  photo("/gallery/rustic/wildflower-bouquet.jpg", "A loose bouquet of yellow, purple and orange wildflowers", "Wildflowers", "50% 50%", "Gerda Arendt", "CC0", "https://commons.wikimedia.org/wiki/File:Bouquet_of_wildflowers,_Ehrenbach.jpg"),
-  photo("/gallery/rustic/candle-lantern.jpg", "A single candle burning inside a glass lantern at dusk, with a palm silhouetted behind", "Lanterns at dusk", "45% 50%", "PattayaPatrol", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:DFC_6178_A_lone_candle_flickers_inside_a_glass_lantern_as_dusk_settles_over_palm_trees_in_Rayong_Thailand.jpg"),
-  photo("/gallery/rustic/macrame.jpg", "Close-up of golden macramé knotwork with long fringes", "Natural fibres", "50% 40%", "Unknown author", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Textile_piece,_macram%C3%A9_(AM_16090-2).jpg"),
-  photo("/gallery/rustic/garden-chairs.jpg", "White chairs set out in rows on a lawn for an outdoor ceremony", "Outdoor seating", "50% 60%", "Shixart1985", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Chairs_are_neatly_arranged_in_a_garden_for_an_outdoor_wedding_ceremony.jpg"),
-];
-
-const ROSHAN_HANSIKA_GALLERY: GalleryImage[] = [
-  photo("/gallery/sunset/orange-sunset.jpg", "An orange and peach sunset sky over the sea", "Sunset over the sea", "50% 85%", "SandaniWijerathne", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Colour_crash.jpg"),
-  photo("/gallery/sunset/couple-silhouette.jpg", "Two people in silhouette walking hand in hand along a wet beach", "A couple in silhouette", "50% 55%", "DHANYA PAVITHRAN", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Silhouette,_Muzhappilangad_beach.jpg"),
-  photo("/gallery/sunset/mount-lavinia-beach.jpg", "A thatched beach hut and tables on the sand at the Mount Lavinia Hotel beach", "Mount Lavinia beach", "40% 50%", "Kalaiarasy", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Mount_Lavinia_Hotel_Beach.jpg"),
-  photo("/gallery/sunset/orange-roses.jpg", "A bouquet of orange and peach roses against a pale background", "Warm blooms", "50% 50%", "Melinda Pack", "CC0", "https://commons.wikimedia.org/wiki/File:Orange_rose_bouquet_(Unsplash).jpg"),
-  photo("/gallery/rustic/candle-lantern.jpg", "A single candle burning inside a glass lantern at dusk, with a palm silhouetted behind", "Candles at dusk", "45% 50%", "PattayaPatrol", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:DFC_6178_A_lone_candle_flickers_inside_a_glass_lantern_as_dusk_settles_over_palm_trees_in_Rayong_Thailand.jpg"),
-  photo("/gallery/sunset/string-lights.jpg", "Strings of lights glowing over an outdoor space after dark", "String lights", "50% 50%", "PattayaPatrol", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:DSCF0762_Twinkling_string_lights_illuminate_a_casual_outdoor_evening_scene_with_a_small_food_stall_a_few_parked_scooters_and_people_relaxing_at_tables_under_the_night_sky.jpg"),
-];
-
-const ASELA_MANASHA_GALLERY: GalleryImage[] = [
-  shared("kandyan-attire"),
-  photo("/gallery/royal/grand-hall.jpg", "A marble-floored hall with columns, chandeliers and a painted ceiling", "A grand ballroom", "50% 50%", "Armin Kleiner", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Venice,_San_Marco,_Napoleonic_Wing_(1810),_ballroom_2.jpg"),
-  shared("wedding-dancers"),
-  photo("/gallery/royal/gold-necklace.jpg", "A long gold necklace with fine decorative detail on a blue cloth", "Gold jewellery", "50% 80%", "Unknown author (see the file page)", "Public domain", "https://commons.wikimedia.org/wiki/File:Extendible_gold_necklace_with_two_clasps.jpg"),
-  photo("/gallery/royal/ornate-poruwa.jpg", "A wedding stage decorated with white flowers and blue panels", "An ornate Poruwa", "50% 50%", "Dammika bandara herath", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Sri_lankan_traditional_wedding_decoration_01.jpg"),
-  photo("/gallery/royal/white-tiered-cake.jpg", "A tall white tiered wedding cake on a table among palms", "A tiered cake", "50% 70%", "Bachrach44", "Public domain", "https://commons.wikimedia.org/wiki/File:Wedding_cake_(undecorated).JPG"),
-];
-
-const THARAKA_SANDALI_GALLERY: GalleryImage[] = [
-  photo("/gallery/minimal/white-stems.jpg", "Thin white-flowered stems in a glass vase against a pale wall", "White flowers", "50% 20%", "Imani Clovis", "CC0", "https://commons.wikimedia.org/wiki/File:Minimal_flower_vase_(Unsplash).jpg"),
-  photo("/gallery/minimal/table-for-two.jpg", "A small table for two set with plates and glasses, with a bottle on ice", "A simple table", "50% 50%", "Jeremy van Bedijk", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Dining_table_for_two.jpg"),
-  photo("/gallery/modern/wedding-rings.jpg", "Two wedding bands, one set with small stones, resting on a pale surface", "Wedding rings", "50% 62%", "JG16?", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Wedding_rings_-_14-02-11.jpg"),
-  photo("/gallery/royal/white-tiered-cake.jpg", "A tall white tiered wedding cake on a table among palms", "A plain white cake", "50% 70%", "Bachrach44", "Public domain", "https://commons.wikimedia.org/wiki/File:Wedding_cake_(undecorated).JPG"),
-  photo("/gallery/minimal/still-water.jpg", "A lake with calm blue water and reeds under a clear sky", "Still water", "50% 55%", "MatthewLammers", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Lake_Deaton_Calm_Surface.png"),
-  photo("/gallery/minimal/lace-detail.jpg", "Cream embroidered fabric from a vintage wedding dress", "Fabric detail", "50% 50%", "Unknown author (see the file page)", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Dress,_wedding_(AM_1967.63-28).jpg"),
-];
-
-const PASAN_HIRUNI_GALLERY: GalleryImage[] = [
-  photo("/gallery/rustic/garden-chairs.jpg", "White chairs set out in rows on a lawn for an outdoor ceremony", "A garden ceremony", "50% 60%", "Shixart1985", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Chairs_are_neatly_arranged_in_a_garden_for_an_outdoor_wedding_ceremony.jpg"),
-  photo("/gallery/garden/hill-country.jpg", "Rolling green hills under a blue sky", "Green hills", "50% 50%", "Supun1991", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Beauty_of_Hill_country.jpg"),
-  photo("/gallery/garden/garden-arch.jpg", "A metal arch covered in climbing plants over a garden path", "A garden arch", "50% 60%", "Malki Madushika", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Flower_arch_at_peradeniya_botanical_garden.jpg"),
-  photo("/gallery/garden/lawn-tables.jpg", "Round tables with pink cloths and white chairs on a lawn beside palm trees", "A garden reception", "50% 55%", "Rennett Stowe from USA", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Garden_Party_(2705595014).jpg"),
-  photo("/gallery/garden/alocasia-leaves.jpg", "Large green leaves with pale veins", "Tropical leaves", "50% 50%", "Frank Schulenburg", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Alocasia_cuprea_(portrait_orientation).jpg"),
-  shared("kandyan-drummer"),
-];
-
-const CHAMARI_DILANTHA_GALLERY: GalleryImage[] = [
-  photo("/gallery/sagepink/blush-bouquet.jpg", "A bouquet of white, blush and lilac roses with eucalyptus, held against a pink lace dress", "Blush blooms", "50% 65%", "Simple Maui Wedding", "CC BY 2.5", "https://commons.wikimedia.org/wiki/File:Beach_Wedding_Bouquet.jpg"),
-  // Waiting for a licensed photo of the subject the brief names; keeps the sample rotation photo.
-  pickGallery(10)[1],
-  // Waiting for a licensed photo of the subject the brief names; keeps the sample rotation photo.
-  pickGallery(10)[2],
-  photo("/gallery/garden/garden-arch.jpg", "A metal arch covered in climbing plants over a garden path", "A floral arch", "50% 60%", "Malki Madushika", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Flower_arch_at_peradeniya_botanical_garden.jpg"),
-  // Waiting for a licensed photo of the subject the brief names; keeps the sample rotation photo.
-  pickGallery(10)[4],
-  photo("/gallery/sagepink/fairy-lights.jpg", "Warm string lights hanging in rows across a dark brick wall", "Fairy lights", "50% 40%", "Dietmar Rabich", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Marktplatz,_Lichterkette_an_einem_Haus_--_2020_--_4029.jpg"),
-];
-
-const RAVINDU_AMAYA_GALLERY: GalleryImage[] = [
-  photo("/gallery/celestial/colombo-night.jpg", "Colombo's skyline lit up at night", "Colombo at night", "50% 40%", "Gihanud2001", "CC0", "https://commons.wikimedia.org/wiki/File:Colombo_city_skyline_at_night.png"),
-  photo("/gallery/celestial/starry-sky.jpg", "Stars across a night sky behind bare tree branches", "A starry sky", "50% 50%", "Michael J. Bennett", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Night_Sky_Stars_Trees_02.jpg"),
-  // Waiting for a licensed photo of the subject the brief names; keeps the sample rotation photo.
-  pickGallery(11)[2],
-  // Waiting for a licensed photo of the subject the brief names; keeps the sample rotation photo.
-  pickGallery(11)[3],
-  photo("/gallery/celestial/sparkler.jpg", "A sparkler throwing golden sparks in the dark", "Sparklers", "50% 45%", "Gabriel Pollard", "CC BY-SA 2.5", "https://commons.wikimedia.org/wiki/File:Sparkler.JPG"),
-  photo("/gallery/celestial/string-lights-dining.jpg", "An outdoor dining area at night under strings of lights", "Lights after dark", "50% 55%", "PattayaPatrol", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:DSC_7300_Outdoor_night_market_dining_area_lit_by_string_lights_and_neon_signs_with_diners_at_tables_festive_decorations_and_a_lively_evening_atmosphere.jpg"),
-];
-
-const KAVINDI_SHEHAN_GALLERY: GalleryImage[] = [
-  photo("/gallery/ivory/white-rose.jpg", "A single white rose with green leaves", "An ivory rose", "50% 50%", "Petro Stelte", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:White-Rose-Sitia-Crete-Greece-3.jpg"),
-  photo("/gallery/ivory/goyambokka-beach.jpg", "Goyambokka Beach near Tangalle, with waves and a rocky shore", "The Tangalle coast", "50% 60%", "Satdeep Gill", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Goyambokka_Beach,_Tangalle,_Sri_Lanka.jpg"),
-  photo("/gallery/ivory/resort-pool.jpg", "A still resort pool reflecting palm trees at sunset", "A resort pool", "50% 50%", "Recal Media", "CC0", "https://commons.wikimedia.org/wiki/File:Negombo_Beach_resort_pool_(Unsplash).jpg"),
-  photo("/gallery/floral/rose-petals.jpg", "Red and white rose petals scattered along a stone path", "Petals", "30% 55%", "Lankiveil", "CC BY-SA 3.0 AU", "https://commons.wikimedia.org/wiki/File:Rose_Petals.jpeg"),
-  photo("/gallery/ivory/high-tea.jpg", "A tiered stand of cakes and pastries beside a teapot", "High tea", "50% 50%", "DingoBingo17", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:High_tea_afternoon_tea_03.jpg"),
-  photo("/gallery/ivory/beach-bonfire.jpg", "A fire burning in a stone ring on sand at night", "A bonfire at night", "50% 55%", "Esteban16", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Bonfire_on_the_beach_(night).jpg"),
-];
-
-const MALINDA_SITHARA_GALLERY: GalleryImage[] = [
-  photo("/gallery/velvet/dark-red-rose.jpg", "A single rose in deep red with velvety petals", "A deep red rose", "50% 50%", "David Sedlmayer", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Rose_in_dark_red_(3271012677).jpg"),
-  // Waiting for a licensed photo of the subject the brief names; keeps the sample rotation photo.
-  pickGallery(13)[1],
-  photo("/gallery/velvet/galle-face-hotel.jpg", "The white colonial front of the Galle Face Hotel in Colombo, with palm trees", "Galle Face Hotel", "50% 45%", "Shaakunthala", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Galle_Face_Hotel.jpg"),
-  photo("/gallery/artdeco/champagne-flutes.jpg", "Four champagne flutes filled with sparkling wine", "Champagne", "50% 30%", "Waldo Jaquith", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Toasting_Champagne.jpg"),
-  photo("/gallery/velvet/gold-necklace-dark.jpg", "An ancient gold necklace with pendants on a black background", "Gold jewellery", "50% 50%", "Jebulon", "CC0", "https://commons.wikimedia.org/wiki/File:Minoan_gold_necklace_archmus_Heraklion.jpg"),
-  photo("/gallery/velvet/hall-chandelier.jpg", "A hall with a painted ceiling, chandelier and rows of red chairs", "A grand ballroom", "50% 40%", "Pezi", "CC BY-SA 3.0 AT", "https://commons.wikimedia.org/wiki/File:Parkhotel_Schoenbrunn_Ballsaal_DSC_5115w.jpg"),
-];
-
-const THILINA_DEVINDI_GALLERY: GalleryImage[] = [
-  photo("/gallery/boho/pampas-grass.jpg", "Tall pampas grass with feathery plumes against a blue sky", "Pampas grass", "50% 50%", "Raita Futo from Tokyo, Japan", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Pampas_grass_(42385558184).jpg"),
-  photo("/gallery/rustic/macrame.jpg", "Close-up of golden macramé knotwork with long fringes", "Macramé", "50% 40%", "Unknown author", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Textile_piece,_macram%C3%A9_(AM_16090-2).jpg"),
-  photo("/gallery/boho/dried-flowers.jpg", "A bouquet of colourful dried flowers", "Dried flowers", "50% 50%", "Selena N. B. H. from Fayetteville, USA", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Dried_flower_bouquets_(7566089788).jpg"),
-  photo("/gallery/boho/hanging-lanterns.jpg", "Brass lanterns hanging in rows, glowing warm", "Lanterns", "50% 40%", "Petar Milošević", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Oriental_hanging_lanterns._Souk_Haddadine,_Marrakech_Medina,_Morocco.jpg"),
-  // Waiting for a licensed photo of the subject the brief names; keeps the sample rotation photo.
-  pickGallery(14)[4],
-  photo("/gallery/boho/sigiriya-evening.jpg", "Sigiriya rock rising from hazy forest in warm evening light", "Evening at Sigiriya", "50% 65%", "RibbitTT2904", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Evening_SIgiriya.jpg"),
-];
-
-const CHAMARA_NIMESHA_GALLERY: GalleryImage[] = [
-  photo("/gallery/floral/peach-rose-bouquet.jpg", "A bouquet of peach roses with white and green accents on a table", "A bridal bouquet", "50% 55%", "Christoph Braun", "CC0", "https://commons.wikimedia.org/wiki/File:Brautstrau%C3%9F_IMG_7868_edit.jpg"),
-  shared("poruwa-ceremony"),
-  photo("/gallery/modern/cinnamon-grand-reception.jpg", "The reception lobby of Cinnamon Grand, Colombo, with red armchairs and a marble floor", "Cinnamon Grand, Colombo", "50% 60%", "AndyDearden", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Cinnamon_Grand,_Colombo,_Reception.jpg"),
-  photo("/gallery/floral/floral-arch.jpg", "An archway covered in colourful flowers at the entrance to a decorated space", "A floral arch", "50% 50%", "FB Celebrations", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Floral_decor.jpg"),
-  photo("/gallery/classic/lit-oil-lamp.jpg", "A small oil lamp with a steady flame in a brass dish", "The oil lamp", "40% 45%", "BRPever", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:A_lit_Diyo.jpg"),
-  photo("/gallery/floral/white-floral-centrepiece.jpg", "A table set with a white floral centrepiece, plates and glasses", "Table flowers", "50% 55%", "Bhullargraphic", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Legant_table_setting_with_white_floral_centerpiece.jpg"),
-];
 
 // ─── Agenda builders ─────────────────────────────────────────────────────────
 
@@ -1072,7 +843,7 @@ export const MOCK_COUPLES: CoupleInvite[] = [
     date: "Saturday, November 6, 2027",
     venue: "Galadari Hotel, Colombo",
     templateId: 1,
-    gallery: SUPUN_THILINI_GALLERY,
+    gallery: pickGallery(),
     agenda: buildPoruwaAgenda("Galadari Hotel, Colombo"),
     rsvpPin: "1426",
   },
@@ -1087,7 +858,7 @@ export const MOCK_COUPLES: CoupleInvite[] = [
     date: "Saturday, November 13, 2027",
     venue: "Cinnamon Grand, Colombo",
     templateId: 2,
-    gallery: KASUN_DILRUKSHI_GALLERY,
+    gallery: pickGallery(),
     agenda: buildModernAgenda("Cinnamon Grand, Colombo"),
     rsvpPin: "2808",
   },
@@ -1102,7 +873,7 @@ export const MOCK_COUPLES: CoupleInvite[] = [
     date: "Sunday, November 7, 2027",
     venue: "Galadari Hotel, Colombo",
     templateId: 3,
-    gallery: DAMSARANI_SUPUN_GALLERY,
+    gallery: pickGallery(),
     agenda: buildPoruwaAgenda("Hotel Janro, Dompe"),
     rsvpPin: "3920",
   },
@@ -1117,7 +888,7 @@ export const MOCK_COUPLES: CoupleInvite[] = [
     date: "Saturday, November 20, 2027",
     venue: "Earl's Regency, Kandy",
     templateId: 4,
-    gallery: NUWAN_SACHINI_GALLERY,
+    gallery: pickGallery(),
     agenda: buildKandyanAgenda("Earl's Regency, Kandy"),
     rsvpPin: "4010",
   },
@@ -1132,7 +903,7 @@ export const MOCK_COUPLES: CoupleInvite[] = [
     date: "Sunday, November 14, 2027",
     venue: "Heritance Kandalama, Dambulla",
     templateId: 5,
-    gallery: ISHARA_CHAMARA_GALLERY,
+    gallery: pickGallery(),
     agenda: buildKandyanAgenda("Heritance Kandalama, Dambulla"),
     rsvpPin: "5503",
   },
@@ -1147,7 +918,7 @@ export const MOCK_COUPLES: CoupleInvite[] = [
     date: "Saturday, December 26, 2026",
     venue: "Jetwing Lighthouse, Galle",
     templateId: 6,
-    gallery: OCEAN_GALLERY,
+    gallery: pickGallery(),
     agenda: buildCoastalAgenda("Jetwing Lighthouse, Galle"),
     rsvpPin: "6718",
   },
@@ -1162,7 +933,7 @@ export const MOCK_COUPLES: CoupleInvite[] = [
     date: "Friday, November 5, 2027",
     venue: "Mount Lavinia Hotel, Colombo",
     templateId: 7,
-    gallery: ROSHAN_HANSIKA_GALLERY,
+    gallery: pickGallery(),
     agenda: buildPoruwaAgenda("Mount Lavinia Hotel, Colombo"),
     rsvpPin: "7611",
   },
@@ -1177,7 +948,7 @@ export const MOCK_COUPLES: CoupleInvite[] = [
     date: "Saturday, November 6, 2027",
     venue: "Shangri-La, Colombo",
     templateId: 8,
-    gallery: ASELA_MANASHA_GALLERY,
+    gallery: pickGallery(),
     agenda: buildGrandPoruwaAgenda("Shangri-La, Colombo"),
     rsvpPin: "8012",
   },
@@ -1192,7 +963,7 @@ export const MOCK_COUPLES: CoupleInvite[] = [
     date: "Sunday, November 21, 2027",
     venue: "Waters Edge, Battaramulla",
     templateId: 9,
-    gallery: THARAKA_SANDALI_GALLERY,
+    gallery: pickGallery(),
     agenda: buildEveningAgenda("Waters Edge, Battaramulla"),
     rsvpPin: "9512",
   },
@@ -1207,7 +978,7 @@ export const MOCK_COUPLES: CoupleInvite[] = [
     date: "Saturday, November 13, 2027",
     venue: "Amaya Hills, Kandy",
     templateId: 10,
-    gallery: PASAN_HIRUNI_GALLERY,
+    gallery: pickGallery(),
     agenda: buildKandyanAgenda("Amaya Hills, Kandy"),
     rsvpPin: "1028",
   },
@@ -1222,7 +993,7 @@ export const MOCK_COUPLES: CoupleInvite[] = [
     date: "Sunday, December 27, 2026",
     venue: "Brief Garden, Beruwala",
     templateId: 11,
-    gallery: CHAMARI_DILANTHA_GALLERY,
+    gallery: pickGallery(),
     agenda: buildGardenAgenda("Brief Garden, Beruwala"),
     rsvpPin: "2205",
   },
@@ -1237,7 +1008,7 @@ export const MOCK_COUPLES: CoupleInvite[] = [
     date: "Friday, November 12, 2027",
     venue: "Hilton Colombo Residencies",
     templateId: 12,
-    gallery: RAVINDU_AMAYA_GALLERY,
+    gallery: pickGallery(),
     agenda: buildRooftopAgenda("Hilton Colombo Residencies"),
     rsvpPin: "3716",
   },
@@ -1252,7 +1023,7 @@ export const MOCK_COUPLES: CoupleInvite[] = [
     date: "Saturday, November 20, 2027",
     venue: "Anantara Peace Haven, Tangalle",
     templateId: 13,
-    gallery: KAVINDI_SHEHAN_GALLERY,
+    gallery: pickGallery(),
     agenda: buildVillaAgenda("Anantara Peace Haven, Tangalle"),
     rsvpPin: "4425",
   },
@@ -1267,7 +1038,7 @@ export const MOCK_COUPLES: CoupleInvite[] = [
     date: "Saturday, December 26, 2026",
     venue: "Galle Face Hotel, Colombo",
     templateId: 14,
-    gallery: MALINDA_SITHARA_GALLERY,
+    gallery: pickGallery(),
     agenda: buildGrandPoruwaAgenda("Galle Face Hotel, Colombo"),
     rsvpPin: "5211",
   },
@@ -1282,7 +1053,7 @@ export const MOCK_COUPLES: CoupleInvite[] = [
     date: "Sunday, November 7, 2027",
     venue: "Cinnamon Lodge, Habarana",
     templateId: 15,
-    gallery: THILINA_DEVINDI_GALLERY,
+    gallery: pickGallery(),
     agenda: buildGardenAgenda("Cinnamon Lodge, Habarana"),
     rsvpPin: "6018",
   },
@@ -1297,7 +1068,7 @@ export const MOCK_COUPLES: CoupleInvite[] = [
     date: "Saturday, November 6, 2027",
     venue: "Cinnamon Grand, Colombo",
     templateId: 3,
-    gallery: CHAMARA_NIMESHA_GALLERY,
+    gallery: pickGallery(),
     agenda: buildPoruwaAgenda("Cinnamon Grand, Colombo"),
     rsvpPin: "7212",
   },
