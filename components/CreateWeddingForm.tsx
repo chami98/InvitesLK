@@ -15,20 +15,37 @@ function formatDateForDisplay(isoDate: string): string {
   }).format(date);
 }
 
-export function CreateWeddingForm() {
-  const [formData, setFormData] = useState({
-    partnerA: "",
-    partnerB: "",
-    date: "", // ISO format: YYYY-MM-DD
-    venue: "",
-    venueMapUrl: "",
-    templateId: "1",
-    rsvpPin: "",
-    hosts: "",
-    partnerARole: "",
-    rsvpDeadline: "",
-    maxGuests: "",
-  });
+export type WeddingFormValues = {
+  partnerA: string;
+  partnerB: string;
+  date: string; // ISO format: YYYY-MM-DD
+  venue: string;
+  venueMapUrl: string;
+  templateId: string;
+  rsvpPin: string;
+  hosts: string;
+  partnerARole: string;
+  rsvpDeadline: string;
+  maxGuests: string;
+};
+
+const EMPTY: WeddingFormValues = {
+  partnerA: "",
+  partnerB: "",
+  date: "",
+  venue: "",
+  venueMapUrl: "",
+  templateId: "1",
+  rsvpPin: "",
+  hosts: "",
+  partnerARole: "",
+  rsvpDeadline: "",
+  maxGuests: "",
+};
+
+/** Creates a wedding, or edits one when `edit` is given. A wedding's link never changes. */
+export function CreateWeddingForm({ edit }: { edit?: { id: string; slug: string; values: WeddingFormValues } }) {
+  const [formData, setFormData] = useState<WeddingFormValues>(edit?.values ?? EMPTY);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -51,8 +68,8 @@ export function CreateWeddingForm() {
       // Format date from ISO (YYYY-MM-DD) to display format (Monday, June 14, 2026)
       const formattedDate = formatDateForDisplay(formData.date);
 
-      const res = await fetch("/api/couples", {
-        method: "POST",
+      const res = await fetch(edit ? `/api/couples?coupleId=${encodeURIComponent(edit.id)}` : "/api/couples", {
+        method: edit ? "PATCH" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...formData,
@@ -68,6 +85,13 @@ export function CreateWeddingForm() {
       }
 
       const { couple } = await res.json();
+      if (edit) {
+        setSuccess("Changes saved.");
+        setTimeout(() => {
+          window.location.href = "/admin/weddings";
+        }, 1000);
+        return;
+      }
       setSuccess(`✅ Wedding created! Slug: ${couple.slug}`);
       setFormData({
         partnerA: "",
@@ -96,9 +120,9 @@ export function CreateWeddingForm() {
 
   return (
     <div className="mx-auto max-w-2xl rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-8">
-      <h2 className="mb-2 text-3xl text-ink" style={serif}>Create Wedding</h2>
+      <h2 className="mb-2 text-3xl text-ink" style={serif}>{edit ? "Edit Wedding" : "Create Wedding"}</h2>
       <p className="mb-8 text-muted">
-        Set up a new wedding invitation with your details.
+        {edit ? `Update the details for /${edit.slug}. The link stays the same.` : "Set up a new wedding invitation with your details."}
       </p>
 
       <form onSubmit={handleSubmit} className="space-y-6">
@@ -296,13 +320,14 @@ export function CreateWeddingForm() {
         {/* Buttons */}
         <div className="flex gap-3 pt-4">
           <Button type="submit" variant="primary" disabled={loading} className="flex-1">
-            {loading ? "Creating..." : "Create Wedding"}
+            {loading ? (edit ? "Saving..." : "Creating...") : edit ? "Save changes" : "Create Wedding"}
           </Button>
-          <ButtonLink href="/admin">Cancel</ButtonLink>
+          <ButtonLink href={edit ? "/admin/weddings" : "/admin"}>Cancel</ButtonLink>
         </div>
       </form>
 
       {/* Info Box */}
+      {edit ? null : (
       <div className="mt-8 rounded-lg border border-primary bg-panel-ink p-4">
         <h3 className="text-sm font-semibold text-primary">After Creating</h3>
         <ul className="mt-3 space-y-2 text-sm text-primary">
@@ -312,6 +337,7 @@ export function CreateWeddingForm() {
           <li className="flex items-center gap-2"><span>✓</span> Set up seating arrangements from the RSVP dashboard</li>
         </ul>
       </div>
+      )}
     </div>
   );
 }

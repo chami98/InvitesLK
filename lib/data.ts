@@ -1310,40 +1310,6 @@ export function getCoupleBySlug(slug: string): CoupleInvite | undefined {
   return slugMap.get(slug);
 }
 
-export async function getCoupleBySlugFromDb(slug: string): Promise<CoupleInvite | undefined> {
-  try {
-    const url = `${process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}/api/couples?slug=${slug}`;
-    const res = await fetch(url, { cache: "no-store" });
-    if (!res.ok) {
-      console.error(`Failed to fetch couple ${slug}: ${res.status}`);
-      return undefined;
-    }
-
-    const data = await res.json();
-    if (data.couple) {
-      const couple = data.couple;
-      // Convert database format to CoupleInvite format
-      return {
-        slug: couple.slug,
-        partnerA: couple.partner_a,
-        partnerB: couple.partner_b,
-        date: couple.date,
-        venue: couple.venue,
-        venueMapUrl: couple.venue_map_url ?? undefined,
-        templateId: couple.template_id,
-        gallery: pickGallery(hashSlug(couple.slug)),
-        agenda: buildDefaultAgenda(couple.venue),
-        rsvpPin: couple.rsvp_pin,
-      };
-    }
-    console.error(`No couple data returned for ${slug}`);
-    return undefined;
-  } catch (err) {
-    console.error(`Error fetching couple ${slug}:`, err);
-    return undefined;
-  }
-}
-
 /** Link that opens the venue in Google Maps (app on mobile, web on desktop). */
 export function getVenueMapsLink(couple: Pick<CoupleInvite, "venue" | "venueMapUrl">): string {
   return (

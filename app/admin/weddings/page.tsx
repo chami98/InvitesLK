@@ -4,7 +4,7 @@ import { ButtonLink, cardClass, errorClass, serif } from "@/components/ui";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ExternalLink, Trash2, Eye, MessageCircle, Copy } from "lucide-react";
+import { ExternalLink, Pencil, Trash2, Eye, MessageCircle, Copy } from "lucide-react";
 import type { CoupleRecord } from "@/lib/supabase";
 
 export default function AdminWeddingsPage() {
@@ -136,6 +136,14 @@ export default function AdminWeddingsPage() {
                 </div>
 
                 <div className="flex flex-wrap gap-2">
+                  <Link
+                    href={`/admin/weddings/${wedding.id}/edit`}
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted hover:text-primary hover:bg-hover"
+                    title="Edit wedding"
+                    aria-label={`Edit ${wedding.partner_a} & ${wedding.partner_b}`}
+                  >
+                    <Pencil size={16} aria-hidden />
+                  </Link>
                   <a
                     href={`/${wedding.slug}`}
                     target="_blank"
